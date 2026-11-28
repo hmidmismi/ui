@@ -158,8 +158,7 @@
     "--ui-secondary-soft": "#E8B44A",
     "--ui-font-display": "var(--font-display, \"Inter\", sans-serif)",
     "--ui-font-body": "var(--font-body, \"Inter\", sans-serif)",
-    "--ui-font-mono": "var(--font-mono, \"IBM Plex Mono\", monospace)",
-    "--ui-modules": "forms admin catalog"
+    "--ui-font-mono": "var(--font-mono, \"IBM Plex Mono\", monospace)"
    }
   }
  },
