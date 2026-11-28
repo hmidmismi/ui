@@ -11388,7 +11388,9 @@
       "count",
       "list",
       "link",
+      "text",
       "name",
+      "context",
       "note"
      ],
      "base": {
@@ -11418,6 +11420,8 @@
        "gap": "2",
        "paddingBlockEnd": "2",
        "marginBlockEnd": "1",
+       "marginInline": "calc(-1 * token(spacing.2))",
+       "paddingInline": "token(spacing.2)",
        "boxShadow": "inset 0 calc(-1 * token(borderWidths.hairline)) 0 0 token(colors.fg.default)"
       },
       "label": {
@@ -11484,8 +11488,28 @@
         "color": "secondary"
        }
       },
+      "text": {
+       "minWidth": "0",
+       "display": "grid"
+      },
       "name": {
        "minWidth": "0",
+       "overflowWrap": "anywhere",
+       "fontSize": "1rem",
+       "lineHeight": "1.5625rem",
+       "&::before": {
+        "content": "\"\"",
+        "display": "table",
+        "marginBottom": "0.105rem"
+       },
+       "&::after": {
+        "content": "\"\"",
+        "display": "table",
+        "marginTop": "-0.105rem"
+       }
+      },
+      "context": {
+       "color": "fg.muted",
        "overflowWrap": "anywhere",
        "fontSize": "1rem",
        "lineHeight": "1.5625rem",
@@ -11700,6 +11724,8 @@
        "& > *": {
         "marginInlineStart": "3"
        },
+       "marginInline": "calc(-1 * token(spacing.2))",
+       "paddingInline": "token(spacing.2)",
        "boxShadow": "inset 0 calc(-1 * token(borderWidths.hairline)) 0 0 token(colors.fg.default)"
       },
       "list": {
