@@ -857,6 +857,9 @@
     "squareControl": {
      "value": "2.5rem"
     },
+    "actionsColumn": {
+     "value": "5.5rem"
+    },
     "dock": {
      "value": "4.5rem"
     },
@@ -8700,8 +8703,8 @@
        "&[data-width=\"action\"]": {
         "flex": "0 0 token(sizes.squareControl)"
        },
-       "&[data-width=\"fit\"]": {
-        "flex": "0 0 auto"
+       "&[data-width=\"actions\"]": {
+        "flex": "0 0 token(sizes.actionsColumn)"
        },
        "&[data-end=\"true\"]": {
         "textAlign": "end"
@@ -8778,8 +8781,8 @@
        "&[data-width=\"action\"]": {
         "flex": "0 0 token(sizes.squareControl)"
        },
-       "&[data-width=\"fit\"]": {
-        "flex": "0 0 auto"
+       "&[data-width=\"actions\"]": {
+        "flex": "0 0 token(sizes.actionsColumn)"
        },
        "&[data-end=\"true\"]": {
         "textAlign": "end"
@@ -8808,6 +8811,14 @@
        "overflowWrap": "anywhere",
        "&[data-width=\"short\"], &[data-width=\"action\"]": {
         "fontVariantNumeric": "tabular-nums"
+       },
+       "& > button:not([aria-controls])": {
+        "height": "auto",
+        "minWidth": "0",
+        "paddingInline": "0",
+        "justifyContent": "flex-start",
+        "textAlign": "start",
+        "whiteSpace": "normal"
        },
        "& a": {
         "color": "inherit",
