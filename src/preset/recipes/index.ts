@@ -3,6 +3,11 @@ import { absoluteCenter } from './absolute-center';
 import { accordion } from './accordion';
 import { adminBar, fieldStatus, pageBar, signInForm, viewSwitch } from './admin';
 import { alert } from './alert';
+import { dataRows } from './data-rows';
+import { formGroup, formSection, inlineEdit, pickList, richEditor } from './editing';
+import { checkList, count, filterBar, listSection, pageTabs, sidePanel, splitPage, titleRow, toolbar } from './page-parts';
+import { figures, statusBanner, statusChip } from './status-chip';
+import { appShell } from './app-shell';
 import { badge } from './badge';
 import { codeBlock, disclosure, quote, timeline } from './blocks';
 import { letterBar, rangeColumns, rangeNav, rangeSections } from './browse';
@@ -107,6 +112,8 @@ function buildRecipes(t: TypeSystem, names: ColorNames) {
       pageColumn,
       skipLink: skipLink(t),
       pageBar,
+      statusChip: statusChip(t),
+      countChip: count(t),
       adminBar,
       fieldStatus,
       signInForm,
@@ -140,6 +147,23 @@ function buildRecipes(t: TypeSystem, names: ColorNames) {
       cover: cover(names.tones, t),
       pinned,
           sidebar: sidebar(t),
+      appShell: appShell(t),
+      dataRows: dataRows(t),
+      statusBanner,
+      figures: figures(t),
+      checkList: checkList(t),
+      formSection: formSection(t),
+      inlineEdit: inlineEdit(t),
+      formGroup: formGroup(t),
+      pickList: pickList(t),
+      richEditor: richEditor(t),
+      pageTabs: pageTabs(t),
+      sidePanel: sidePanel(t),
+      splitPage,
+      titleRow,
+      toolbar,
+      filterBar,
+      listSection,
       jumpNav: jumpNav(t),
       breadcrumbs: breadcrumbs(t),
       siteBar: siteBar(t),

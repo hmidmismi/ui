@@ -115,8 +115,8 @@ export const siteInset: SystemStyleObject = {
 
 /**
  * A link row whose hover fill reaches one inset past the column on each side, so the text still lines up with the
- * column's edge. The hairline under it is drawn at the column's own width, not the row's. Use with `hoverRow`; the row
- * must not set `ruleBelow`.
+ * column's edge. The hairline under it is as wide as the fill, so the highlight never runs past its line, and the column's
+ * heading (`bleedHeading`) is as wide too. Use with `hoverRow`; the row must not set `ruleBelow`.
  */
 export const bleedRow: SystemStyleObject = {
   position: 'relative',
@@ -125,9 +125,15 @@ export const bleedRow: SystemStyleObject = {
   '&::after': {
     content: '""',
     position: 'absolute',
-    insetInline: 'token(spacing.2)',
+    insetInline: '0',
     insetBlockEnd: '0',
     height: 'token(borderWidths.hairline)',
     background: 'border',
   },
+};
+
+/** A column heading as wide as its rows' fill (see `bleedRow`), so its rule and the rows' hairlines start and end together. */
+export const bleedHeading: SystemStyleObject = {
+  marginInline: 'calc(-1 * token(spacing.2))',
+  paddingInline: 'token(spacing.2)',
 };

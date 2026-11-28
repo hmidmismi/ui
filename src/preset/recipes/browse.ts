@@ -178,7 +178,7 @@ export const rangeNav = (t: TypeSystem) => {
           position: 'absolute',
           insetInline: '0',
           insetBlockEnd: '0',
-          height: 'rail',
+          height: 'token(borderWidths.rail)',
           background: 'accent',
           transform: 'scaleX(0)',
           transformOrigin: 'center',
