@@ -48,7 +48,8 @@ import { embedFrame, figure, picture, videoFrame } from './media';
 import { sidebar } from './sidebar';
 import { pageColumn, skipLink } from './pages';
 import { pagination } from './pagination';
-import { player } from './player';
+import { dock } from './dock';
+import { slider } from './slider';
 import { popover } from './popover';
 import { radioGroup } from './radio-group';
 import { createRoles } from './roles';
@@ -113,6 +114,7 @@ function buildRecipes(t: TypeSystem, names: ColorNames) {
       skipLink: skipLink(t),
       pageBar,
       statusChip: statusChip(t),
+      slider,
       countChip: count(t),
       adminBar,
       fieldStatus,
@@ -170,7 +172,7 @@ function buildRecipes(t: TypeSystem, names: ColorNames) {
   siteNav: siteNav(t),
       siteFooter: siteFooter(t),
       alert,
-      player: player(t),
+      dock,
       searchField: searchField(t),
       filterRow: filterRow(t),
       typeahead: typeahead(t),

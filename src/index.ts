@@ -5,6 +5,8 @@ export { GridOverlay } from './style-book/grid-overlay';
 export { StyleBook } from './style-book/style-book';
 export { useActiveSection } from './hooks/use-active-section';
 export { UiProvider } from './components/ui-provider';
+export { usePermalink, type Permalink } from './hooks/use-permalink';
+export { useReorderList, type ReorderList } from './hooks/use-reorder-list';
 export { useGridOverlay } from './hooks/use-grid-overlay';
 export { useHeaderReveal } from './hooks/use-header-reveal';
 export { useMeasuredHeight } from './hooks/use-measured-height';

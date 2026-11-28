@@ -1,7 +1,6 @@
 import {
   breadcrumbs,
   link,
-  player,
   siteFooter,
   siteBar,
   siteMasthead,
@@ -25,9 +24,6 @@ export const mutedLinkClass = () => link({ tone: 'muted' });
 
 /** Slot classes for the breadcrumb trail. Slot recipe `breadcrumbs`. */
 export const breadcrumbSlots = () => breadcrumbs();
-
-/** Slot classes for the player bar. Slot recipe `player`. */
-export const playerSlots = () => player();
 
 /** Slot classes for the site footer. Slot recipe `siteFooter`. */
 export const footerSlots = () => siteFooter();

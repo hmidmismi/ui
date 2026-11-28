@@ -3,6 +3,7 @@ import { belowHeader, bleedHeading, bleedRow, column, ringed, ruleBelowOf, stick
 
 /** The toggle's ring in the accent color, drawn as a shadow so it adds nothing to the box. */
 const accentRing = 'inset 0 0 0 token(borderWidths.hairline) token(colors.accent)';
+import { currentFill } from '../interaction';
 import type { TypeSystem } from '../type-scale';
 
 /**
@@ -24,6 +25,7 @@ export const dataRows = (t: TypeSystem) => {
     '&[data-width="text"]': { flex: '2 1 0' },
     '&[data-width="short"]': { flex: '0 0 token(sizes.tableColumnShort)' },
     '&[data-width="action"]': { flex: '0 0 token(sizes.squareControl)' },
+    '&[data-width="fit"]': { flex: '0 0 auto' },
     '&[data-end="true"]': { textAlign: 'end' },
     '&[data-from="sm"]': { display: { base: 'none', sm: 'block' } },
     '&[data-from="md"]': { display: { base: 'none', md: 'block' } },
@@ -69,6 +71,8 @@ export const dataRows = (t: TypeSystem) => {
         transitionTimingFunction: 'in-out',
         _hover: { background: 'accent.3' },
         '&[data-open="true"]': { background: 'accent.3' },
+        '&[aria-current="true"]': currentFill,
+        '&[data-over="true"]': { background: 'accent.3' },
       },
       cell: {
         ...cell,

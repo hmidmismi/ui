@@ -14,10 +14,10 @@ export const MODULES = {
     slotRecipes: ['viewSwitch'],
     needs: ['forms'],
   },
-  /** A music catalog: the player, a record's header, browsing by letter and range, and the playable table row. */
+  /** A music catalog: a record's header, browsing by letter and range, and the playable table row. */
   catalog: {
     recipes: ['playableRow'],
-    slotRecipes: ['player', 'recordHeader', 'rangeColumns', 'rangeNav', 'rangeSections', 'letterBar'],
+    slotRecipes: ['recordHeader', 'rangeColumns', 'rangeNav', 'rangeSections', 'letterBar'],
     needs: ['forms'],
   },
 } as const satisfies Record<string, { recipes: readonly string[]; slotRecipes: readonly string[]; needs: readonly string[] }>;

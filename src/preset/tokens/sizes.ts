@@ -143,8 +143,8 @@ export const sizesFor = (d: Pick<Design, 'grid' | 'controls' | 'sizes'>) => {
     keyCompact: { value: '2.25rem' },
     /** The side of a square control such as the theme button. */
     squareControl: { value: '2.5rem' },
-    /** The height of the player bar, which the queue panel sits above. */
-    player: { value: '4.5rem' },
+    /** The least height of a dock's bar. */
+    dock: { value: '4.5rem' },
     /** The tallest the queue panel grows. */
     panel: { value: '50vh' },
     /** The widest the now-playing title may be. */

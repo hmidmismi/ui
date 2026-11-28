@@ -1,4 +1,4 @@
-import { type ReactNode, useId } from 'react';
+import { type HTMLAttributes, type ReactNode, useId } from 'react';
 import { dataRows } from '../../styled-system/recipes';
 import { visuallyHidden } from '../../styled-system/patterns';
 
@@ -8,8 +8,8 @@ export type DataRowsColumn = {
   key: string;
   /** The heading. */
   label: ReactNode;
-  /** The column's share of the row: `lead` is the record's name, `text` columns share what is left, `short` is a narrow fixed column and `action` holds a row's drawer button. The default is `text`. */
-  width?: 'lead' | 'text' | 'short' | 'action';
+  /** The column's share of the row: `lead` is the record's name, `text` columns share what is left, `short` is a narrow fixed column `action` holds a row's drawer button (or, in a row with no drawer, the row's own cell) and `fit` is as wide as its content. The default is `text`. */
+  width?: 'lead' | 'text' | 'short' | 'action' | 'fit';
   /** Hides the column, in the heading and in every row, below this breakpoint. */
   from?: 'sm' | 'md' | 'lg';
   /** Aligns the column's text to the end, for numbers. */
@@ -32,6 +32,10 @@ export type DataRowsRow = {
   onToggle?: () => void;
   /** The accessible name of the drawer button, such as `Show tracks of Quartets`. */
   toggleLabel?: string;
+  /** Marks the row as the current one, such as the track being played. */
+  current?: boolean;
+  /** Attributes for the row's element, such as the drag attributes of `useReorderList`. */
+  rowProps?: HTMLAttributes<HTMLDivElement> & { [data: `data-${string}`]: unknown };
 };
 
 /** Props for {@link DataRows}. */
@@ -76,14 +80,16 @@ export function DataRows({ label, columns, rows }: DataRowsProps) {
             <div key={row.key} role="presentation">
               <div
                 role="row"
+                {...row.rowProps}
                 className={classes.row}
+                aria-current={row.current ? 'true' : undefined}
                 data-open={row.open ? 'true' : undefined}
                 data-zebra={index % 2 === 1 ? 'true' : undefined}
               >
                 {columns.map((column) => (
                   <div key={column.key} role="cell" className={classes.cell} {...attributes(column)}>
-                    {column.width === 'action' ? (
-                      row.drawer !== undefined && (
+                    {column.width === 'action' && row.drawer !== undefined ? (
+                      (
                         <button
                           type="button"
                           className={classes.toggle}
