@@ -25,7 +25,7 @@ export const dataRows = (t: TypeSystem) => {
     '&[data-width="text"]': { flex: '2 1 0' },
     '&[data-width="short"]': { flex: '0 0 token(sizes.tableColumnShort)' },
     '&[data-width="action"]': { flex: '0 0 token(sizes.squareControl)' },
-    '&[data-width="fit"]': { flex: '0 0 auto' },
+    '&[data-width="actions"]': { flex: '0 0 token(sizes.actionsColumn)' },
     '&[data-end="true"]': { textAlign: 'end' },
     '&[data-from="sm"]': { display: { base: 'none', sm: 'block' } },
     '&[data-from="md"]': { display: { base: 'none', md: 'block' } },
@@ -82,6 +82,15 @@ export const dataRows = (t: TypeSystem) => {
         overflowWrap: 'anywhere',
         '&[data-width="lead"]': { flex: '4 1 0', color: 'fg.default', fontWeight: 'medium' },
         '&[data-width="short"], &[data-width="action"]': { fontVariantNumeric: 'tabular-nums' },
+        // A button that is the cell's content (not the drawer's toggle) reads as the cell's text and wraps like it.
+        '& > button:not([aria-controls])': {
+          height: 'auto',
+          minWidth: '0',
+          paddingInline: '0',
+          justifyContent: 'flex-start',
+          textAlign: 'start',
+          whiteSpace: 'normal',
+        },
         // A link in a cell reads as the cell's text and turns gold on hover, like the rows of the other lists.
         '& a': { color: 'inherit', transitionProperty: 'color', transitionDuration: 'fast', _hover: { color: 'secondary' } },
       },

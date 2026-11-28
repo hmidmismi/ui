@@ -8,8 +8,8 @@ export type DataRowsColumn = {
   key: string;
   /** The heading. */
   label: ReactNode;
-  /** The column's share of the row: `lead` is the record's name, `text` columns share what is left, `short` is a narrow fixed column `action` holds a row's drawer button (or, in a row with no drawer, the row's own cell) and `fit` is as wide as its content. The default is `text`. */
-  width?: 'lead' | 'text' | 'short' | 'action' | 'fit';
+  /** The column's share of the row: `lead` is the record's name, `text` columns share what is left, `short` is a narrow fixed column `action` holds a row's drawer button (or, in a row with no drawer, the row's own cell) and `actions` is a wider fixed column for a few buttons. The default is `text`. */
+  width?: 'lead' | 'text' | 'short' | 'action' | 'actions';
   /** Hides the column, in the heading and in every row, below this breakpoint. */
   from?: 'sm' | 'md' | 'lg';
   /** Aligns the column's text to the end, for numbers. */

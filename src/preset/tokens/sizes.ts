@@ -143,6 +143,8 @@ export const sizesFor = (d: Pick<Design, 'grid' | 'controls' | 'sizes'>) => {
     keyCompact: { value: '2.25rem' },
     /** The side of a square control such as the theme button. */
     squareControl: { value: '2.5rem' },
+    /** A data row's column for a few buttons: two square controls and the gap between them. */
+    actionsColumn: { value: '5.5rem' },
     /** The least height of a dock's bar. */
     dock: { value: '4.5rem' },
     /** The tallest the queue panel grows. */
