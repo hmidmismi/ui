@@ -17,7 +17,8 @@ export const field = defineSlotRecipe({
       gap: '0.5',
       textAlign: 'start',
       userSelect: 'none',
-      textStyle: 'label',
+      textStyle: 'md',
+      fontWeight: 'medium',
       _disabled: {
         layerStyle: 'disabled',
       },
@@ -27,14 +28,14 @@ export const field = defineSlotRecipe({
     },
     helperText: {
       color: 'fg.muted',
-      textStyle: 'sm',
+      textStyle: 'md',
       _disabled: {
         layerStyle: 'disabled',
       },
     },
     errorText: {
       color: 'error',
-      textStyle: 'sm',
+      textStyle: 'md',
     },
   },
 });
