@@ -7476,11 +7476,17 @@
       "root",
       "head",
       "link",
+      "heading",
       "list",
       "row",
+      "lead",
+      "disc",
       "number",
       "title",
-      "time"
+      "composer",
+      "spacer",
+      "time",
+      "end"
      ],
      "variants": {
       "indent": {
@@ -7493,10 +7499,28 @@
          }
         }
        }
+      },
+      "fit": {
+       "plated": {},
+       "rows": {
+        "root": {
+         "marginInline": "calc(-1 * token(spacing.2))",
+         "paddingInlineStart": {
+          "base": "2",
+          "sm": "2"
+         },
+         "paddingInlineEnd": "2"
+        },
+        "list": {
+         "maxHeight": "none",
+         "overflowY": "visible"
+        }
+       }
       }
      },
      "defaultVariants": {
-      "indent": "plate"
+      "indent": "plate",
+      "fit": "plated"
      },
      "base": {
       "root": {
@@ -7512,7 +7536,28 @@
         "sm": "24"
        },
        "background": "gray.surface.bg.hover",
-       "boxShadow": "inset 0 token(borderWidths.hairline) 0 0 token(colors.border)"
+       "boxShadow": "inset 0 token(borderWidths.hairline) 0 0 token(colors.border)",
+       "&[data-fit=\"rows\"] [data-part=\"spacer\"]": {
+        "display": "block",
+        "flex": "2 1 0",
+        "minWidth": "0",
+        "&[data-from=\"md\"]": {
+         "display": {
+          "base": "none",
+          "md": "block"
+         }
+        },
+        "&[data-from=\"lg\"]": {
+         "display": {
+          "base": "none",
+          "lg": "block"
+         }
+        }
+       },
+       "&[data-fit=\"rows\"] [data-part=\"end\"]": {
+        "display": "block",
+        "flex": "0 0 token(sizes.squareControl)"
+       }
       },
       "head": {
        "display": "flex",
@@ -7532,11 +7577,18 @@
        "overflowY": "auto",
        "scrollbarWidth": "thin"
       },
-      "row": {
-       "display": "grid",
-       "gridTemplateColumns": "3ch minmax(0, 1fr) auto",
+      "heading": {
+       "display": "flex",
        "alignItems": "baseline",
-       "columnGap": "3",
+       "columnGap": "4",
+       "paddingBlockEnd": "2",
+       "color": "fg.muted",
+       "fontWeight": "medium"
+      },
+      "row": {
+       "display": "flex",
+       "alignItems": "baseline",
+       "columnGap": "4",
        "paddingBlock": "2",
        "boxShadow": "inset 0 token(borderWidths.hairline) 0 0 token(colors.border)",
        "&:first-child": {
@@ -7546,17 +7598,49 @@
         "color": "accent"
        }
       },
+      "lead": {
+       "flex": "4 1 0",
+       "minWidth": "0",
+       "display": "grid",
+       "gridTemplateColumns": "token(sizes.squareControl) token(sizes.squareControl) minmax(0, 1fr)",
+       "columnGap": "3",
+       "alignItems": "baseline"
+      },
+      "disc": {
+       "color": "fg.muted",
+       "fontVariantNumeric": "tabular-nums"
+      },
       "number": {
        "color": "fg.muted",
        "fontVariantNumeric": "tabular-nums"
       },
       "title": {
+       "minWidth": "0",
+       "overflowWrap": "anywhere",
        "transitionProperty": "color",
        "transitionDuration": "fast"
       },
+      "composer": {
+       "display": {
+        "base": "none",
+        "md": "block"
+       },
+       "flex": "2 1 0",
+       "minWidth": "0",
+       "overflowWrap": "anywhere",
+       "color": "fg.muted"
+      },
+      "spacer": {
+       "display": "none"
+      },
       "time": {
+       "flex": "0 0 token(sizes.tableColumnShort)",
        "color": "fg.muted",
-       "fontVariantNumeric": "tabular-nums"
+       "fontVariantNumeric": "tabular-nums",
+       "textAlign": "end"
+      },
+      "end": {
+       "display": "none"
       }
      }
     },
