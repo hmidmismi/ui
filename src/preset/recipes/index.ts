@@ -2,6 +2,10 @@ import type { TypeSystem } from '../type-scale';
 import { absoluteCenter } from './absolute-center';
 import { accordion } from './accordion';
 import { adminBar, fieldStatus, pageBar, signInForm, viewSwitch } from './admin';
+import { adminShell } from './admin-shell';
+import { formGroup, formSection, inlineEdit, pickList, richEditor } from './editing';
+import { checkList, count, pageTabs, sidePanel, filterBar, listSection, splitPage, titleRow, toolbar } from './record-page';
+import { figures, statusBanner, statusChip } from './status-chip';
 import { badge } from './badge';
 import { codeBlock, disclosure, quote, timeline } from './blocks';
 import { browseNav, letterBar, listHeader, rangeColumns, rangeNav, rangeSections } from './browse';
@@ -38,6 +42,7 @@ import {
   tileGrid,
 } from './layout';
 import { link } from './link';
+import { dataRows } from './data-rows';
 import { countedList, datedList, expandableRow, listFilter, rowDrawer } from './lists';
 import { figure, picture, videoFrame } from './media';
 import { createPageRoles } from './page-roles';
@@ -116,6 +121,24 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
       skipLink: skipLink(t),
       pageBar,
       adminBar,
+      adminShell: adminShell(t),
+      checkList: checkList(t),
+      formSection: formSection(t),
+    inlineEdit: inlineEdit(t),
+    formGroup: formGroup(t),
+      pickList: pickList(t),
+      richEditor: richEditor(t),
+      count: count(t),
+      pageTabs: pageTabs(t),
+      sidePanel: sidePanel(t),
+      splitPage,
+      titleRow,
+      toolbar,
+      filterBar,
+      listSection,
+      statusChip: statusChip(t),
+      statusBanner,
+      figures: figures(t),
       fieldStatus,
       signInForm,
       statusBadge: statusBadge(t),
@@ -158,6 +181,7 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
       hero: hero(t),
       viewSwitch,
       browseNav: browseNav(t),
+      dataRows: dataRows(t),
       rangeColumns: rangeColumns(t),
       rangeNav: rangeNav(t),
       rangeSections: rangeSections(t),

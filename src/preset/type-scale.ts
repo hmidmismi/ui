@@ -1,13 +1,8 @@
 import {
   type CenteredBox,
-  centeredLine as baselineCenteredLine,
   type Line,
-  lineMargins as baselineLineMargins,
-  lineRelative as baselineLineRelative,
-  lineShift as baselineLineShift,
   measureLine,
   type Metrics,
-  paddedLine as baselinePaddedLine,
   trim as baselineTrim,
   type Units,
 } from '../grid';
@@ -35,7 +30,10 @@ import { createScale, round } from '../grid';
  * below and falls by `leading.falloff` per step; it is clamped to `leading.floor`, the result is rounded to a baseline,
  * then raised if rounding left it under the floor. Those three numbers are the rhythm a design plugs in.
  *
- * Baseline: text sits on the grid (see `../grid/README.md`). A role is either trimmed to the space between the top of the
+ * Baseline: text is NOT snapped to the grid. Spacing and line heights stay on the 4px ladder, but the functions that moved a
+ * first baseline onto a grid line (`lineShift`, `lineCentered`, `linePadded`, `lineRelative`, `lineMargins`, so `textLine`
+ * and the `...Line` roles too) return no styles, and the trim is unchanged. Their call sites remain
+ * so the old behavior can be restored in one place. A role is either trimmed to the space between the top of the
  * capitals and the baseline (`textRole`), or its first baseline is moved to the nearest grid line with the box unchanged
  * (`textLine` and its siblings). Both are worked out here from the theme's face metrics and written as plain lengths, so
  * they are fixed when the preset is built: a face is chosen by the theme, not swapped at runtime. Sizes are adjusted the
@@ -157,33 +155,29 @@ export function createTypeSystem(
    * `../grid/README.md`). For a block whose text is its own, not a flex or grid container. `height` is a line height in px
    * that replaces the step's.
    */
-  const lineShift = (role: Role, step: StepName, height?: number): Styles =>
-    baselineLineShift(lineAt(role, step, height), units) as Styles;
+  const lineShift = (_role: Role, _step: StepName, _height?: number): Styles => ({});
 
   /**
    * Puts the first baseline of one line of text on a grid line when a flex or grid box of fixed height centers it, by
    * unequal padding. The box keeps its height; pass that height and any border or padding inside it.
    */
-  const lineCentered = (role: Role, step: StepName, box: CenteredBox): Styles =>
-    baselineCenteredLine(lineAt(role, step), units, box) as Styles;
+  const lineCentered = (_role: Role, _step: StepName, _box: CenteredBox): Styles => ({});
 
   /**
    * Puts the first baseline of text on a grid line in an auto-height box by moving padding from one side to the other.
    * Pass the padding the box has (at least half a row on each side) and any border above the text.
    */
   const linePadded = (
-    role: Role,
-    step: StepName,
+    _role: Role,
+    _step: StepName,
     padding: { block: string; border?: string }
-  ): Styles => baselinePaddedLine(lineAt(role, step), units, padding) as Styles;
+  ): Styles => ({ paddingBlock: padding.block });
 
   /** The same shift by moving the element, for a block that can use neither pseudo-elements nor margins (a disclosure summary). */
-  const lineRelative = (role: Role, step: StepName): Styles =>
-    baselineLineRelative(lineAt(role, step), units) as Styles;
+  const lineRelative = (_role: Role, _step: StepName): Styles => ({});
 
   /** The same shift as margins, for flex or grid items and for text that clips with an ellipsis. */
-  const lineMargins = (role: Role, step: StepName, height?: number): Styles =>
-    baselineLineMargins(lineAt(role, step, height), units) as Styles;
+  const lineMargins = (_role: Role, _step: StepName, _height?: number): Styles => ({});
 
   /** Size and line height, with the first baseline on the grid. For a block whose text is its own. */
   const textLine = (role: Role, step: StepName): Styles =>

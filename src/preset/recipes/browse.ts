@@ -1,6 +1,7 @@
 import { defineSlotRecipe } from '@pandacss/dev';
 import {
   belowHeader,
+  bleedHeading,
   bleedRow,
   column,
   ruleBelow,
@@ -48,7 +49,7 @@ export const rangeColumns = (t: TypeSystem) => {
   const { textSize, textLine } = t;
   return defineSlotRecipe({
     className: 'range-columns',
-    slots: ['root', 'column', 'heading', 'label', 'count', 'list', 'link', 'name', 'note'],
+    slots: ['root', 'column', 'heading', 'label', 'count', 'list', 'link', 'text', 'name', 'context', 'note'],
     base: {
       root: {
         display: 'grid',
@@ -69,6 +70,7 @@ export const rangeColumns = (t: TypeSystem) => {
         gap: '2',
         paddingBlockEnd: '2',
         marginBlockEnd: '1',
+        ...bleedHeading,
         ...ruleBelowOf('fg.default'),
       },
       label: { fontFamily: 'display', fontWeight: 'medium', ...textLine('display', '2xl') },
@@ -85,7 +87,15 @@ export const rangeColumns = (t: TypeSystem) => {
         ...bleedRow,
         ...hoverRow,
       },
+      text: { minWidth: '0', display: 'grid' },
       name: { minWidth: '0', overflowWrap: 'anywhere', ...textLine('body', 'md') },
+      context: {
+        color: 'fg.muted',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap',
+        ...textLine('body', 'sm'),
+      },
       note: { flexShrink: 0, color: 'fg.muted', whiteSpace: 'nowrap', ...textLine('body', 'sm') },
     },
   });
@@ -232,7 +242,7 @@ export const rangeNav = (t: TypeSystem) => {
           position: 'absolute',
           insetInline: '0',
           insetBlockEnd: '0',
-          height: 'rail',
+          height: 'token(borderWidths.rail)',
           background: 'accent',
           transform: 'scaleX(0)',
           transformOrigin: 'center',
@@ -277,6 +287,7 @@ export const rangeSections = (t: TypeSystem) => {
         ...textLine('display', '2xl'),
         paddingBlockEnd: '2',
         '& > *': { marginInlineStart: '3' },
+        ...bleedHeading,
         ...ruleBelowOf('fg.default'),
       },
       list: {

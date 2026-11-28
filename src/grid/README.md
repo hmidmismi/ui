@@ -2,6 +2,8 @@
 
 The one place that defines how things line up, vertically and horizontally. A project declares the numbers in its config (`design.grid`); everything else in the library imports from here and defines no grid number of its own.
 
+**Status: text is not snapped to the grid.** The recipes' text helpers (`lineShift`, `lineCentered`, `lineRelative`, `lineMargins`) now return no styles, and `check-baseline` is a diagnostic, not a gate. The spacing scale, control sizes, rules and trim here are still in use. The sections on the invariant, tolerance and which function to use describe the mechanism in `lines.ts`, which stays tested but is no longer applied by the recipes.
+
 ## What is here
 
 | File | Holds |

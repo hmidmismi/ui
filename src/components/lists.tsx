@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { countedList, datedList, expandableRow, rowDrawer } from '../../styled-system/recipes';
+import { useUiText } from './ui-text';
 
 /** Props for {@link CountedList}. */
 type CountedListProps = {
@@ -157,6 +158,8 @@ type RowDrawerProps = {
   listLabel: string;
   /** The items, as {@link DrawerItem} rows. */
   children: ReactNode;
+  /** `rows` when the drawer sits under a {@link DataRows} row, so its edges meet that row's; the default suits expandable plated rows. */
+  fit?: 'plated' | 'rows';
 };
 
 /**
@@ -166,14 +169,26 @@ type RowDrawerProps = {
  * @param props - the id, the summary, the link, the list's name and the items.
  * @returns the drawer.
  */
-export function RowDrawer({ id, summary, link, listLabel, children }: RowDrawerProps) {
-  const classes = rowDrawer();
+export function RowDrawer({ id, summary, link, listLabel, children, fit }: RowDrawerProps) {
+  const classes = rowDrawer({ fit });
+  const t = useUiText();
 
   return (
-    <div id={id} className={classes.root}>
+    <div id={id} className={classes.root} data-fit={fit ?? 'plated'}>
       <div className={classes.head}>
         <span>{summary}</span>
         {link(classes.link)}
+      </div>
+      <div className={classes.heading} aria-hidden>
+        <span className={classes.end} data-part="end" />
+        <span className={classes.lead}>
+          <span>{t.queueDisc}</span>
+          <span>{t.queueTrack}</span>
+          <span>{t.queueTitle}</span>
+        </span>
+        <span className={classes.composer}>{t.queueComposer}</span>
+        <Spacers classes={classes} />
+        <span className={classes.time}>{t.queueRunTime}</span>
       </div>
       <ol className={classes.list} tabIndex={0} aria-label={listLabel}>
         {children}
@@ -182,31 +197,58 @@ export function RowDrawer({ id, summary, link, listLabel, children }: RowDrawerP
   );
 }
 
+/**
+ * The empty cells that stand for the columns of the row above a drawer that it has no value for: performers and ensemble
+ * (from the large breakpoint) and label (from the medium). They only show in a drawer that fits a row of columns.
+ *
+ * @param props - the drawer's slot classes.
+ * @returns the cells.
+ */
+function Spacers({ classes }: { classes: ReturnType<typeof rowDrawer> }) {
+  return (
+    <>
+      <span className={classes.spacer} data-part="spacer" data-from="lg" aria-hidden />
+      <span className={classes.spacer} data-part="spacer" data-from="lg" aria-hidden />
+      <span className={classes.spacer} data-part="spacer" data-from="md" aria-hidden />
+    </>
+  );
+}
+
 /** Props for {@link DrawerItem}. */
 type DrawerItemProps = {
-  /** The item number. */
+  /** The disc the item is on. */
+  disc: ReactNode;
+  /** The item number on its disc. */
   number: ReactNode;
   /** The title. */
   title: ReactNode;
+  /** The composers, as one line; hidden on narrow screens. */
+  composer?: ReactNode;
   /** The formatted length. */
   time: ReactNode;
 };
 
 /**
- * One item in a {@link RowDrawer}: the number, the title (accent on hover) and the length.
+ * One item in a {@link RowDrawer}: the disc and track numbers, the title (accent on hover), the composer and the length.
  *
- * @param props - the number, the title and the length.
+ * @param props - the numbers, the title, the composer and the length.
  * @returns the row.
  */
-export function DrawerItem({ number, title, time }: DrawerItemProps) {
+export function DrawerItem({ disc, number, title, composer, time }: DrawerItemProps) {
   const classes = rowDrawer();
 
   return (
     <li className={classes.row}>
-      <span className={classes.number}>{number}</span>
-      <span className={classes.title} data-part="title">
-        {title}
+      <span className={classes.end} data-part="end" aria-hidden />
+      <span className={classes.lead}>
+        <span className={classes.disc}>{disc}</span>
+        <span className={classes.number}>{number}</span>
+        <span className={classes.title} data-part="title">
+          {title}
+        </span>
       </span>
+      <span className={classes.composer}>{composer ?? ''}</span>
+      <Spacers classes={classes} />
       <span className={classes.time}>{time}</span>
     </li>
   );

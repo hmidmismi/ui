@@ -103,6 +103,33 @@ export const sizesFor = (d: Pick<Design, 'grid' | 'controls' | 'sizes'>) => {
     halo: { value: '0.1875rem' },
     /** The side of an icon in the utility row. */
     glyphSm: { value: '1rem' },
+    /** The width of the admin shell's sidebar. */
+    adminSide: { value: '13rem' },
+    /** The height of the admin shell's top bar. */
+    adminTop: { value: '3.5rem' },
+    /** The status, need and action columns of a check list, and the panel beside a record page. */
+    checkStatus: { value: '9.375rem' },
+    checkNeed: { value: '5.5rem' },
+    checkAction: { value: '7.75rem' },
+    sidePanel: { value: '18.75rem' },
+    /** The narrowest a field in a row of short fields gets before the row wraps. */
+    pair: { value: '20rem' },
+    /** The width of every column after the first in a table with fixed columns. */
+    tableColumn: { value: '9rem' },
+    /** A table column holding a number or a year. */
+    /** The least width of a field being edited in place, before its check and cross wrap beneath it. */
+    editField: { value: '14rem' },
+    tableColumnShort: { value: '5rem' },
+    /** The first column of a table: the record's name. */
+    tableColumnName: { value: '24rem' },
+    /** A table column holding names: a label, a composer, a release. */
+    tableColumnLong: { value: '16rem' },
+    /** The widest a one-line input grows: a field fills its space up to this, never the whole page. */
+    field: { value: '28rem' },
+    /** The writing area of the rich text editor, and the tallest it grows. */
+    editor: { value: '9rem' },
+    /** The tallest a list of options to tick grows. */
+    pickList: { value: '15rem' },
     /** The width of the info page sidebar. */
     sidebar: { value: '14rem' },
     /** Info page article column: 72ch at the 17px long-form size (694px in Rev 19). */
@@ -114,7 +141,9 @@ export const sizesFor = (d: Pick<Design, 'grid' | 'controls' | 'sizes'>) => {
     /** The side of a square control such as the theme button. */
     squareControl: { value: '2.5rem' },
     /** The height of the player bar, which the queue panel sits above. */
-    player: { value: '4.5rem' },
+    player: { value: '5.5rem' },
+    /** The height of the player bar on phones, where it has two rows. */
+    playerCompact: { value: '8rem' },
     /** The tallest the queue panel grows. */
     panel: { value: '50vh' },
     /** The widest the now-playing title may be. */

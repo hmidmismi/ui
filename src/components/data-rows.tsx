@@ -1,0 +1,115 @@
+import { type ReactNode, useId } from 'react';
+import { dataRows } from '../../styled-system/recipes';
+import { visuallyHidden } from '../../styled-system/patterns';
+
+/** One column of a {@link DataRows} list. */
+export type DataRowsColumn = {
+  /** Names the column; a row's `cells` are keyed by it. */
+  key: string;
+  /** The heading. */
+  label: ReactNode;
+  /** The column's share of the row: `lead` is the record's name, `text` columns share what is left, `short` is a narrow fixed column and `action` holds a row's drawer button. The default is `text`. */
+  width?: 'lead' | 'text' | 'short' | 'action';
+  /** Hides the column, in the heading and in every row, below this breakpoint. */
+  from?: 'sm' | 'md' | 'lg';
+  /** Aligns the column's text to the end, for numbers. */
+  end?: boolean;
+  /** Shows the heading to screen readers only, for a column with no visible heading. */
+  hiddenLabel?: boolean;
+};
+
+/** One row of a {@link DataRows} list. */
+export type DataRowsRow = {
+  /** The row's key. */
+  key: string | number;
+  /** The row's cells by column key. A column with no cell is empty; an `action` column holds the drawer button. */
+  cells: Record<string, ReactNode>;
+  /** What opens under the row. A row without it has no drawer button. */
+  drawer?: ReactNode;
+  /** Whether the drawer is open. */
+  open?: boolean;
+  /** Called when the drawer button is pressed. */
+  onToggle?: () => void;
+  /** The accessible name of the drawer button, such as `Show tracks of Quartets`. */
+  toggleLabel?: string;
+};
+
+/** Props for {@link DataRows}. */
+type DataRowsProps = {
+  /** The accessible name of the list. */
+  label: string;
+  columns: DataRowsColumn[];
+  rows: DataRowsRow[];
+};
+
+/**
+ * Records as rows with the same columns across under one heading row. Narrow screens drop the columns marked `from`. A
+ * row may have a drawer under it, opened by a button in the `action` column. It is a table to assistive technology
+ * (`role="table"`), laid out with flex so a long name wraps and the other columns stay level. Slot recipe `dataRows`.
+ *
+ * @param props - the list's name, its columns and its rows.
+ * @returns the list.
+ */
+export function DataRows({ label, columns, rows }: DataRowsProps) {
+  const classes = dataRows();
+  const id = useId();
+  const attributes = (column: DataRowsColumn) => ({
+    'data-width': column.width ?? 'text',
+    'data-from': column.from,
+    'data-end': column.end ? 'true' : undefined,
+  });
+
+  return (
+    <div role="table" aria-label={label} className={classes.root}>
+      {/* The heading row is a direct child of the table, not wrapped in a row group, so that it sticks for the whole list. */}
+      <div role="row" className={classes.head}>
+        {columns.map((column) => (
+          <div key={column.key} role="columnheader" className={classes.headCell} {...attributes(column)}>
+            {column.hiddenLabel ? <span className={visuallyHidden()}>{column.label}</span> : column.label}
+          </div>
+        ))}
+      </div>
+      <div role="rowgroup" className={classes.body}>
+        {rows.map((row, index) => {
+          const drawerId = `${id}-${row.key}`;
+          return (
+            <div key={row.key} role="presentation">
+              <div
+                role="row"
+                className={classes.row}
+                data-open={row.open ? 'true' : undefined}
+                data-zebra={index % 2 === 1 ? 'true' : undefined}
+              >
+                {columns.map((column) => (
+                  <div key={column.key} role="cell" className={classes.cell} {...attributes(column)}>
+                    {column.width === 'action' ? (
+                      row.drawer !== undefined && (
+                        <button
+                          type="button"
+                          className={classes.toggle}
+                          aria-expanded={row.open ? 'true' : 'false'}
+                          aria-controls={drawerId}
+                          aria-label={row.toggleLabel}
+                          onClick={row.onToggle}
+                        >
+                          {row.open ? '−' : '+'}
+                        </button>
+                      )
+                    ) : (
+                      row.cells[column.key]
+                    )}
+                  </div>
+                ))}
+              </div>
+              {row.open && row.drawer !== undefined && (
+                <div id={drawerId} role="row" className={classes.drawer}>
+                  <div role="cell">{row.drawer}</div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

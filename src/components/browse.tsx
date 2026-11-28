@@ -82,6 +82,8 @@ export function RangeColumn({ label, count, children }: RangeColumnProps) {
 type RangeItemProps = {
   /** The small muted note at the end, such as a lifespan. */
   note?: ReactNode;
+  /** One muted line under the name that says what it is: composer and label, roles, ensemble type. */
+  context?: ReactNode;
   /** Builds the row's link from the slot class and the row content. */
   link: (className: string, content: ReactNode) => ReactNode;
   /** The name. */
@@ -94,7 +96,7 @@ type RangeItemProps = {
  * @param props - the note, the link builder and the name.
  * @returns the row.
  */
-export function RangeItem({ note, link, children }: RangeItemProps) {
+export function RangeItem({ note, context, link, children }: RangeItemProps) {
   const classes = rangeColumns();
 
   return (
@@ -102,7 +104,10 @@ export function RangeItem({ note, link, children }: RangeItemProps) {
       {link(
         classes.link,
         <>
-          <span className={classes.name}>{children}</span>
+          <span className={classes.text}>
+            <span className={classes.name}>{children}</span>
+            {context && <span className={classes.context}>{context}</span>}
+          </span>
           {note && <small className={classes.note}>{note}</small>}
         </>
       )}

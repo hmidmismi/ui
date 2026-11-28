@@ -10,12 +10,15 @@ export function EditableField({
   onSave,
   onClear,
   disabled,
+  error,
 }: {
   label: string;
   value: string;
   onSave: (value: string) => void;
   onClear?: () => void;
   disabled?: boolean;
+  /** Marks the field invalid and shows the message under it. */
+  error?: string | null;
 }) {
   const ref = useRef<HTMLInputElement>(null);
 
@@ -37,7 +40,7 @@ export function EditableField({
   }
 
   return (
-    <Field.Root disabled={disabled}>
+    <Field.Root disabled={disabled} invalid={Boolean(error)}>
       <Field.Label>{label}</Field.Label>
       <Input
         ref={ref}
@@ -47,6 +50,7 @@ export function EditableField({
         onKeyDown={disabled ? undefined : handleKeyDown}
         style={{ cursor: disabled ? 'default' : 'text', minWidth: 120 }}
       />
+      {error ? <Field.ErrorText>{error}</Field.ErrorText> : null}
       {!disabled && onClear && value && (
         <button type="button" onClick={onClear}>
           ×

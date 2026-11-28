@@ -8,6 +8,12 @@ export type PlayerQueueItem = {
   uid: string;
   title: string;
   artist?: string | null;
+  /** The composers, as credited. */
+  composer?: string | null;
+  /** The release the track is on. */
+  release?: string | null;
+  discNumber?: number | null;
+  trackNumber?: number | null;
   /** The length in seconds, when known. */
   duration: number | null;
 };
@@ -19,8 +25,8 @@ export type PlayerQuality = { value: string; label: string };
 type MediaPlayerProps = {
   queue: PlayerQueueItem[];
   currentUid: string | null;
-  /** The playing track as it is shown: its title (a link when it has a page) and artist. */
-  now: { title: ReactNode; artist?: string | null } | null;
+  /** The playing track as it is shown: its title (a link when it has a page) and the lines under it, such as the composer and the release. */
+  now: { title: ReactNode; lines?: ReactNode[] } | null;
   playing: boolean;
   /** Where playback is, in seconds. */
   position: number;
@@ -37,6 +43,8 @@ type MediaPlayerProps = {
   panelOpen: boolean;
   /** Writes a number of seconds as time. */
   formatTime: (seconds: number) => ReactNode;
+  /** Writes a number of seconds as plain text, for the seek slider's spoken value; without it the slider reads raw seconds. */
+  formatTimeText?: (seconds: number) => string;
   onTogglePanel: () => void;
   onPlayItem: (uid: string) => void;
   onMove: (uid: string, index: number) => void;
@@ -98,7 +106,7 @@ export function MediaPlayer(props: MediaPlayerProps) {
   };
 
   return (
-    <div data-no-print>
+    <section data-no-print aria-label={t.player}>
       {panelOpen && (
         <div className={classes.panel}>
           <div className={classes.panelHead}>
@@ -120,7 +128,19 @@ export function MediaPlayer(props: MediaPlayerProps) {
                 onFocus={(e) => e.currentTarget.select()}
               />
             )}
-            {linkError && <span>{t.permalinkError}</span>}
+            {linkError && <span role="alert">{t.permalinkError}</span>}
+          </div>
+          <div className={classes.queueHead} aria-hidden>
+            <span />
+            <span>{t.queueTitle}</span>
+            <span className={classes.rowCol}>{t.queueComposer}</span>
+            <span className={classes.rowCol}>{t.queueRelease}</span>
+            <span className={classes.rowCol}>{t.queueDisc}</span>
+            <span className={classes.rowCol}>{t.queueTrack}</span>
+            <span>{t.queueRunTime}</span>
+            <span />
+            <span />
+            <span />
           </div>
           <ol className={classes.queue}>
             {queue.map((item, index) => (
@@ -128,6 +148,7 @@ export function MediaPlayer(props: MediaPlayerProps) {
                 key={item.uid}
                 className={classes.row}
                 data-current={item.uid === currentUid}
+                aria-current={item.uid === currentUid ? 'true' : undefined}
                 data-over={overIndex === index && dragUid !== null}
                 draggable
                 onDragStart={() => setDragUid(item.uid)}
@@ -155,11 +176,14 @@ export function MediaPlayer(props: MediaPlayerProps) {
                   className={classes.rowTitle}
                 >
                   {item.title}
-                  {item.artist && <span className={classes.rowMeta}> · {item.artist}</span>}
                 </button>
-                {item.duration !== null && (
-                  <span className={classes.rowMeta}>{formatTime(item.duration)}</span>
-                )}
+                <span className={`${classes.rowCol} ${classes.rowMeta}`}>{item.composer ?? '-'}</span>
+                <span className={`${classes.rowCol} ${classes.rowMeta}`}>{item.release ?? '-'}</span>
+                <span className={`${classes.rowCol} ${classes.rowMeta}`}>{item.discNumber ?? '-'}</span>
+                <span className={`${classes.rowCol} ${classes.rowMeta}`}>{item.trackNumber ?? '-'}</span>
+                <span className={classes.rowMeta}>
+                  {item.duration !== null ? formatTime(item.duration) : '-'}
+                </span>
                 <button
                   type="button"
                   aria-label={t.moveUp}
@@ -190,14 +214,20 @@ export function MediaPlayer(props: MediaPlayerProps) {
       )}
 
       <div className={classes.bar}>
-        <Button variant="outline" size="sm" onClick={props.onTogglePanel} aria-expanded={panelOpen}>
+        <Button variant="outline" size="md" onClick={props.onTogglePanel} aria-expanded={panelOpen}>
           Queue ({queue.length})
         </Button>
-        <div className={classes.now}>
+        <div className={classes.now} aria-live="polite">
           {now && (
             <>
               <div className={classes.nowTitle}>{now.title}</div>
-              <div className={classes.nowArtist}>{now.artist}</div>
+              {now.lines?.map((line, index) => (
+                // The lines are the app's; their order never changes while one track plays.
+                // biome-ignore lint/suspicious/noArrayIndexKey: fixed order
+                <div key={index} className={classes.nowArtist}>
+                  {line}
+                </div>
+              ))}
               {error ? (
                 <div className={classes.nowError} role="alert" title={error}>
                   {fill(t.playbackFailed, { error })}
@@ -231,6 +261,14 @@ export function MediaPlayer(props: MediaPlayerProps) {
             step={1}
             onChange={(e) => props.onSeek(Number(e.target.value))}
             aria-label={t.seek}
+            aria-valuetext={
+              props.formatTimeText
+                ? fill(t.seekValue, {
+                    position: props.formatTimeText(position),
+                    duration: props.formatTimeText(duration),
+                  })
+                : undefined
+            }
           />
           <span className={classes.time}>{formatTime(duration)}</span>
         </div>
@@ -259,6 +297,6 @@ export function MediaPlayer(props: MediaPlayerProps) {
           />
         </div>
       </div>
-    </div>
+    </section>
   );
 }

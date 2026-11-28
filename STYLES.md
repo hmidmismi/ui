@@ -57,6 +57,8 @@ Every size is `base * ratio^step`. A text role asks the type system for a size a
 
 ## Baseline grid
 
+**Not enforced.** Text is no longer snapped: `lineShift`, `lineCentered`, `lineRelative` and `lineMargins` in `preset/type-scale.ts` return no styles, and `linePadded` returns only its block padding. Spacing, control heights and line heights stay on the baseline ladder, the trim still applies, and `check:baseline` is a diagnostic, not a gate. What follows describes the mechanism as it was built, which `lines.ts` and the grid tests still exercise.
+
 With `design.grid.snap`, every trimmed text block is rounded up to whole baselines, with the space added above the capitals, so the baseline of the text sits on a grid line and the next block starts on one. It uses CSS `round()` (Chrome 125, Safari 15.4, Firefox 118). Hairline rules are drawn as inset shadows (`ruleAbove`, `ruleBelow`, `ruleBoth` in `fragments.ts`) so they add no height; a border would push everything under it a pixel off. Control heights are whole baselines. Check it in the playground with the baseline grid on: library text baselines are on a line, to within a pixel. Anything above a block that is not a whole number of baselines tall (a raw border, a fixed height) shifts it.
 
 ## Text in recipes
