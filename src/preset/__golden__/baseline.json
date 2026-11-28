@@ -8842,6 +8842,15 @@
       "drawer": {
        "paddingBlockEnd": "3"
       }
+     },
+     "variants": {
+      "still": {
+       "true": {
+        "head": {
+         "position": "static"
+        }
+       }
+      }
      }
     },
     "statusBanner": {

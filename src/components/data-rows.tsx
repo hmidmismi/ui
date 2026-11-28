@@ -44,6 +44,8 @@ type DataRowsProps = {
   label: string;
   columns: DataRowsColumn[];
   rows: DataRowsRow[];
+  /** Keeps the heading in the list instead of sticking it under the site header, for a list that scrolls in a container of its own. */
+  still?: boolean;
 };
 
 /**
@@ -54,8 +56,8 @@ type DataRowsProps = {
  * @param props - the list's name, its columns and its rows.
  * @returns the list.
  */
-export function DataRows({ label, columns, rows }: DataRowsProps) {
-  const classes = dataRows();
+export function DataRows({ label, columns, rows, still }: DataRowsProps) {
+  const classes = dataRows({ still });
   const id = useId();
   const attributes = (column: DataRowsColumn) => ({
     'data-width': column.width ?? 'text',

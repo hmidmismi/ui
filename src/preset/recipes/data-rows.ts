@@ -103,5 +103,9 @@ export const dataRows = (t: TypeSystem) => {
       },
       drawer: { paddingBlockEnd: '3' },
     },
+    variants: {
+      // A list inside a scrolling container of its own keeps its heading in the container, not under the site header.
+      still: { true: { head: { position: 'static' } } },
+    },
   });
 };
