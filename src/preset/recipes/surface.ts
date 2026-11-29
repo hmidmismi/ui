@@ -32,5 +32,7 @@ export const surface = (tones: readonly string[], t: TypeSystem) =>
         screen: { minHeight: t.viewportHeight('100') },
       },
       place: { center: { alignContent: 'center', justifyItems: 'start' } },
+      // Covers the whole viewport, over everything else, such as the site's header and footer; it scrolls if its content is taller.
+      over: { true: { position: 'fixed', inset: '0', overflowY: 'auto', zIndex: 'modal' } },
     },
   });

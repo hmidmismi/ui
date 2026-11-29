@@ -4092,7 +4092,8 @@
        },
        "center": {
         "alignItems": "center",
-        "textAlign": "center"
+        "textAlign": "center",
+        "width": "100%"
        },
        "end": {
         "alignItems": "flex-end"
@@ -4709,6 +4710,14 @@
        "center": {
         "alignContent": "center",
         "justifyItems": "start"
+       }
+      },
+      "over": {
+       "true": {
+        "position": "fixed",
+        "inset": "0",
+        "overflowY": "auto",
+        "zIndex": "modal"
        }
       }
      }
