@@ -75,7 +75,7 @@ export function FilterMenu({
             size="xs"
             aria-label={chosen ? `Filter by ${label}: ${chosen.name}` : `Filter by ${label}`}
           >
-            <FilterIcon aria-hidden />
+            <FilterIcon aria-hidden size="1em" strokeWidth={1.75} />
           </Button>
         ) : (
           <Button variant="outline" size="md" aria-label={chosen ? `${label}: ${chosen.name}` : label}>

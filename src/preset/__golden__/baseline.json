@@ -8763,8 +8763,20 @@
        },
        "focusVisibleRing": "outside",
        "& svg": {
-        "width": "glyphSm",
-        "height": "glyphSm"
+        "width": "chevron",
+        "height": "auto",
+        "flexShrink": 0
+       },
+       "& svg [data-part]": {
+        "opacity": "0.25",
+        "transitionProperty": "opacity",
+        "transitionDuration": "fast"
+       },
+       "&:hover svg [data-part]": {
+        "opacity": "0.5"
+       },
+       "& svg[data-order=\"ascending\"] [data-part=\"up\"], & svg[data-order=\"descending\"] [data-part=\"down\"]": {
+        "opacity": "1"
        }
       },
       "body": {

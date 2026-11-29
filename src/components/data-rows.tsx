@@ -1,7 +1,22 @@
-import { ArrowDown, ArrowUp } from 'lucide-react';
 import { type HTMLAttributes, type ReactNode, useId } from 'react';
 import { dataRows } from '../../styled-system/recipes';
 import { visuallyHidden } from '../../styled-system/patterns';
+
+/**
+ * The two small triangles after a sortable heading: the one for the current order is dark and the other faint, so the
+ * heading keeps its width whether or not the column is the sorted one.
+ *
+ * @param props - the order the list is in by this column.
+ * @returns the mark.
+ */
+function SortCarets({ order }: { order: 'ascending' | 'descending' | 'none' }) {
+  return (
+    <svg viewBox="0 0 8 12" aria-hidden fill="currentColor" data-order={order}>
+      <path data-part="up" d="M4 0 8 5H0Z" />
+      <path data-part="down" d="M4 12 0 7h8Z" />
+    </svg>
+  );
+}
 
 /** One column of a {@link DataRows} list. */
 export type DataRowsColumn = {
@@ -89,8 +104,7 @@ export function DataRows({ label, columns, rows, still }: DataRowsProps) {
             ) : column.sort ? (
               <button type="button" className={classes.sort} onClick={column.onSort}>
                 {column.label}
-                {column.sort === 'ascending' && <ArrowUp aria-hidden />}
-                {column.sort === 'descending' && <ArrowDown aria-hidden />}
+                <SortCarets order={column.sort} />
               </button>
             ) : (
               column.label

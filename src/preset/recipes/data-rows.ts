@@ -80,7 +80,13 @@ export const dataRows = (t: TypeSystem) => {
         transitionDuration: 'fast',
         _hover: { color: 'accent' },
         focusVisibleRing: 'outside',
-        '& svg': { width: 'glyphSm', height: 'glyphSm' },
+        // The two triangles: a faint pair while the column is not the sorted one, and the current order's dark.
+        '& svg': { width: 'chevron', height: 'auto', flexShrink: 0 },
+        '& svg [data-part]': { opacity: '0.25', transitionProperty: 'opacity', transitionDuration: 'fast' },
+        '&:hover svg [data-part]': { opacity: '0.5' },
+        '& svg[data-order="ascending"] [data-part="up"], & svg[data-order="descending"] [data-part="down"]': {
+          opacity: '1',
+        },
       },
       body: { ...column },
       row: {
