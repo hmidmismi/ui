@@ -73,6 +73,8 @@ export const rowDrawer = defineSlotRecipe({
         '&[data-from="lg"]': { display: { base: 'none', lg: 'block' } },
       },
       '&[data-fit="rows"] [data-part="end"]': { display: 'block', flex: '0 0 token(sizes.squareControl)' },
+      // A drawer with no lengths drops the column, in the heading and in every row.
+      '&[data-time="false"] [data-part="time"]': { display: 'none' },
     },
     head: {
       display: 'flex',

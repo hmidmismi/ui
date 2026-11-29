@@ -7592,6 +7592,9 @@
        "&[data-fit=\"rows\"] [data-part=\"end\"]": {
         "display": "block",
         "flex": "0 0 token(sizes.squareControl)"
+       },
+       "&[data-time=\"false\"] [data-part=\"time\"]": {
+        "display": "none"
        }
       },
       "head": {
@@ -10166,12 +10169,20 @@
        "minWidth": "0",
        "display": "flex",
        "alignItems": "center",
-       "justifyContent": "flex-end",
+       "justifyContent": {
+        "base": "flex-start",
+        "sm": "flex-end"
+       },
        "gap": "4",
        "color": "fg.muted",
        "fontSize": "1rem",
        "lineHeight": "1.5625rem",
-       "whiteSpace": "nowrap"
+       "whiteSpace": "nowrap",
+       "overflowX": "auto",
+       "scrollbarWidth": "none",
+       "&::-webkit-scrollbar": {
+        "display": "none"
+       }
       },
       "wordmark": {
        "gridArea": "mark",
@@ -11725,7 +11736,10 @@
       },
       "list": {
        "display": "flex",
-       "flexWrap": "wrap",
+       "flexWrap": {
+        "base": "wrap",
+        "lg": "nowrap"
+       },
        "gap": "1"
       },
       "key": {
@@ -11733,7 +11747,17 @@
        "placeItems": "center",
        "width": {
         "base": "keyCompact",
-        "sm": "squareControl"
+        "sm": "squareControl",
+        "lg": "auto"
+       },
+       "flex": {
+        "lg": "1 1 0"
+       },
+       "minWidth": {
+        "lg": "0"
+       },
+       "maxWidth": {
+        "lg": "squareControl"
        },
        "height": {
         "base": "keyCompact",

@@ -173,11 +173,15 @@ export const siteNav = (t: TypeSystem) => {
         minWidth: '0',
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'flex-end',
+        justifyContent: { base: 'flex-start', sm: 'flex-end' },
         gap: '4',
         color: 'fg.muted',
         ...textSize('body', 'md'),
         whiteSpace: 'nowrap',
+        // On a phone the row is one line that swipes sideways, with no scrollbar, instead of wrapping onto a second line.
+        overflowX: 'auto',
+        scrollbarWidth: 'none',
+        '&::-webkit-scrollbar': { display: 'none' },
       },
       wordmark: {
         gridArea: 'mark',

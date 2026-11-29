@@ -96,6 +96,8 @@ type RowDrawerProps = {
   children: ReactNode;
   /** `rows` when the drawer sits under a {@link DataRows} row, so its edges meet that row's; the default suits expandable plated rows. */
   fit?: 'plated' | 'rows';
+  /** Whether the drawer has the length column. Leave it out (`false`) when no item has a length, so the column is not a row of dashes. Defaults to `true`. */
+  withTime?: boolean;
 };
 
 /**
@@ -105,12 +107,12 @@ type RowDrawerProps = {
  * @param props - the id, the summary, the link, the list's name and the items.
  * @returns the drawer.
  */
-export function RowDrawer({ id, summary, link, listLabel, children, fit }: RowDrawerProps) {
+export function RowDrawer({ id, summary, link, listLabel, children, fit, withTime = true }: RowDrawerProps) {
   const classes = rowDrawer({ fit });
   const t = useUiText();
 
   return (
-    <div id={id} className={classes.root} data-fit={fit ?? 'plated'}>
+    <div id={id} className={classes.root} data-fit={fit ?? 'plated'} data-time={withTime ? 'true' : 'false'}>
       <div className={classes.head}>
         <span>{summary}</span>
         {link(classes.link)}
@@ -124,7 +126,9 @@ export function RowDrawer({ id, summary, link, listLabel, children, fit }: RowDr
         </span>
         <span className={classes.detail}>{t.drawerDetail}</span>
         <Spacers classes={classes} />
-        <span className={classes.time}>{t.drawerTime}</span>
+        <span className={classes.time} data-part="time">
+          {t.drawerTime}
+        </span>
       </div>
       <ol className={classes.list} tabIndex={0} aria-label={listLabel}>
         {children}
@@ -161,7 +165,7 @@ type DrawerItemProps = {
   /** A detail line, such as the composers; hidden on narrow screens. */
   detail?: ReactNode;
   /** The formatted length. */
-  time: ReactNode;
+  time?: ReactNode;
 };
 
 /**
@@ -185,7 +189,9 @@ export function DrawerItem({ group, number, title, detail, time }: DrawerItemPro
       </span>
       <span className={classes.detail}>{detail ?? ''}</span>
       <Spacers classes={classes} />
-      <span className={classes.time}>{time}</span>
+      <span className={classes.time} data-part="time">
+        {time}
+      </span>
     </li>
   );
 }

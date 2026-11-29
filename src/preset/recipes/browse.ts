@@ -93,11 +93,15 @@ export const indexBar = (t: TypeSystem) => {
         background: 'canvas',
         ...ruleBelow,
       },
-      list: { display: 'flex', flexWrap: 'wrap', gap: '1' },
+      // From the large breakpoint the keys share one line, so the sticky strip is one key high, not two or three.
+      list: { display: 'flex', flexWrap: { base: 'wrap', lg: 'nowrap' }, gap: '1' },
       key: {
         display: 'grid',
         placeItems: 'center',
-        width: { base: 'keyCompact', sm: 'squareControl' },
+        width: { base: 'keyCompact', sm: 'squareControl', lg: 'auto' },
+        flex: { lg: '1 1 0' },
+        minWidth: { lg: '0' },
+        maxWidth: { lg: 'squareControl' },
         height: { base: 'keyCompact', sm: 'squareControl' },
         color: 'fg.default',
         fontFamily: 'display',
