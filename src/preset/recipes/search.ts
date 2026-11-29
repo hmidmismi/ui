@@ -89,6 +89,23 @@ export const searchField = (t: TypeSystem) => {
         ...textSize('body', 'sm'),
       },
     },
+    variants: {
+      // `compact` is the field for a list's own header: body size, as wide as `sizes.field` and no more, with no keycap.
+      size: {
+        large: {},
+        compact: {
+          root: { marginBlockStart: '0', gap: '2', width: 'full', maxWidth: 'field' },
+          icon: { width: 'glyph', height: 'glyph' },
+          input: {
+            fontFamily: 'body',
+            height: 'control.md',
+            ...textSize('body', 'md'),
+          },
+          hint: { display: 'none' },
+        },
+      },
+    },
+    defaultVariants: { size: 'large' },
   });
 };
 

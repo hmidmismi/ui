@@ -14,6 +14,8 @@ type SearchFieldProps = {
   placeholder: string;
   /** The input element, so a key such as `/` can focus it. */
   inputRef?: Ref<HTMLInputElement>;
+  /** `large` is the page's own search; `compact` is a list's, at body size and no wider than a field. Defaults to `large`. */
+  size?: 'large' | 'compact';
 };
 
 /**
@@ -23,10 +25,10 @@ type SearchFieldProps = {
  * @param props - the text, the change handler, the placeholder and the input ref.
  * @returns the search form.
  */
-export function SearchField({ value, onChange, placeholder, inputRef }: SearchFieldProps) {
+export function SearchField({ value, onChange, placeholder, inputRef, size }: SearchFieldProps) {
   const t = useUiText();
   const id = useId();
-  const classes = searchField();
+  const classes = searchField({ size });
 
   return (
     <form

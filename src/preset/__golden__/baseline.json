@@ -10906,6 +10906,35 @@
        "fontSize": "0.8333rem",
        "lineHeight": "1.25rem"
       }
+     },
+     "variants": {
+      "size": {
+       "large": {},
+       "compact": {
+        "root": {
+         "marginBlockStart": "0",
+         "gap": "2",
+         "width": "full",
+         "maxWidth": "field"
+        },
+        "icon": {
+         "width": "glyph",
+         "height": "glyph"
+        },
+        "input": {
+         "fontFamily": "body",
+         "height": "control.md",
+         "fontSize": "1rem",
+         "lineHeight": "1.5625rem"
+        },
+        "hint": {
+         "display": "none"
+        }
+       }
+      }
+     },
+     "defaultVariants": {
+      "size": "large"
      }
     },
     "filterRow": {
