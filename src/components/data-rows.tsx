@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUp } from 'lucide-react';
 import { type HTMLAttributes, type ReactNode, useId } from 'react';
 import { dataRows } from '../../styled-system/recipes';
 import { visuallyHidden } from '../../styled-system/patterns';
@@ -16,6 +17,12 @@ export type DataRowsColumn = {
   end?: boolean;
   /** Shows the heading to screen readers only, for a column with no visible heading. */
   hiddenLabel?: boolean;
+  /** Makes the heading a button that sorts by the column: which way the list is sorted by it now, or `none`. Needs `onSort`. */
+  sort?: 'ascending' | 'descending' | 'none';
+  /** Called when the sort button is pressed. */
+  onSort?: () => void;
+  /** A control after the heading, such as a filter menu for the column. */
+  control?: ReactNode;
 };
 
 /** One row of a {@link DataRows} list. */
@@ -70,8 +77,25 @@ export function DataRows({ label, columns, rows, still }: DataRowsProps) {
       {/* The heading row is a direct child of the table, not wrapped in a row group, so that it sticks for the whole list. */}
       <div role="row" className={classes.head}>
         {columns.map((column) => (
-          <div key={column.key} role="columnheader" className={classes.headCell} {...attributes(column)}>
-            {column.hiddenLabel ? <span className={visuallyHidden()}>{column.label}</span> : column.label}
+          <div
+            key={column.key}
+            role="columnheader"
+            className={classes.headCell}
+            aria-sort={column.sort && column.sort !== 'none' ? column.sort : undefined}
+            {...attributes(column)}
+          >
+            {column.hiddenLabel ? (
+              <span className={visuallyHidden()}>{column.label}</span>
+            ) : column.sort ? (
+              <button type="button" className={classes.sort} onClick={column.onSort}>
+                {column.label}
+                {column.sort === 'ascending' && <ArrowUp aria-hidden />}
+                {column.sort === 'descending' && <ArrowDown aria-hidden />}
+              </button>
+            ) : (
+              column.label
+            )}
+            {column.control}
           </div>
         ))}
       </div>

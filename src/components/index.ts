@@ -40,6 +40,7 @@ export * from './sidebar';
 export * from './app-shell';
 export * from './data-rows';
 export * from './editing';
+export * from './filter-menu';
 export * from './modal';
 export * from './page-parts';
 export * from './status-chip';

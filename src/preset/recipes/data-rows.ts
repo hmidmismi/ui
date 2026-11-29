@@ -34,7 +34,7 @@ export const dataRows = (t: TypeSystem) => {
 
   return defineSlotRecipe({
     className: 'data-rows',
-    slots: ['root', 'head', 'headCell', 'body', 'row', 'cell', 'toggle', 'drawer'],
+    slots: ['root', 'head', 'headCell', 'sort', 'body', 'row', 'cell', 'toggle', 'drawer'],
     base: {
       root: { ...column, minWidth: '0' },
       // The heading stays in view under the site header and, from the small breakpoint, under the letter strip (`--lh`,
@@ -54,7 +54,34 @@ export const dataRows = (t: TypeSystem) => {
         ...bleedHeading,
         ...ruleBelowOf('fg.default'),
       },
-      headCell: { ...cell, ...textSize('body', 'md') },
+      // A heading holds its text, a sort arrow and perhaps a filter control in a line; the columns that appear from a
+      // breakpoint do so as flex boxes, like the rest.
+      headCell: {
+        ...cell,
+        ...textSize('body', 'md'),
+        display: 'flex',
+        alignItems: 'center',
+        columnGap: '1',
+        '&[data-end="true"]': { textAlign: 'end', justifyContent: 'flex-end' },
+        '&[data-from="sm"]': { display: { base: 'none', sm: 'flex' } },
+        '&[data-from="md"]': { display: { base: 'none', md: 'flex' } },
+        '&[data-from="lg"]': { display: { base: 'none', lg: 'flex' } },
+        '&[aria-sort]': { color: 'fg.default' },
+      },
+      // The heading as a sort button: the text with an arrow while it is the sorted column; it turns accent on hover.
+      sort: {
+        display: 'inline-flex',
+        alignItems: 'center',
+        columnGap: '1',
+        font: 'inherit',
+        color: 'inherit',
+        cursor: 'pointer',
+        transitionProperty: 'color',
+        transitionDuration: 'fast',
+        _hover: { color: 'accent' },
+        focusVisibleRing: 'outside',
+        '& svg': { width: 'glyphSm', height: 'glyphSm' },
+      },
       body: { ...column },
       row: {
         display: 'flex',

@@ -4,6 +4,7 @@ import { accordion } from './accordion';
 import { adminBar, fieldStatus, pageBar, signInForm, viewSwitch } from './admin';
 import { alert } from './alert';
 import { dataRows } from './data-rows';
+import { filterMenu } from './filter-menu';
 import { formGroup, formSection, inlineEdit, pickList, richEditor } from './editing';
 import { checkList, count, filterBar, listSection, pageTabs, sidePanel, splitPage, titleRow, toolbar } from './page-parts';
 import { figures, statusBanner, statusChip } from './status-chip';
@@ -150,6 +151,7 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
           sidebar: sidebar(t),
       appShell: appShell(t),
       dataRows: dataRows(t),
+      filterMenu: filterMenu(t),
       statusBanner,
       figures: figures(t),
       checkList: checkList(t),
