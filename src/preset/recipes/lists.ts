@@ -31,14 +31,14 @@ export const listFilter = (t: TypeSystem) => {
  */
 export const rowDrawer = defineSlotRecipe({
   className: 'row-drawer',
-  slots: ['root', 'head', 'link', 'heading', 'list', 'row', 'lead', 'disc', 'number', 'title', 'composer', 'spacer', 'time', 'end'],
+  slots: ['root', 'head', 'link', 'heading', 'list', 'row', 'lead', 'group', 'number', 'title', 'detail', 'spacer', 'time', 'end'],
   variants: {
     indent: {
       plate: {},
       number: { root: { paddingInlineStart: { base: '4', sm: '12' } } },
     },
     // How the drawer fits the row above it. `plated` rows overhang their column by one gutter. Under a `dataRows` row
-    // (`rows`) the drawer overhangs by one inset and its cells take the same shares as that row's, so a track's composer sits
+    // (`rows`) the drawer overhangs by one inset and its cells take the same shares as that row's, so a track's detail sits
     // under the row's Composer column and its run time under the Year column; the empty cells stand for the columns it has
     // no value for and hide at the same widths. All the tracks show, with no scrolling box of their own.
     fit: {
@@ -92,7 +92,7 @@ export const rowDrawer = defineSlotRecipe({
       overflowY: 'auto',
       scrollbarWidth: 'thin',
     },
-    // The heading and every row share these cells: the lead (disc, track and title), the composer (from the medium
+    // The heading and every row share these cells: the lead (group, number and title), the detail (from the medium
     // breakpoint), spacers for the columns of the row above, and the run time.
     heading: {
       display: 'flex',
@@ -119,10 +119,10 @@ export const rowDrawer = defineSlotRecipe({
       columnGap: '3',
       alignItems: 'baseline',
     },
-    disc: { color: 'fg.muted', fontVariantNumeric: 'tabular-nums' },
+    group: { color: 'fg.muted', fontVariantNumeric: 'tabular-nums' },
     number: { color: 'fg.muted', fontVariantNumeric: 'tabular-nums' },
     title: { minWidth: '0', overflowWrap: 'anywhere', transitionProperty: 'color', transitionDuration: 'fast' },
-    composer: {
+    detail: {
       display: { base: 'none', md: 'block' },
       flex: '2 1 0',
       minWidth: '0',

@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useRef } from 'react';
 import {
-  letterBar,
+  indexBar,
   rangeColumns,
   rangeNav,
   rangeSections,
@@ -8,14 +8,7 @@ import {
 import { useActiveSection } from '../hooks/use-active-section';
 import { useMeasuredHeight } from '../hooks/use-measured-height';
 import { useScrollEdges } from '../hooks/use-scroll-edges';
-import { LinkNav, linkNavClass } from './link-nav';
 import { Text } from './typography';
-
-/** @deprecated Named for its first use; it is {@link LinkNav}. */
-export const BrowseNav = LinkNav;
-
-/** @deprecated Named for its first use; it is {@link linkNavClass}. */
-export const browseLinkClass = linkNavClass;
 
 /**
  * The grid that holds the columns of a browse list: one column on phones, two from 640px, three from 960px and five
@@ -97,8 +90,8 @@ export function RangeItem({ note, context, link, children }: RangeItemProps) {
   );
 }
 
-/** Props for {@link LetterBar}. */
-type LetterBarProps = {
+/** Props for {@link IndexBar}. */
+type IndexBarProps = {
   /** The accessible name of the navigation. */
   label: string;
   /** The keys, from {@link LetterKey}. */
@@ -106,13 +99,13 @@ type LetterBarProps = {
 };
 
 /**
- * The sticky strip of letter keys above a letter list. Slot recipe `letterBar`.
+ * The sticky strip of letter keys above a letter list. Slot recipe `indexBar`.
  *
  * @param props - the name and the keys.
  * @returns the navigation.
  */
-export function LetterBar({ label, children }: LetterBarProps) {
-  const classes = letterBar();
+export function IndexBar({ label, children }: IndexBarProps) {
+  const classes = indexBar();
   const root = useRef<HTMLElement>(null);
   useMeasuredHeight(root, '--lh');
 
@@ -123,7 +116,7 @@ export function LetterBar({ label, children }: LetterBarProps) {
   );
 }
 
-/** Props for {@link LetterKeyLink}. */
+/** Props for {@link IndexKeyLink}. */
 type LetterKeyProps = {
   /** The letter shown. */
   letter: string;
@@ -145,13 +138,13 @@ export type LetterLinkProps = {
 };
 
 /**
- * One key of a {@link LetterBar}: a link, or a dimmed dashed block when the letter is empty.
+ * One key of a {@link IndexBar}: a link, or a dimmed dashed block when the letter is empty.
  *
  * @param props - the letter, its name, its state and the link builder.
  * @returns the key.
  */
-export function LetterKeyLink({ letter, label, current, disabled, link }: LetterKeyProps) {
-  const className = letterBar().key;
+export function IndexKeyLink({ letter, label, current, disabled, link }: LetterKeyProps) {
+  const className = indexBar().key;
 
   if (disabled) {
     return (

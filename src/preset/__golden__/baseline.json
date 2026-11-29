@@ -3818,13 +3818,13 @@
       }
      }
     },
-    "playableRow": {
+    "currentRow": {
      "className": "playable-row",
      "staticCss": [
       "*"
      ],
      "variants": {
-      "playing": {
+      "current": {
        "true": {
         "& td": {
          "background": "accent.3"
@@ -6981,8 +6981,8 @@
       }
      }
     },
-    "recordHeader": {
-     "className": "record-header",
+    "pageHeader": {
+     "className": "page-header",
      "staticCss": [
       "*"
      ],
@@ -7506,10 +7506,10 @@
       "list",
       "row",
       "lead",
-      "disc",
+      "group",
       "number",
       "title",
-      "composer",
+      "detail",
       "spacer",
       "time",
       "end"
@@ -7632,7 +7632,7 @@
        "columnGap": "3",
        "alignItems": "baseline"
       },
-      "disc": {
+      "group": {
        "color": "fg.muted",
        "fontVariantNumeric": "tabular-nums"
       },
@@ -7646,7 +7646,7 @@
        "transitionProperty": "color",
        "transitionDuration": "fast"
       },
-      "composer": {
+      "detail": {
        "display": {
         "base": "none",
         "md": "block"
@@ -11691,7 +11691,7 @@
       }
      }
     },
-    "letterBar": {
+    "indexBar": {
      "className": "letter-bar",
      "slots": [
       "root",

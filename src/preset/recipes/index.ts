@@ -10,7 +10,7 @@ import { figures, statusBanner, statusChip } from './status-chip';
 import { appShell } from './app-shell';
 import { badge } from './badge';
 import { codeBlock, disclosure, quote, timeline } from './blocks';
-import { letterBar, rangeColumns, rangeNav, rangeSections } from './browse';
+import { indexBar, rangeColumns, rangeNav, rangeSections } from './browse';
 import { linkNav } from './link-nav';
 import { button } from './button';
 import { card } from './card';
@@ -61,9 +61,9 @@ import { spinner } from './spinner';
 import { statusBadge } from './status';
 import { styleguide } from './styleguide';
 import { table } from './table';
-import { playableRow, scrollX, tableCell } from './table-parts';
+import { currentRow, scrollX, tableCell } from './table-parts';
 import { tabs } from './tabs';
-import { recordHeader } from './record';
+import { pageHeader } from './page-header';
 import { hue, scrollList } from './tile';
 import { toast } from './toast';
 import { toggleGroup } from './toggle-group';
@@ -84,7 +84,7 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
     recipes: {
       scrollX,
       tableCell: tableCell(t),
-      playableRow,
+      currentRow,
       itemList: itemList(t),
       layoutStack,
       columnGrid,
@@ -139,7 +139,7 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
       videoFrame: videoFrame(t),
       combobox,
       styleguide: styleguide(t),
-      recordHeader: recordHeader(t),
+      pageHeader: pageHeader(t),
       row: row(t),
       rowDrawer,
       section: section(t, names.tones),
@@ -181,7 +181,7 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
       rangeColumns: rangeColumns(t),
       rangeNav: rangeNav(t),
       rangeSections: rangeSections(t),
-      letterBar: letterBar(t),
+      indexBar: indexBar(t),
       accordion,
       checkbox,
       dialog,

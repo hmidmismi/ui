@@ -118,13 +118,13 @@ export function RowDrawer({ id, summary, link, listLabel, children, fit }: RowDr
       <div className={classes.heading} aria-hidden>
         <span className={classes.end} data-part="end" />
         <span className={classes.lead}>
-          <span>{t.queueDisc}</span>
-          <span>{t.queueTrack}</span>
-          <span>{t.queueTitle}</span>
+          <span>{t.drawerGroup}</span>
+          <span>{t.drawerNumber}</span>
+          <span>{t.drawerTitle}</span>
         </span>
-        <span className={classes.composer}>{t.queueComposer}</span>
+        <span className={classes.detail}>{t.drawerDetail}</span>
         <Spacers classes={classes} />
-        <span className={classes.time}>{t.queueRunTime}</span>
+        <span className={classes.time}>{t.drawerTime}</span>
       </div>
       <ol className={classes.list} tabIndex={0} aria-label={listLabel}>
         {children}
@@ -152,38 +152,38 @@ function Spacers({ classes }: { classes: ReturnType<typeof rowDrawer> }) {
 
 /** Props for {@link DrawerItem}. */
 type DrawerItemProps = {
-  /** The disc the item is on. */
-  disc: ReactNode;
-  /** The item number on its disc. */
+  /** The group the item is in, such as the disc a track is on. */
+  group: ReactNode;
+  /** The item number within its group. */
   number: ReactNode;
   /** The title. */
   title: ReactNode;
-  /** The composers, as one line; hidden on narrow screens. */
-  composer?: ReactNode;
+  /** A detail line, such as the composers; hidden on narrow screens. */
+  detail?: ReactNode;
   /** The formatted length. */
   time: ReactNode;
 };
 
 /**
- * One item in a {@link RowDrawer}: the disc and track numbers, the title (accent on hover), the composer and the length.
+ * One item in a {@link RowDrawer}: the group and number, the title (accent on hover), a detail and the length.
  *
- * @param props - the numbers, the title, the composer and the length.
+ * @param props - the group, the number, the title, the detail and the length.
  * @returns the row.
  */
-export function DrawerItem({ disc, number, title, composer, time }: DrawerItemProps) {
+export function DrawerItem({ group, number, title, detail, time }: DrawerItemProps) {
   const classes = rowDrawer();
 
   return (
     <li className={classes.row}>
       <span className={classes.end} data-part="end" aria-hidden />
       <span className={classes.lead}>
-        <span className={classes.disc}>{disc}</span>
+        <span className={classes.group}>{group}</span>
         <span className={classes.number}>{number}</span>
         <span className={classes.title} data-part="title">
           {title}
         </span>
       </span>
-      <span className={classes.composer}>{composer ?? ''}</span>
+      <span className={classes.detail}>{detail ?? ''}</span>
       <Spacers classes={classes} />
       <span className={classes.time}>{time}</span>
     </li>

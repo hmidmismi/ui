@@ -77,7 +77,7 @@ export const rangeColumns = (t: TypeSystem) => {
  * The strip of letters above a letter list: 40px square keys (36px on phones) set in the display face, sticky under the
  * header bar. The current letter is inverted; a letter with no entries is dashed and dimmed and is not a link.
  */
-export const letterBar = (t: TypeSystem) => {
+export const indexBar = (t: TypeSystem) => {
   const { textSize, lineCentered } = t;
   return defineSlotRecipe({
     className: 'letter-bar',
