@@ -137,3 +137,26 @@ export const bleedHeading: SystemStyleObject = {
   marginInline: 'calc(-1 * token(spacing.2))',
   paddingInline: 'token(spacing.2)',
 };
+
+/** The ring of a square toggle in the accent color, drawn as a shadow so it adds nothing to the box. */
+export const accentRing = 'inset 0 0 0 token(borderWidths.hairline) token(colors.accent)';
+
+/**
+ * A bordered square button that shows `+` or `-` and says whether something is open: muted, accent on hover and while
+ * open (`aria-expanded`). A row's drawer button and a filter panel's toggle are this one.
+ */
+export const squareToggle: SystemStyleObject = {
+  display: 'grid',
+  placeItems: 'center',
+  width: 'squareControl',
+  height: 'squareControl',
+  color: 'fg.muted',
+  ...ringed,
+  borderRadius: 'sm',
+  cursor: 'pointer',
+  transitionProperty: 'color, box-shadow',
+  transitionDuration: 'fast',
+  _hover: { color: 'accent', boxShadow: accentRing },
+  '&[aria-expanded="true"], &[data-open]': { color: 'accent', boxShadow: accentRing },
+  focusVisibleRing: 'outside',
+};

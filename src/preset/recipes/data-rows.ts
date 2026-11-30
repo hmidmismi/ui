@@ -1,8 +1,5 @@
 import { defineSlotRecipe } from '@pandacss/dev';
-import { belowHeader, bleedHeading, bleedRow, column, ringed, ruleBelowOf, stickBelowHeader } from '../fragments';
-
-/** The toggle's ring in the accent color, drawn as a shadow so it adds nothing to the box. */
-const accentRing = 'inset 0 0 0 token(borderWidths.hairline) token(colors.accent)';
+import { belowHeader, bleedHeading, bleedRow, column, ruleBelowOf, squareToggle, stickBelowHeader } from '../fragments';
 import { currentFill } from '../interaction';
 import type { TypeSystem } from '../type-scale';
 
@@ -18,25 +15,39 @@ import type { TypeSystem } from '../type-scale';
 export const dataRows = (t: TypeSystem) => {
   const { textSize } = t;
 
+  /**
+   * The width of the list, in em, from which a column marked `from` shows. It is the list's own width, not the screen's, so
+   * a list beside a side panel drops its columns sooner. Each step is room for one more column of about nine em, with
+   * its gap, over the title, label and year that always show.
+   */
+  const FROM = { sm: '33em', md: '43em', lg: '53em', xl: '63em' } as const;
+  /** Hides a column marked `from` until the list is wide enough, showing it as `display`. */
+  const fromRules = (display: 'block' | 'flex') =>
+    Object.fromEntries(
+      Object.entries(FROM).map(([name, width]) => [
+        `&[data-from="${name}"]`,
+        { display: 'none', [`@container (min-width: ${width})`]: { display } },
+      ])
+    );
+
   /** What every cell shares: its share of the row, and the breakpoint below which it is hidden. */
   const cell = {
-    minWidth: '0',
+    // A column is never narrower than its longest word, so a word is not split; the columns that drop out keep the rest wide.
+    minWidth: 'min-content',
     '&[data-width="lead"]': { flex: '4 1 0' },
     '&[data-width="text"]': { flex: '2 1 0' },
     '&[data-width="short"]': { flex: '0 0 token(sizes.tableColumnShort)' },
     '&[data-width="action"]': { flex: '0 0 token(sizes.squareControl)' },
     '&[data-width="actions"]': { flex: '0 0 token(sizes.actionsColumn)' },
     '&[data-end="true"]': { textAlign: 'end' },
-    '&[data-from="sm"]': { display: { base: 'none', sm: 'block' } },
-    '&[data-from="md"]': { display: { base: 'none', md: 'block' } },
-    '&[data-from="lg"]': { display: { base: 'none', lg: 'block' } },
+    ...fromRules('block'),
   } as const;
 
   return defineSlotRecipe({
     className: 'data-rows',
-    slots: ['root', 'head', 'headCell', 'sort', 'body', 'row', 'cell', 'toggle', 'drawer'],
+    slots: ['root', 'head', 'headCell', 'sort', 'body', 'row', 'subrow', 'cell', 'toggle', 'drawer'],
     base: {
-      root: { ...column, minWidth: '0' },
+      root: { ...column, minWidth: '0', containerType: 'inline-size' },
       // The heading stays in view under the site header and, from the small breakpoint, under the letter strip (`--lh`,
       // published by the strip), so every column is named however far the list is scrolled.
       head: {
@@ -63,12 +74,10 @@ export const dataRows = (t: TypeSystem) => {
         alignItems: 'center',
         columnGap: '1',
         '&[data-end="true"]': { textAlign: 'end', justifyContent: 'flex-end' },
-        '&[data-from="sm"]': { display: { base: 'none', sm: 'flex' } },
-        '&[data-from="md"]': { display: { base: 'none', md: 'flex' } },
-        '&[data-from="lg"]': { display: { base: 'none', lg: 'flex' } },
+        ...fromRules('flex'),
         '&[aria-sort]': { color: 'fg.default' },
       },
-      // The heading as a sort button: the text with an arrow while it is the sorted column; it turns accent on hover.
+      // The heading as a sort button: the text with a sort icon; it turns accent on hover.
       sort: {
         display: 'inline-flex',
         alignItems: 'center',
@@ -80,13 +89,10 @@ export const dataRows = (t: TypeSystem) => {
         transitionDuration: 'fast',
         _hover: { color: 'accent' },
         focusVisibleRing: 'outside',
-        // The two triangles: a faint pair while the column is not the sorted one, and the current order's dark.
-        '& svg': { width: 'chevron', height: 'auto', flexShrink: 0 },
-        '& svg [data-part]': { opacity: '0.25', transitionProperty: 'opacity', transitionDuration: 'fast' },
-        '&:hover svg [data-part]': { opacity: '0.5' },
-        '& svg[data-order="ascending"] [data-part="up"], & svg[data-order="descending"] [data-part="down"]': {
-          opacity: '1',
-        },
+        // The sort icon: faint while the column is not the sorted one, full for the current order.
+        '& svg': { flexShrink: 0, opacity: '0.4', transitionProperty: 'opacity', transitionDuration: 'fast' },
+        '&:hover svg': { opacity: '0.7' },
+        '& svg:not([data-order="none"])': { opacity: '1' },
       },
       body: { ...column },
       row: {
@@ -111,8 +117,10 @@ export const dataRows = (t: TypeSystem) => {
         ...cell,
         ...textSize('body', 'md'),
         color: 'fg.muted',
-        // Text wraps rather than being cut with an ellipsis, so a long name is never hidden.
-        overflowWrap: 'anywhere',
+        // Text wraps between words rather than being cut with an ellipsis; a word is only split when it is wider than its
+        // column, which the columns that drop out (`from`) keep rare.
+        overflowWrap: 'break-word',
+        hyphens: 'none',
         '&[data-width="lead"]': { flex: '4 1 0', color: 'fg.default', fontWeight: 'medium' },
         '&[data-width="short"], &[data-width="action"]': { fontVariantNumeric: 'tabular-nums' },
         // A button that is the cell's content (not the drawer's toggle) reads as the cell's text and wraps like it.
@@ -127,21 +135,19 @@ export const dataRows = (t: TypeSystem) => {
         // A link in a cell reads as the cell's text and turns gold on hover, like the rows of the other lists.
         '& a': { color: 'inherit', transitionProperty: 'color', transitionDuration: 'fast', _hover: { color: 'secondary' } },
       },
-      // A bordered square, so it reads as a button; it turns accent on hover and while its drawer is open.
-      toggle: {
-        display: 'grid',
-        placeItems: 'center',
-        width: 'squareControl',
-        height: 'squareControl',
-        color: 'fg.muted',
-        ...ringed,
-        borderRadius: 'sm',
-        cursor: 'pointer',
-        transitionProperty: 'color, box-shadow',
-        transitionDuration: 'fast',
-        _hover: { color: 'accent', boxShadow: accentRing },
-        '&[aria-expanded="true"]': { color: 'accent', boxShadow: accentRing },
-        focusVisibleRing: 'outside',
+      toggle: squareToggle,
+      // A row under an open row that has the same cells in the same columns, such as a release's tracks: no tint of its own,
+      // and the record's name at the body weight, so it reads as part of the open row.
+      subrow: {
+        display: 'flex',
+        alignItems: 'center',
+        columnGap: '4',
+        paddingBlock: '1',
+        ...bleedRow,
+        '&::after': { display: 'none' },
+        '& [data-width="lead"]': { fontWeight: 'normal' },
+        // The track number sits under the open row's button, centered on it.
+        '& [data-width="action"]': { display: 'grid', placeItems: 'center' },
       },
       drawer: { paddingBlockEnd: '3' },
     },

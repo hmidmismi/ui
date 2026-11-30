@@ -4,6 +4,7 @@ import { accordion } from './accordion';
 import { adminBar, fieldStatus, pageBar, signInForm, viewSwitch } from './admin';
 import { alert } from './alert';
 import { dataRows } from './data-rows';
+import { facetList } from './facet-list';
 import { filterMenu } from './filter-menu';
 import { formGroup, formSection, inlineEdit, pickList, richEditor } from './editing';
 import { checkList, count, filterBar, listSection, pageTabs, sidePanel, splitPage, titleRow, toolbar } from './page-parts';
@@ -55,6 +56,7 @@ import { popover } from './popover';
 import { radioGroup } from './radio-group';
 import { createRoles } from './roles';
 import { chip, filterRow, searchField, typeahead } from './search';
+import { stickyBar } from './sticky-bar';
 import { section, sectionGroup } from './section';
 import { surface } from './surface';
 import { select } from './select';
@@ -110,6 +112,7 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
       layers,
       scrollList,
       chip: chip(t),
+      stickyBar,
       pageColumn,
       skipLink: skipLink(t),
       pageBar,
@@ -151,6 +154,7 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
           sidebar: sidebar(t),
       appShell: appShell(t),
       dataRows: dataRows(t),
+      facetList: facetList(t),
       filterMenu: filterMenu(t),
       statusBanner,
       figures: figures(t),

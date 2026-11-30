@@ -1,8 +1,26 @@
 import { Search } from 'lucide-react';
-import { type ReactNode, type Ref, useId } from 'react';
+import { type ReactNode, type Ref, useId, useState } from 'react';
 import { visuallyHidden } from '../../styled-system/patterns';
 import { chip, filterRow, listFilter, searchField } from '../../styled-system/recipes';
-import { useUiText } from './ui-text';
+import { fill, useUiText } from './ui-text';
+
+/** One chip in a {@link SearchField}: a word or a record the search is narrowed to. */
+export type SearchTerm = {
+  /** Identifies the chip to {@link SearchFieldProps.onRemoveTerm}. */
+  key: string;
+  /** The text, such as `violin` or `Bach`. */
+  label: string;
+  /** What the text names, such as `Composer`; absent for a plain word. */
+  kind?: string;
+};
+
+/** A group of suggestions in a {@link SearchField}'s list: one kind of record and the records of it that match. */
+export type SearchSuggestionGroup = {
+  key: string;
+  /** The group's heading, such as `Composers`. */
+  label: string;
+  options: { id: string; name: string; /** How many results the record has. */ count?: number }[];
+};
 
 /** Props for {@link SearchField}. */
 type SearchFieldProps = {
@@ -16,19 +34,55 @@ type SearchFieldProps = {
   inputRef?: Ref<HTMLInputElement>;
   /** `large` is the page's own search; `compact` is a list's, at body size and no wider than a field. Defaults to `large`. */
   size?: 'large' | 'compact';
+  /** The chips in the field, before the text: what the search is already narrowed to. */
+  terms?: SearchTerm[];
+  /** Called with a chip's key when its × is pressed, or when Backspace in an empty field takes the last one off. */
+  onRemoveTerm?: (key: string) => void;
+  /** Called with the text when Enter is pressed and no suggestion is highlighted, to make a word chip of it. */
+  onAddWord?: (text: string) => void;
+  /** Called by Clear and by Escape in an empty field, to take every chip off. */
+  onClear?: () => void;
+  /** Records the text matches, grouped by kind, in a list under the field. Needs `onPick`. */
+  suggestions?: SearchSuggestionGroup[];
+  /** Called with a group's key and a record's id when a suggestion is chosen. */
+  onPick?: (group: string, id: string) => void;
 };
 
 /**
- * The big search field: the magnifier, an input, a Clear button while there is text and a `/` keycap hint (phones hide
- * it). It is a `search` landmark with a visually hidden label. Escape clears it. Slot recipe `searchField`.
+ * The search field: the magnifier, the chips the search is narrowed to, an input, a Clear button and, when there are
+ * suggestions, a list of the records the text matches, grouped by kind. Enter chooses the highlighted suggestion or else
+ * makes a chip of the text as a word; Backspace in an empty field takes the last chip off; the arrow keys move through
+ * the suggestions and Escape closes them, then clears. A `search` landmark with a visually hidden label and the combobox
+ * pattern for the list. Slot recipe `searchField`.
  *
- * @param props - the text, the change handler, the placeholder and the input ref.
+ * @param props - the text, the chips, the suggestions and their handlers.
  * @returns the search form.
  */
-export function SearchField({ value, onChange, placeholder, inputRef, size }: SearchFieldProps) {
+export function SearchField({
+  value,
+  onChange,
+  placeholder,
+  inputRef,
+  size,
+  terms = [],
+  onRemoveTerm,
+  onAddWord,
+  onClear,
+  suggestions = [],
+  onPick,
+}: SearchFieldProps) {
   const t = useUiText();
   const id = useId();
   const classes = searchField({ size });
+  const [focused, setFocused] = useState(false);
+  const [active, setActive] = useState(-1);
+  const flat = suggestions.flatMap((group) => group.options.map((option) => ({ group: group.key, ...option })));
+  const open = focused && flat.length > 0 && value.trim() !== '';
+  const optionId = (index: number) => `${id}-option-${index}`;
+  const clearAll = () => {
+    onChange('');
+    onClear?.();
+  };
 
   return (
     <form
@@ -41,28 +95,112 @@ export function SearchField({ value, onChange, placeholder, inputRef, size }: Se
         {t.search}
       </label>
       <Search className={classes.icon} aria-hidden />
-      <input
-        id={id}
-        ref={inputRef}
-        className={classes.input}
-        type="search"
-        enterKeyHint="search"
-        spellCheck={false}
-        placeholder={placeholder}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.key === 'Escape') onChange('');
-        }}
-      />
-      {value !== '' && (
-        <button type="button" className={classes.clear} onClick={() => onChange('')}>
+      <div className={classes.field}>
+        {terms.map((term) => (
+          <Chip
+            key={term.key}
+            removable
+            label={fill(t.remove, { name: term.label })}
+            onClick={() => onRemoveTerm?.(term.key)}
+          >
+            {term.kind ? `${term.kind}: ${term.label}` : term.label}
+          </Chip>
+        ))}
+        <input
+          id={id}
+          ref={inputRef}
+          className={classes.input}
+          type="search"
+          role="combobox"
+          aria-expanded={open}
+          aria-controls={`${id}-list`}
+          aria-autocomplete="list"
+          aria-activedescendant={open && active >= 0 ? optionId(active) : undefined}
+          enterKeyHint="search"
+          spellCheck={false}
+          placeholder={terms.length > 0 ? '' : placeholder}
+          value={value}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          onChange={(event) => {
+            setActive(-1);
+            onChange(event.target.value);
+          }}
+          onKeyDown={(event) => {
+            const word = value.trim();
+            if (event.key === 'ArrowDown' && open) {
+              event.preventDefault();
+              setActive((active + 1) % flat.length);
+            } else if (event.key === 'ArrowUp' && open) {
+              event.preventDefault();
+              setActive((active - 1 + flat.length) % flat.length);
+            } else if (event.key === 'Enter') {
+              event.preventDefault();
+              const chosen = open ? flat[active] : undefined;
+              if (chosen) {
+                onPick?.(chosen.group, chosen.id);
+                onChange('');
+                setActive(-1);
+              } else if (word && onAddWord) {
+                onAddWord(word);
+                onChange('');
+              }
+            } else if (event.key === 'Escape') {
+              if (open) setFocused(false);
+              else clearAll();
+            } else if (event.key === 'Backspace' && value === '' && terms.length > 0) {
+              event.preventDefault();
+              const last = terms[terms.length - 1];
+              if (last) {
+                onRemoveTerm?.(last.key);
+                if (!last.kind) onChange(last.label);
+              }
+            }
+          }}
+        />
+      </div>
+      {(value !== '' || terms.length > 0) && (
+        <button type="button" className={classes.clear} onClick={clearAll}>
           {t.clear}
         </button>
       )}
       <kbd className={classes.hint} aria-hidden>
         /
       </kbd>
+      {open && (
+        // The options are chosen on mouse down, which comes before the input loses focus and closes the list.
+        <div id={`${id}-list`} role="listbox" aria-label={t.search} className={classes.popup}>
+          {suggestions.map((group) => (
+            <div key={group.key} role="group" aria-label={group.label} className={classes.group}>
+              <span className={classes.groupLabel} aria-hidden>
+                {group.label}
+              </span>
+              {group.options.map((option) => {
+                const index = flat.findIndex((o) => o.group === group.key && o.id === option.id);
+                return (
+                  <div
+                    key={option.id}
+                    id={optionId(index)}
+                    role="option"
+                    aria-selected={index === active}
+                    tabIndex={-1}
+                    className={classes.option}
+                    onMouseDown={(event) => {
+                      event.preventDefault();
+                      onPick?.(group.key, option.id);
+                      onChange('');
+                      setActive(-1);
+                    }}
+                  >
+                    <span className={classes.optionName}>{option.name}</span>
+                    {option.count !== undefined && <span className={classes.optionCount}>{option.count}</span>}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      )}
     </form>
   );
 }
@@ -135,7 +273,7 @@ export function Chip({ pressed, removable = false, label, onClick, children }: C
       data-removable={removable ? '' : undefined}
       onClick={onClick}
     >
-      {children}
+      <span>{children}</span>
     </button>
   );
 }

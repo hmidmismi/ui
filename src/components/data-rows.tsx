@@ -1,21 +1,18 @@
+import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 import { type HTMLAttributes, type ReactNode, useId } from 'react';
 import { dataRows } from '../../styled-system/recipes';
 import { visuallyHidden } from '../../styled-system/patterns';
 
 /**
- * The two small triangles after a sortable heading: the one for the current order is dark and the other faint, so the
- * heading keeps its width whether or not the column is the sorted one.
+ * The icon after a sortable heading: up and down chevrons while the column is not the sorted one, an arrow for the
+ * direction while it is, so the heading keeps its width either way.
  *
  * @param props - the order the list is in by this column.
- * @returns the mark.
+ * @returns the icon.
  */
-function SortCarets({ order }: { order: 'ascending' | 'descending' | 'none' }) {
-  return (
-    <svg viewBox="0 0 8 12" aria-hidden fill="currentColor" data-order={order}>
-      <path data-part="up" d="M4 0 8 5H0Z" />
-      <path data-part="down" d="M4 12 0 7h8Z" />
-    </svg>
-  );
+function SortMark({ order }: { order: 'ascending' | 'descending' | 'none' }) {
+  const Icon = order === 'ascending' ? ArrowUp : order === 'descending' ? ArrowDown : ChevronsUpDown;
+  return <Icon aria-hidden size="1em" strokeWidth={1.75} data-order={order} />;
 }
 
 /** One column of a {@link DataRows} list. */
@@ -26,8 +23,8 @@ export type DataRowsColumn = {
   label: ReactNode;
   /** The column's share of the row: `lead` is the record's name, `text` columns share what is left, `short` is a narrow fixed column `action` holds a row's drawer button (or, in a row with no drawer, the row's own cell) and `actions` is a wider fixed column for a few buttons. The default is `text`. */
   width?: 'lead' | 'text' | 'short' | 'action' | 'actions';
-  /** Hides the column, in the heading and in every row, below this breakpoint. */
-  from?: 'sm' | 'md' | 'lg';
+  /** Hides the column, in the heading and in every row, until the list is this wide (its own width, not the screen's): `sm` is 33em, `md` 43em, `lg` 53em and `xl` 63em. A wider step is dropped first. */
+  from?: 'sm' | 'md' | 'lg' | 'xl';
   /** Aligns the column's text to the end, for numbers. */
   end?: boolean;
   /** Shows the heading to screen readers only, for a column with no visible heading. */
@@ -46,8 +43,10 @@ export type DataRowsRow = {
   key: string | number;
   /** The row's cells by column key. A column with no cell is empty; an `action` column holds the drawer button. */
   cells: Record<string, ReactNode>;
-  /** What opens under the row. A row without it has no drawer button. */
+  /** What opens under the row. A row with neither this nor `subrows` has no drawer button. */
   drawer?: ReactNode;
+  /** Rows that open under the row in the same columns, such as a release's tracks, with their cells by column key. Shown above the `drawer`, when there is one; a row with `subrows` has the drawer button too. */
+  subrows?: { key: string | number; cells: Record<string, ReactNode> }[];
   /** Whether the drawer is open. */
   open?: boolean;
   /** Called when the drawer button is pressed. */
@@ -104,7 +103,7 @@ export function DataRows({ label, columns, rows, still }: DataRowsProps) {
             ) : column.sort ? (
               <button type="button" className={classes.sort} onClick={column.onSort}>
                 {column.label}
-                <SortCarets order={column.sort} />
+                <SortMark order={column.sort} />
               </button>
             ) : (
               column.label
@@ -128,7 +127,7 @@ export function DataRows({ label, columns, rows, still }: DataRowsProps) {
               >
                 {columns.map((column) => (
                   <div key={column.key} role="cell" className={classes.cell} {...attributes(column)}>
-                    {column.width === 'action' && row.drawer !== undefined ? (
+                    {column.width === 'action' && (row.drawer !== undefined || row.subrows !== undefined) ? (
                       (
                         <button
                           type="button"
@@ -147,9 +146,22 @@ export function DataRows({ label, columns, rows, still }: DataRowsProps) {
                   </div>
                 ))}
               </div>
-              {row.open && row.drawer !== undefined && (
-                <div id={drawerId} role="row" className={classes.drawer}>
-                  <div role="cell">{row.drawer}</div>
+              {row.open && (row.drawer !== undefined || row.subrows !== undefined) && (
+                <div id={drawerId} role="presentation" className={classes.drawer}>
+                  {row.subrows?.map((subrow) => (
+                    <div key={subrow.key} role="row" className={classes.subrow}>
+                      {columns.map((column) => (
+                        <div key={column.key} role="cell" className={classes.cell} {...attributes(column)}>
+                          {subrow.cells[column.key]}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                  {row.drawer !== undefined && (
+                    <div role="row">
+                      <div role="cell">{row.drawer}</div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

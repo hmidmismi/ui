@@ -4767,6 +4767,15 @@
       "borderColor": "border",
       "display": "inline-flex",
       "alignItems": "flex-start",
+      "columnGap": "1",
+      "minWidth": "0",
+      "maxWidth": "full",
+      "whiteSpace": "nowrap",
+      "& > span": {
+       "minWidth": "0",
+       "overflow": "hidden",
+       "textOverflow": "ellipsis"
+      },
       "height": "control.2xs",
       "borderRadius": "full",
       "paddingInline": "3",
@@ -4786,11 +4795,36 @@
       "&[aria-pressed=\"true\"], &[data-on]": {
        "background": "fg.default",
        "borderColor": "fg.default",
-       "color": "canvas"
+       "color": "canvas",
+       "_hover": {
+        "background": "accent",
+        "borderColor": "accent",
+        "color": "canvas"
+       }
       },
       "&[data-removable]::after": {
-       "content": "\" ×\""
+       "content": "\"×\""
       }
+     }
+    },
+    "stickyBar": {
+     "className": "sticky-bar",
+     "base": {
+      "position": "sticky",
+      "top": "calc(var(--bh, token(sizes.bar)) + var(--ut, 0px))",
+      "transitionProperty": "top",
+      "transitionDuration": "slower",
+      "transitionTimingFunction": "in-out",
+      "marginInline": "calc(-1 * token(spacing.2))",
+      "paddingInline": "token(spacing.2)",
+      "zIndex": "dropdown",
+      "display": "flex",
+      "flexWrap": "wrap",
+      "alignItems": "center",
+      "columnGap": "4",
+      "rowGap": "2",
+      "paddingBlock": "2",
+      "background": "canvas"
      }
     },
     "pageColumn": {
@@ -5585,6 +5619,9 @@
        "accent": {
         "color": "accent"
        },
+       "warm": {
+        "color": "secondary"
+       },
        "hue": {
         "color": "var(--tone)"
        },
@@ -6220,6 +6257,9 @@
        },
        "accent": {
         "color": "accent"
+       },
+       "warm": {
+        "color": "secondary"
        },
        "hue": {
         "color": "var(--tone)"
@@ -8669,6 +8709,7 @@
       "sort",
       "body",
       "row",
+      "subrow",
       "cell",
       "toggle",
       "drawer"
@@ -8677,7 +8718,8 @@
       "root": {
        "display": "flex",
        "flexDirection": "column",
-       "minWidth": "0"
+       "minWidth": "0",
+       "containerType": "inline-size"
       },
       "head": {
        "display": "flex",
@@ -8702,7 +8744,7 @@
        "boxShadow": "inset 0 calc(-1 * token(borderWidths.hairline)) 0 0 token(colors.fg.default)"
       },
       "headCell": {
-       "minWidth": "0",
+       "minWidth": "min-content",
        "&[data-width=\"lead\"]": {
         "flex": "4 1 0"
        },
@@ -8723,21 +8765,27 @@
         "justifyContent": "flex-end"
        },
        "&[data-from=\"sm\"]": {
-        "display": {
-         "base": "none",
-         "sm": "flex"
+        "display": "none",
+        "@container (min-width: 33em)": {
+         "display": "flex"
         }
        },
        "&[data-from=\"md\"]": {
-        "display": {
-         "base": "none",
-         "md": "flex"
+        "display": "none",
+        "@container (min-width: 43em)": {
+         "display": "flex"
         }
        },
        "&[data-from=\"lg\"]": {
-        "display": {
-         "base": "none",
-         "lg": "flex"
+        "display": "none",
+        "@container (min-width: 53em)": {
+         "display": "flex"
+        }
+       },
+       "&[data-from=\"xl\"]": {
+        "display": "none",
+        "@container (min-width: 63em)": {
+         "display": "flex"
         }
        },
        "fontSize": "1rem",
@@ -8763,19 +8811,15 @@
        },
        "focusVisibleRing": "outside",
        "& svg": {
-        "width": "chevron",
-        "height": "auto",
-        "flexShrink": 0
-       },
-       "& svg [data-part]": {
-        "opacity": "0.25",
+        "flexShrink": 0,
+        "opacity": "0.4",
         "transitionProperty": "opacity",
         "transitionDuration": "fast"
        },
-       "&:hover svg [data-part]": {
-        "opacity": "0.5"
+       "&:hover svg": {
+        "opacity": "0.7"
        },
-       "& svg[data-order=\"ascending\"] [data-part=\"up\"], & svg[data-order=\"descending\"] [data-part=\"down\"]": {
+       "& svg:not([data-order=\"none\"])": {
         "opacity": "1"
        }
       },
@@ -8815,7 +8859,7 @@
        }
       },
       "cell": {
-       "minWidth": "0",
+       "minWidth": "min-content",
        "&[data-width=\"lead\"]": {
         "flex": "4 1 0",
         "color": "fg.default",
@@ -8837,27 +8881,34 @@
         "textAlign": "end"
        },
        "&[data-from=\"sm\"]": {
-        "display": {
-         "base": "none",
-         "sm": "block"
+        "display": "none",
+        "@container (min-width: 33em)": {
+         "display": "block"
         }
        },
        "&[data-from=\"md\"]": {
-        "display": {
-         "base": "none",
-         "md": "block"
+        "display": "none",
+        "@container (min-width: 43em)": {
+         "display": "block"
         }
        },
        "&[data-from=\"lg\"]": {
-        "display": {
-         "base": "none",
-         "lg": "block"
+        "display": "none",
+        "@container (min-width: 53em)": {
+         "display": "block"
+        }
+       },
+       "&[data-from=\"xl\"]": {
+        "display": "none",
+        "@container (min-width: 63em)": {
+         "display": "block"
         }
        },
        "fontSize": "1rem",
        "lineHeight": "1.5625rem",
        "color": "fg.muted",
-       "overflowWrap": "anywhere",
+       "overflowWrap": "break-word",
+       "hyphens": "none",
        "&[data-width=\"short\"], &[data-width=\"action\"]": {
         "fontVariantNumeric": "tabular-nums"
        },
@@ -8893,11 +8944,30 @@
         "color": "accent",
         "boxShadow": "inset 0 0 0 token(borderWidths.hairline) token(colors.accent)"
        },
-       "&[aria-expanded=\"true\"]": {
+       "&[aria-expanded=\"true\"], &[data-open]": {
         "color": "accent",
         "boxShadow": "inset 0 0 0 token(borderWidths.hairline) token(colors.accent)"
        },
        "focusVisibleRing": "outside"
+      },
+      "subrow": {
+       "display": "flex",
+       "alignItems": "center",
+       "columnGap": "4",
+       "paddingBlock": "1",
+       "position": "relative",
+       "marginInline": "calc(-1 * token(spacing.2))",
+       "paddingInline": "token(spacing.2)",
+       "&::after": {
+        "display": "none"
+       },
+       "& [data-width=\"lead\"]": {
+        "fontWeight": "normal"
+       },
+       "& [data-width=\"action\"]": {
+        "display": "grid",
+        "placeItems": "center"
+       }
       },
       "drawer": {
        "paddingBlockEnd": "3"
@@ -8913,6 +8983,191 @@
       }
      }
     },
+    "facetList": {
+     "className": "facet-list",
+     "slots": [
+      "root",
+      "list",
+      "option",
+      "box",
+      "name",
+      "count",
+      "more",
+      "panel",
+      "bar",
+      "mark",
+      "barLabel",
+      "barCount",
+      "body",
+      "side",
+      "main"
+     ],
+     "base": {
+      "root": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "2",
+       "alignItems": "stretch"
+      },
+      "list": {
+       "display": "flex",
+       "flexDirection": "column",
+       "listStyle": "none",
+       "margin": "0",
+       "padding": "0"
+      },
+      "option": {
+       "display": "flex",
+       "alignItems": "baseline",
+       "gap": "2",
+       "paddingBlock": "1",
+       "paddingInline": "2",
+       "marginInlineStart": "-2",
+       "borderRadius": "sm",
+       "cursor": "pointer",
+       "color": "fg.default",
+       "fontSize": "1rem",
+       "lineHeight": "1.5625rem",
+       "transitionProperty": "background-color, color",
+       "transitionDuration": "normal",
+       "transitionTimingFunction": "in-out",
+       "_hover": {
+        "background": "accent.3",
+        "color": "secondary"
+       }
+      },
+      "box": {
+       "flexShrink": 0,
+       "width": "glyph",
+       "height": "glyph",
+       "accentColor": "accent",
+       "cursor": "pointer",
+       "alignSelf": "center"
+      },
+      "name": {
+       "flex": "1 1 auto",
+       "minWidth": "0",
+       "overflowWrap": "anywhere"
+      },
+      "count": {
+       "flexShrink": 0,
+       "color": "secondary",
+       "fontVariantNumeric": "tabular-nums"
+      },
+      "more": {
+       "alignSelf": "flex-start",
+       "color": "fg.muted",
+       "cursor": "pointer",
+       "fontSize": "0.8333rem",
+       "lineHeight": "1.25rem",
+       "transitionProperty": "color",
+       "transitionDuration": "fast",
+       "_hover": {
+        "color": "accent"
+       },
+       "focusVisibleRing": "outside"
+      },
+      "panel": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "4"
+      },
+      "bar": {
+       "alignSelf": "flex-start",
+       "display": "inline-flex",
+       "alignItems": "center",
+       "columnGap": "3",
+       "cursor": "pointer",
+       "color": "fg.default",
+       "fontSize": "1rem",
+       "lineHeight": "1.5625rem",
+       "fontWeight": "medium",
+       "focusVisibleRing": "outside",
+       "&:hover [data-open], &:hover > span:first-of-type": {
+        "color": "accent",
+        "boxShadow": "inset 0 0 0 token(borderWidths.hairline) token(colors.accent)"
+       }
+      },
+      "mark": {
+       "display": "grid",
+       "placeItems": "center",
+       "width": "squareControl",
+       "height": "squareControl",
+       "color": "fg.muted",
+       "boxShadow": "inset 0 0 0 token(borderWidths.hairline) token(colors.border)",
+       "borderRadius": "sm",
+       "cursor": "pointer",
+       "transitionProperty": "color, box-shadow",
+       "transitionDuration": "fast",
+       "_hover": {
+        "color": "accent",
+        "boxShadow": "inset 0 0 0 token(borderWidths.hairline) token(colors.accent)"
+       },
+       "&[aria-expanded=\"true\"], &[data-open]": {
+        "color": "accent",
+        "boxShadow": "inset 0 0 0 token(borderWidths.hairline) token(colors.accent)"
+       },
+       "focusVisibleRing": "outside"
+      },
+      "barLabel": {},
+      "barCount": {
+       "color": "secondary",
+       "fontVariantNumeric": "tabular-nums"
+      },
+      "body": {
+       "display": "grid",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "columnGap": "8",
+       "rowGap": "6",
+       "alignItems": "start",
+       "&[data-open=\"true\"]": {
+        "gridTemplateColumns": {
+         "base": "minmax(0, 1fr)",
+         "md": "token(sizes.sidebar) minmax(0, 1fr)"
+        }
+       }
+      },
+      "side": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "6",
+       "position": {
+        "base": "static",
+        "md": "sticky"
+       },
+       "top": "calc(var(--bh, token(sizes.bar)) + var(--ut, 0px) + var(--lh, 0px) + token(spacing.6))",
+       "maxHeight": {
+        "base": "none",
+        "md": "calc(100dvh - var(--bh, token(sizes.bar)) + var(--ut, 0px) + var(--lh, 0px) + token(spacing.6))"
+       },
+       "overflowY": {
+        "base": "visible",
+        "md": "auto"
+       },
+       "overflowX": {
+        "base": "visible",
+        "md": "hidden"
+       },
+       "paddingInlineStart": {
+        "base": "0",
+        "md": "2"
+       },
+       "paddingInlineEnd": {
+        "base": "0",
+        "md": "5"
+       },
+       "marginInlineStart": {
+        "base": "0",
+        "md": "-2"
+       },
+       "overscrollBehavior": "contain",
+       "scrollbarWidth": "thin"
+      },
+      "main": {
+       "minWidth": "0"
+      }
+     }
+    },
     "filterMenu": {
      "className": "filter-menu",
      "slots": [
@@ -8920,7 +9175,8 @@
       "list",
       "option",
       "name",
-      "count"
+      "count",
+      "mark"
      ],
      "base": {
       "body": {
@@ -8977,6 +9233,18 @@
        "minWidth": "0",
        "overflowWrap": "anywhere",
        "textAlign": "start"
+      },
+      "mark": {
+       "opacity": "0.4",
+       "transitionProperty": "opacity",
+       "transitionDuration": "fast",
+       "button:hover > &": {
+        "opacity": "0.7"
+       },
+       "&[data-chosen]": {
+        "opacity": "1",
+        "fill": "currentColor"
+       }
       },
       "count": {
        "flexShrink": 0,
@@ -10914,12 +11182,20 @@
      "slots": [
       "root",
       "icon",
+      "field",
       "input",
       "clear",
-      "hint"
+      "hint",
+      "popup",
+      "group",
+      "groupLabel",
+      "option",
+      "optionName",
+      "optionCount"
      ],
      "base": {
       "root": {
+       "position": "relative",
        "display": "flex",
        "alignItems": "center",
        "gap": "4",
@@ -10931,6 +11207,9 @@
        "&:focus-within": {
         "boxShadow": "inset 0 calc(-1 * token(borderWidths.rail)) 0 0 token(colors.accent)"
        }
+      },
+      "field": {
+       "display": "contents"
       },
       "icon": {
        "flexShrink": 0,
@@ -11015,6 +11294,66 @@
        "color": "fg.muted",
        "fontSize": "0.8333rem",
        "lineHeight": "1.25rem"
+      },
+      "popup": {
+       "position": "absolute",
+       "insetInline": "0",
+       "top": "100%",
+       "zIndex": "dropdown",
+       "marginBlockStart": "1",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "2",
+       "maxHeight": "60dvh",
+       "overflowY": "auto",
+       "padding": "2",
+       "background": "gray.surface.bg",
+       "borderRadius": "l3",
+       "boxShadow": "lg"
+      },
+      "group": {
+       "display": "flex",
+       "flexDirection": "column"
+      },
+      "groupLabel": {
+       "paddingInline": "2",
+       "paddingBlock": "1",
+       "color": "fg.muted",
+       "fontSize": "0.8333rem",
+       "lineHeight": "1.25rem"
+      },
+      "option": {
+       "display": "flex",
+       "alignItems": "baseline",
+       "justifyContent": "space-between",
+       "gap": "4",
+       "paddingBlock": "1",
+       "paddingInline": "2",
+       "borderRadius": "sm",
+       "cursor": "pointer",
+       "color": "fg.default",
+       "fontSize": "1rem",
+       "lineHeight": "1.5625rem",
+       "transitionProperty": "background-color, color",
+       "transitionDuration": "normal",
+       "transitionTimingFunction": "in-out",
+       "_hover": {
+        "background": "accent.3",
+        "color": "secondary"
+       },
+       "&[aria-selected=\"true\"]": {
+        "background": "accent.3",
+        "boxShadow": "inset token(borderWidths.bar) 0 0 token(colors.accent)"
+       }
+      },
+      "optionName": {
+       "minWidth": "0",
+       "overflowWrap": "anywhere"
+      },
+      "optionCount": {
+       "flexShrink": 0,
+       "color": "fg.muted",
+       "fontVariantNumeric": "tabular-nums"
       }
      },
      "variants": {
@@ -11023,15 +11362,28 @@
        "compact": {
         "root": {
          "marginBlockStart": "0",
+         "paddingBlockEnd": "0",
          "gap": "2",
-         "width": "full",
-         "maxWidth": "field"
+         "flexGrow": 1,
+         "flexBasis": "combo",
+         "minWidth": "0"
+        },
+        "field": {
+         "display": "flex",
+         "flexWrap": "wrap",
+         "alignItems": "center",
+         "columnGap": "2",
+         "rowGap": "1",
+         "flex": "1 1 0",
+         "minWidth": "0"
         },
         "icon": {
          "width": "glyph",
          "height": "glyph"
         },
         "input": {
+         "flexGrow": 1,
+         "flexBasis": "combo",
          "fontFamily": "body",
          "height": "control.md",
          "fontSize": "1rem",
@@ -11480,6 +11832,14 @@
       }
      },
      "variants": {
+      "align": {
+       "start": {},
+       "end": {
+        "root": {
+         "justifyContent": "flex-end"
+        }
+       }
+      },
       "current": {
        "true": {
         "link": {

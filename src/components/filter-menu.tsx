@@ -1,6 +1,6 @@
 'use client';
 import { Portal } from '@ark-ui/react/portal';
-import { ListFilter as FilterIcon } from 'lucide-react';
+import { Funnel as FilterIcon } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { filterMenu } from '../../styled-system/recipes';
 import { Button } from './button';
@@ -71,11 +71,11 @@ export function FilterMenu({
       <Popover.Trigger asChild>
         {trigger === 'icon' ? (
           <Button
-            variant={chosen ? 'outline' : 'plain'}
+            variant="plain"
             size="xs"
             aria-label={chosen ? `Filter by ${label}: ${chosen.name}` : `Filter by ${label}`}
           >
-            <FilterIcon aria-hidden size="1em" strokeWidth={1.75} />
+            <FilterIcon aria-hidden size="1em" strokeWidth={1.75} className={classes.mark} data-chosen={chosen ? '' : undefined} />
           </Button>
         ) : (
           <Button variant="outline" size="md" aria-label={chosen ? `${label}: ${chosen.name}` : label}>
