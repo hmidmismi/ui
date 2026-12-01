@@ -1,8 +1,8 @@
 import {
   breadcrumbs,
   link,
-  player,
   siteFooter,
+  siteBar,
   siteMasthead,
   siteNav,
   typeahead,
@@ -25,16 +25,18 @@ export const mutedLinkClass = () => link({ tone: 'muted' });
 /** Slot classes for the breadcrumb trail. Slot recipe `breadcrumbs`. */
 export const breadcrumbSlots = () => breadcrumbs();
 
-/** Slot classes for the player bar. Slot recipe `player`. */
-export const playerSlots = () => player();
-
 /** Slot classes for the site footer. Slot recipe `siteFooter`. */
 export const footerSlots = () => siteFooter();
 
 /** Slot classes for the site header. Slot recipe `siteNav`; `signedIn` is on when the institution block shows; `floating` takes it out of the page flow and `away` hides it. */
 export const navSlots = (
-  { signedIn, floating, away }: { signedIn: boolean; floating?: boolean; away?: boolean } = { signedIn: false }
-) => siteNav({ signedIn, floating, away });
+  { signedIn, floating, away, headroom }: { signedIn: boolean; floating?: boolean; away?: boolean; headroom?: boolean } = {
+    signedIn: false,
+  }
+) => siteNav({ signedIn, floating, away, headroom });
+
+/** Slot classes for the compact bar under a masthead. Slot recipe `siteBar`; `away` hides it. */
+export const barSlots = ({ away = false }: { away?: boolean } = {}) => siteBar({ away });
 
 /** Slot classes for the label type-ahead. Slot recipe `typeahead`. */
 export const typeaheadSlots = () => typeahead();
