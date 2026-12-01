@@ -284,7 +284,6 @@ export function Pair({ label, children }: PairProps) {
       <Text as="dt" size="sm" weight="semibold" tone="muted">
         {label}
       </Text>
-      dic
       <dd>{children}</dd>
     </div>
   );
@@ -302,6 +301,8 @@ type SurfaceProps = {
   min?: 'third' | 'screen';
   /** Centers the content in the block. */
   place?: 'center';
+  /** Covers the whole viewport, over the page's header and footer, for a message that stands alone. Give it a `tone`. */
+  over?: boolean;
   /** The accessible name, for a section. */
   label?: string;
   /** The content. */
@@ -320,11 +321,12 @@ export function Surface({
   pad,
   min,
   place,
+  over,
   label,
   children,
 }: SurfaceProps) {
   return (
-    <Tag className={surface({ tone: declared(tone), pad, min, place })} aria-label={label}>
+    <Tag className={surface({ tone: declared(tone), pad, min, place, over })} aria-label={label}>
       {children}
     </Tag>
   );

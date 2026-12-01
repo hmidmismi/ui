@@ -8,7 +8,7 @@ export const scrollX = defineRecipe({
   base: { width: 'full', overflowX: 'auto' },
 });
 
-/** Adjusts a cell of the shared `table` recipe: wrapping text, a narrow numeric cell, or a monospace record cell. */
+/** Adjusts a cell of the shared `table` recipe: wrapping text, a narrow numeric cell, or a monospace cell. */
 export const tableCell = (t: TypeSystem) => {
   const textSize = t.textSize;
   return defineRecipe({
@@ -24,12 +24,12 @@ export const tableCell = (t: TypeSystem) => {
   });
 };
 
-/** A table row whose track is loaded in the player: `currentFill` on its cells. */
-export const playableRow = defineRecipe({
+/** The current row of a table: `currentFill` on its cells. */
+export const currentRow = defineRecipe({
   className: 'playable-row',
   staticCss: ['*'],
   variants: {
-    playing: {
+    current: {
       true: {
         '& td': { background: 'accent.3' },
         '& td:first-child': { boxShadow: currentBar },

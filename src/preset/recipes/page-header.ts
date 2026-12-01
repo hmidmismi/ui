@@ -4,14 +4,14 @@ import type { TypeSystem } from '../type-scale';
 import { responsive } from '../type-scale';
 
 /**
- * The head of a record page: a small accent kicker, the title at the page-title size (Rev 19: display 51/56, 35/40 on
+ * The head of a page: a small accent kicker, the title at the page-title size (Rev 19: display 51/56, 35/40 on
  * phones), the composer under it, then a rule and a row of facts (a small label over its value) and the tags and
  * actions. It is built from the same roles as the home page's masthead and cards, so the two read as one site.
  */
-export const recordHeader = (t: TypeSystem) => {
+export const pageHeader = (t: TypeSystem) => {
   const { textRole, textSize, textLine, labelCapsLine, microLabelLine } = t;
   return defineSlotRecipe({
-    className: 'record-header',
+    className: 'page-header',
     staticCss: ['*'],
     slots: [
       'root',

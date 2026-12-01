@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { design } from '../design';
+import { design as defaultDesign } from '../design';
 import { neutral, xHeightAdjust } from '../theme';
 import { createRecipes } from './recipes';
 import { createScale, scaleValuesFor } from '../grid';
@@ -12,11 +12,14 @@ import {
   type StepName,
   stepLineHeight,
   stepSize,
-  textSize,
-  textTrim,
 } from './type-scale';
 
-const { recipes, slotRecipes } = createRecipes(createTypeSystem(design));
+/** The rhythm tests are about the strict grid, so they run in `baseline` mode, not the default. */
+const design = { ...defaultDesign, grid: { ...defaultDesign.grid, mode: 'baseline' as const } };
+
+const strictType = createTypeSystem(design);
+const { textSize, textTrim } = strictType;
+const { recipes, slotRecipes } = createRecipes(strictType);
 
 const names = Object.keys(STEPS) as StepName[];
 const { BASELINE, ROOT_SIZE } = createScale(design);
@@ -84,10 +87,10 @@ describe('spacing scale', () => {
     }
   });
 
-  it('puts even whole tokens on the 10px scale and odd whole tokens on the 5px half step', () => {
+  it('puts even whole tokens on the unit and odd whole tokens on the baseline half step', () => {
     for (const name of Object.keys(scaleValues).filter((key) => Number.isInteger(Number(key)))) {
       const size = Number(name) * BASELINE;
-      expect(size % (name === '0' || Number(name) % 2 === 0 ? 10 : 5), name).toBe(0);
+      expect(size % (name === '0' || Number(name) % 2 === 0 ? design.grid.unit : BASELINE), name).toBe(0);
     }
   });
 });
