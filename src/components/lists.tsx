@@ -1,17 +1,16 @@
 import type { ReactNode } from 'react';
 import { rowDrawer, row } from '../../styled-system/recipes';
-import { useUiText } from './ui-text';
 
 /** What every {@link Row} has. */
 type RowBase = {
-  /** The columns: `plain` (title and aside), `plated` or `numbered` (a lead at the start and a chevron), `thumb` (a lead at the start, no chevron), `card` (a large picture at the start, the title over each line of the meta on its own line, a stronger hover), `stacked` (the same turned upright, the picture over the text, larger), `dated` (a lead on the text's baseline). Defaults to `plain`. */
-  layout?: 'plain' | 'plated' | 'numbered' | 'dated' | 'thumb' | 'card' | 'stacked';
+  /** The columns: `plain` (title and aside), `plated` or `numbered` (a lead at the start and a chevron), `thumb` (a lead at the start, no chevron), `dated` (a lead on the text's baseline). Defaults to `plain`. */
+  layout?: 'plain' | 'plated' | 'numbered' | 'dated' | 'thumb';
   /** What leads the row: a picture, a number or a date. */
   lead?: ReactNode;
   /** The title. */
   title: ReactNode;
-  /** The line under the title; a list is one line for each item. */
-  meta?: ReactNode | ReactNode[];
+  /** The line under the title. */
+  meta?: ReactNode;
   /** The text at the end. Phones hide it, except in a `dated` row. */
   aside?: ReactNode;
 };
@@ -47,19 +46,10 @@ export function Row(props: RowProps) {
   const asideColumn = aside !== undefined || layout === 'plated' || layout === 'numbered';
   const content = (
     <>
-      {typeof lead === 'string' || typeof lead === 'number' ? <span className={classes.lead}>{lead}</span> : lead}
+      {lead}
       <span className={classes.text}>
-        <span className={classes.title} data-part="title">
-          {title}
-        </span>
-        {Array.isArray(meta)
-          ? meta.filter(Boolean).map((line, index) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: the lines are a fixed list that never reorders
-              <span key={index} className={classes.meta}>
-                {line}
-              </span>
-            ))
-          : meta && <span className={classes.meta}>{meta}</span>}
+        <span className={classes.title}>{title}</span>
+        {meta && <span className={classes.meta}>{meta}</span>}
       </span>
       {asideColumn && <span className={classes.aside}>{aside}</span>}
       {button && <span className={classes.chevron} aria-hidden />}
@@ -94,10 +84,6 @@ type RowDrawerProps = {
   listLabel: string;
   /** The items, as {@link DrawerItem} rows. */
   children: ReactNode;
-  /** `rows` when the drawer sits under a {@link DataRows} row, so its edges meet that row's; the default suits expandable plated rows. */
-  fit?: 'plated' | 'rows';
-  /** Whether the drawer has the length column. Leave it out (`false`) when no item has a length, so the column is not a row of dashes. Defaults to `true`. */
-  withTime?: boolean;
 };
 
 /**
@@ -107,28 +93,14 @@ type RowDrawerProps = {
  * @param props - the id, the summary, the link, the list's name and the items.
  * @returns the drawer.
  */
-export function RowDrawer({ id, summary, link, listLabel, children, fit, withTime = true }: RowDrawerProps) {
-  const classes = rowDrawer({ fit });
-  const t = useUiText();
+export function RowDrawer({ id, summary, link, listLabel, children }: RowDrawerProps) {
+  const classes = rowDrawer();
 
   return (
-    <div id={id} className={classes.root} data-fit={fit ?? 'plated'} data-time={withTime ? 'true' : 'false'}>
+    <div id={id} className={classes.root}>
       <div className={classes.head}>
         <span>{summary}</span>
         {link(classes.link)}
-      </div>
-      <div className={classes.heading} aria-hidden>
-        <span className={classes.end} data-part="end" />
-        <span className={classes.lead}>
-          <span>{t.drawerGroup}</span>
-          <span>{t.drawerNumber}</span>
-          <span>{t.drawerTitle}</span>
-        </span>
-        <span className={classes.detail}>{t.drawerDetail}</span>
-        <Spacers classes={classes} />
-        <span className={classes.time} data-part="time">
-          {t.drawerTime}
-        </span>
       </div>
       <ol className={classes.list} tabIndex={0} aria-label={listLabel}>
         {children}
@@ -137,61 +109,32 @@ export function RowDrawer({ id, summary, link, listLabel, children, fit, withTim
   );
 }
 
-/**
- * The empty cells that stand for the columns of the row above a drawer that it has no value for: performers and ensemble
- * (from the large breakpoint) and label (from the medium). They only show in a drawer that fits a row of columns.
- *
- * @param props - the drawer's slot classes.
- * @returns the cells.
- */
-function Spacers({ classes }: { classes: ReturnType<typeof rowDrawer> }) {
-  return (
-    <>
-      <span className={classes.spacer} data-part="spacer" data-from="lg" aria-hidden />
-      <span className={classes.spacer} data-part="spacer" data-from="lg" aria-hidden />
-      <span className={classes.spacer} data-part="spacer" data-from="md" aria-hidden />
-    </>
-  );
-}
-
 /** Props for {@link DrawerItem}. */
 type DrawerItemProps = {
-  /** The group the item is in, such as the disc a track is on. */
-  group: ReactNode;
-  /** The item number within its group. */
+  /** The item number. */
   number: ReactNode;
   /** The title. */
   title: ReactNode;
-  /** A detail line, such as the composers; hidden on narrow screens. */
-  detail?: ReactNode;
   /** The formatted length. */
-  time?: ReactNode;
+  time: ReactNode;
 };
 
 /**
- * One item in a {@link RowDrawer}: the group and number, the title (accent on hover), a detail and the length.
+ * One item in a {@link RowDrawer}: the number, the title (accent on hover) and the length.
  *
- * @param props - the group, the number, the title, the detail and the length.
+ * @param props - the number, the title and the length.
  * @returns the row.
  */
-export function DrawerItem({ group, number, title, detail, time }: DrawerItemProps) {
+export function DrawerItem({ number, title, time }: DrawerItemProps) {
   const classes = rowDrawer();
 
   return (
     <li className={classes.row}>
-      <span className={classes.end} data-part="end" aria-hidden />
-      <span className={classes.lead}>
-        <span className={classes.group}>{group}</span>
-        <span className={classes.number}>{number}</span>
-        <span className={classes.title} data-part="title">
-          {title}
-        </span>
+      <span className={classes.number}>{number}</span>
+      <span className={classes.title} data-part="title">
+        {title}
       </span>
-      <span className={classes.detail}>{detail ?? ''}</span>
-      <Spacers classes={classes} />
-      <span className={classes.time} data-part="time">
-        {time}
-      </span>
+      <span className={classes.time}>{time}</span>
     </li>
   );
 }

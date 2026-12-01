@@ -173,15 +173,11 @@ export const siteNav = (t: TypeSystem) => {
         minWidth: '0',
         display: 'flex',
         alignItems: 'center',
-        justifyContent: { base: 'flex-start', sm: 'flex-end' },
+        justifyContent: 'flex-end',
         gap: '4',
         color: 'fg.muted',
         ...textSize('body', 'md'),
         whiteSpace: 'nowrap',
-        // On a phone the row is one line that swipes sideways, with no scrollbar, instead of wrapping onto a second line.
-        overflowX: 'auto',
-        scrollbarWidth: 'none',
-        '&::-webkit-scrollbar': { display: 'none' },
       },
       wordmark: {
         gridArea: 'mark',
@@ -225,7 +221,7 @@ export const siteNav = (t: TypeSystem) => {
           position: 'absolute',
           insetInline: '0',
           insetBlockEnd: '0',
-          height: 'token(borderWidths.rail)',
+          height: 'rail',
           background: 'accent',
           transform: 'scaleX(0)',
           transformOrigin: 'center',
@@ -310,20 +306,6 @@ export const siteNav = (t: TypeSystem) => {
       away: {
         true: { root: { visibility: 'hidden', transform: 'translateY(-100%)' } },
       },
-      // The whole header slides away as the reader scrolls down and back as they scroll up (`data-header` on `<html>`).
-      headroom: {
-        true: {
-          root: {
-            transitionProperty: 'top, transform, visibility',
-            // Slid up until its bottom edge is at the top of the screen, which is where the sticky bars under it settle
-            // (`--bh` is 0 then), so the header and those bars move together through the transition.
-            '[data-header="hidden"] &': {
-              transform: 'translateY(calc(-100% + token(sizes.utility) - token(borderWidths.hairline)))',
-              visibility: 'hidden',
-            },
-          },
-        },
-      },
       signedIn: {
         true: {
           root: {
@@ -353,74 +335,6 @@ export const siteNav = (t: TypeSystem) => {
       },
     },
     defaultVariants: { signedIn: false },
-  });
-};
-
-/**
- * The compact bar of a page that opens with a masthead: one row on the canvas with a soft drop shadow, the wordmark
- * centered, links at the start and controls at the end. It is out of the page flow and not drawn (`away`) until the
- * masthead has scrolled off, and then slides in as the reader scrolls up and out as they scroll down (`data-header` on
- * `<html>`, the same signal the sticky bars under it follow through `--bh`).
- */
-export const siteBar = (t: TypeSystem) => {
-  const { textSize, textLine } = t;
-  return defineSlotRecipe({
-    className: 'site-bar',
-    staticCss: ['*'],
-    slots: ['root', 'start', 'wordmark', 'end'],
-    base: {
-      root: {
-        position: 'fixed',
-        top: '0',
-        insetInline: '0',
-        zIndex: 'sticky',
-        display: 'grid',
-        gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)',
-        alignItems: 'center',
-        columnGap: '4',
-        height: { base: 'barCompact', sm: 'bar' },
-        background: 'canvas',
-        boxShadow: 'sm',
-        transitionProperty: 'transform, visibility',
-        transitionDuration: 'slower',
-        transitionTimingFunction: 'ease-in-out',
-        ...siteInset,
-        '[data-header="hidden"] &': { transform: 'translateY(-100%)', visibility: 'hidden' },
-      },
-      start: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'flex-start',
-        gap: '4',
-        minWidth: '0',
-        color: 'fg.muted',
-        ...textSize('body', 'md'),
-        whiteSpace: 'nowrap',
-        // On a phone there is room for the first item only; the rest is in the masthead's menu.
-        '& > :not(:first-child)': { display: { base: 'none', sm: 'revert' } },
-      },
-      end: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'flex-end',
-        gap: '2',
-        minWidth: '0',
-        color: 'fg.muted',
-        ...textSize('body', 'md'),
-        whiteSpace: 'nowrap',
-      },
-      wordmark: {
-        color: 'fg.default',
-        fontFamily: 'display',
-        ...textLine('display', '2xl'),
-        fontWeight: 'semibold',
-        letterSpacing: 'wordmark',
-        textTransform: 'uppercase',
-      },
-    },
-    variants: {
-      away: { true: { root: { visibility: 'hidden', transform: 'translateY(-100%)' } } },
-    },
   });
 };
 
@@ -460,14 +374,14 @@ export const siteFooter = (t: TypeSystem) => {
         transitionDuration: 'fast',
         _hover: { color: 'accent' },
       },
-      note: { color: 'fg.muted', ...textLine('body', 'md') },
-      statusText: { ...textLine('body', 'md') },
+      note: { color: 'fg.muted', ...textLine('body', 'sm') },
+      statusText: { ...textLine('body', 'sm') },
       status: {
         display: 'inline-flex',
         alignItems: 'center',
         gap: '2',
         color: 'fg.muted',
-        ...textSize('body', 'md'),
+        ...textSize('body', 'sm'),
         transitionProperty: 'color',
         transitionDuration: 'fast',
         _hover: { color: 'fg.default' },

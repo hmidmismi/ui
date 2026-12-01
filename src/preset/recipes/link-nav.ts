@@ -21,8 +21,6 @@ export const linkNav = (t: TypeSystem) => {
       },
     },
     variants: {
-      // `end` puts the links at the end of the row, such as the pages of a list.
-      align: { start: {}, end: { root: { justifyContent: 'flex-end' } } },
       current: {
         true: { link: currentMark },
         false: {},

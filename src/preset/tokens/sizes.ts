@@ -94,9 +94,6 @@ export const sizesFor = (d: Pick<Design, 'grid' | 'controls' | 'sizes'>) => {
     tileCompact: { value: '7rem' },
     /** The cover plate's side on phones. */
     plateCompact: { value: '3.5rem' },
-  /** The picture at the start of a `card` row, and on phones. */
-  cardPlate: { value: '12rem' },
-  cardPlateCompact: { value: '6.5rem' },
     /** The date column of an event row, and on phones. */
     dateColumn: { value: '6rem' },
     dateColumnCompact: { value: '4rem' },
@@ -106,33 +103,6 @@ export const sizesFor = (d: Pick<Design, 'grid' | 'controls' | 'sizes'>) => {
     halo: { value: '0.1875rem' },
     /** The side of an icon in the utility row. */
     glyphSm: { value: '1rem' },
-    /** The width of the app shell's sidebar. */
-    shellSide: { value: '13rem' },
-    /** The height of the app shell's top bar and of the brand above its sidebar. */
-    shellTop: { value: '3.5rem' },
-    /** The status, need and action columns of a check list, and the panel beside a page. */
-    checkStatus: { value: '9.375rem' },
-    checkNeed: { value: '5.5rem' },
-    checkAction: { value: '7.75rem' },
-    sidePanel: { value: '18.75rem' },
-    /** The narrowest a field in a row of short fields gets before the row wraps. */
-    pair: { value: '20rem' },
-    /** The width of every column after the first in a table with fixed columns. */
-    tableColumn: { value: '9rem' },
-    /** A table column holding a number or a year. */
-    tableColumnShort: { value: '5rem' },
-    /** The first column of a table: the record's name. */
-    tableColumnName: { value: '24rem' },
-    /** A table column holding names. */
-    tableColumnLong: { value: '16rem' },
-    /** The least width of a field being edited in place, before its check and cross wrap beneath it. */
-    editField: { value: '14rem' },
-    /** The widest a one-line input grows: a field fills its space up to this, never the whole page. */
-    field: { value: '28rem' },
-    /** The writing area of the rich text editor, and the tallest it grows. */
-    editor: { value: '9rem' },
-    /** The tallest a list of options to tick grows. */
-    pickList: { value: '15rem' },
     /** The width of the info page sidebar. */
     sidebar: { value: '14rem' },
     /** Info page article column: 72ch at the 17px long-form size (694px in Rev 19). */
@@ -143,10 +113,8 @@ export const sizesFor = (d: Pick<Design, 'grid' | 'controls' | 'sizes'>) => {
     keyCompact: { value: '2.25rem' },
     /** The side of a square control such as the theme button. */
     squareControl: { value: '2.5rem' },
-    /** A data row's column for a few buttons: two square controls and the gap between them. */
-    actionsColumn: { value: '5.5rem' },
-    /** The least height of a dock's bar. */
-    dock: { value: '4.5rem' },
+    /** The height of the player bar, which the queue panel sits above. */
+    player: { value: '4.5rem' },
     /** The tallest the queue panel grows. */
     panel: { value: '50vh' },
     /** The widest the now-playing title may be. */

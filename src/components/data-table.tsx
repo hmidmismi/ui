@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { visuallyHidden } from '../../styled-system/patterns';
-import { currentRow, scrollX, tableCell } from '../../styled-system/recipes';
+import { playableRow, scrollX, tableCell } from '../../styled-system/recipes';
 import * as Table from './table';
+import { requireModule } from '../hooks/require-module';
 
 /**
  * Lets a wide table scroll sideways on narrow screens instead of overflowing the page.
@@ -53,20 +54,21 @@ export function MonoCell({ children }: { children: ReactNode }) {
   return <Table.Cell className={tableCell({ kind: 'mono' })}>{children}</Table.Cell>;
 }
 
-/** Props for {@link CurrentRow}. */
-type CurrentRowProps = {
-  /** Whether this is the current row, such as the track being played. */
-  current: boolean;
+/** Props for {@link PlayableRow}. */
+type PlayableRowProps = {
+  /** Whether this row's track is the one loaded in the player. */
+  playing: boolean;
   /** The cells. */
   children: ReactNode;
 };
 
 /**
- * A table row that is highlighted, with a bar on its left, while it is the current one.
+ * A track row that is highlighted, with a bar on its left, while its track is loaded in the player.
  *
- * @param props - whether it is the current one, and the cells.
+ * @param props - whether it is playing, and the cells.
  * @returns the row.
  */
-export function CurrentRow({ current, children }: CurrentRowProps) {
-  return <Table.Row className={currentRow({ current })}>{children}</Table.Row>;
+export function PlayableRow({ playing, children }: PlayableRowProps) {
+  requireModule('catalog');
+  return <Table.Row className={playableRow({ playing })}>{children}</Table.Row>;
 }

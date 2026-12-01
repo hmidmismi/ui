@@ -3,23 +3,16 @@ import { absoluteCenter } from './absolute-center';
 import { accordion } from './accordion';
 import { adminBar, fieldStatus, pageBar, signInForm, viewSwitch } from './admin';
 import { alert } from './alert';
-import { dataRows } from './data-rows';
-import { facetList } from './facet-list';
-import { filterMenu } from './filter-menu';
-import { formGroup, formSection, inlineEdit, pickList, richEditor } from './editing';
-import { checkList, count, filterBar, listSection, pageTabs, sidePanel, splitPage, titleRow, toolbar } from './page-parts';
-import { figures, statusBanner, statusChip } from './status-chip';
-import { appShell } from './app-shell';
 import { badge } from './badge';
 import { codeBlock, disclosure, quote, timeline } from './blocks';
-import { indexBar, rangeColumns, rangeNav, rangeSections } from './browse';
+import { letterBar, rangeColumns, rangeNav, rangeSections } from './browse';
 import { linkNav } from './link-nav';
 import { button } from './button';
 import { card } from './card';
 import { cover, layers, pinned } from './cover';
 import { siteMasthead } from './masthead';
 import { checkbox } from './checkbox';
-import { breadcrumbs, jumpNav, siteBar, siteFooter, siteNav } from './chrome';
+import { breadcrumbs, jumpNav, siteFooter, siteNav } from './chrome';
 import { combobox } from './combobox';
 import { dialog } from './dialog';
 import { field } from './field';
@@ -50,13 +43,11 @@ import { embedFrame, figure, picture, videoFrame } from './media';
 import { sidebar } from './sidebar';
 import { pageColumn, skipLink } from './pages';
 import { pagination } from './pagination';
-import { dock } from './dock';
-import { slider } from './slider';
+import { player } from './player';
 import { popover } from './popover';
 import { radioGroup } from './radio-group';
 import { createRoles } from './roles';
 import { chip, filterRow, searchField, typeahead } from './search';
-import { stickyBar } from './sticky-bar';
 import { section, sectionGroup } from './section';
 import { surface } from './surface';
 import { select } from './select';
@@ -64,9 +55,10 @@ import { spinner } from './spinner';
 import { statusBadge } from './status';
 import { styleguide } from './styleguide';
 import { table } from './table';
-import { currentRow, scrollX, tableCell } from './table-parts';
+import { playableRow, scrollX, tableCell } from './table-parts';
 import { tabs } from './tabs';
-import { pageHeader } from './page-header';
+import { recordHeader } from './record';
+import { ALL_MODULES, type ModuleName, onlyModules } from './modules';
 import { hue, scrollList } from './tile';
 import { toast } from './toast';
 import { toggleGroup } from './toggle-group';
@@ -81,13 +73,13 @@ import { tooltip } from './tooltip';
 /** The names a project gave its colors: the label hues (`categorical`) and the section tones (`wash`). */
 export type ColorNames = { hues: readonly string[]; tones: readonly string[] };
 
-export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], tones: [] }) {
+function buildRecipes(t: TypeSystem, names: ColorNames) {
   const { label, numeral, text, title } = createRoles(t);
   return {
     recipes: {
       scrollX,
       tableCell: tableCell(t),
-      currentRow,
+      playableRow,
       itemList: itemList(t),
       layoutStack,
       columnGrid,
@@ -108,17 +100,13 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
       figure,
       sectionGroup,
       hue: hue(names.hues),
-      surface: surface(names.tones, t),
+      surface: surface(names.tones),
       layers,
       scrollList,
       chip: chip(t),
-      stickyBar,
       pageColumn,
       skipLink: skipLink(t),
       pageBar,
-      statusChip: statusChip(t),
-      slider,
-      countChip: count(t),
       adminBar,
       fieldStatus,
       signInForm,
@@ -138,46 +126,26 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
       title,
     },
     slotRecipes: {
-      embedFrame: embedFrame(t),
-      picture: picture(t),
-      videoFrame: videoFrame(t),
+      embedFrame,
+      picture,
+      videoFrame,
       combobox,
       styleguide: styleguide(t),
-      pageHeader: pageHeader(t),
+      recordHeader: recordHeader(t),
       row: row(t),
       rowDrawer,
       section: section(t, names.tones),
       card: card(t),
       siteMasthead: siteMasthead(t),
-      cover: cover(names.tones, t),
+      cover: cover(names.tones),
       pinned,
           sidebar: sidebar(t),
-      appShell: appShell(t),
-      dataRows: dataRows(t),
-      facetList: facetList(t),
-      filterMenu: filterMenu(t),
-      statusBanner,
-      figures: figures(t),
-      checkList: checkList(t),
-      formSection: formSection(t),
-      inlineEdit: inlineEdit(t),
-      formGroup: formGroup(t),
-      pickList: pickList(t),
-      richEditor: richEditor(t),
-      pageTabs: pageTabs(t),
-      sidePanel: sidePanel(t),
-      splitPage,
-      titleRow,
-      toolbar,
-      filterBar,
-      listSection,
       jumpNav: jumpNav(t),
       breadcrumbs: breadcrumbs(t),
-      siteBar: siteBar(t),
-  siteNav: siteNav(t),
+      siteNav: siteNav(t),
       siteFooter: siteFooter(t),
       alert,
-      dock,
+      player: player(t),
       searchField: searchField(t),
       filterRow: filterRow(t),
       typeahead: typeahead(t),
@@ -187,7 +155,7 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
       rangeColumns: rangeColumns(t),
       rangeNav: rangeNav(t),
       rangeSections: rangeSections(t),
-      indexBar: indexBar(t),
+      letterBar: letterBar(t),
       accordion,
       checkbox,
       dialog,
@@ -205,3 +173,21 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
     },
   };
 }
+
+/**
+ * Every recipe the project asked for: the core and the modules it lists (see `MODULES`), built for a type system.
+ *
+ * @param t - the type system of a design.
+ * @param names - the project's hue and tone names.
+ * @param modules - the opt-in modules to include. All of them when left out.
+ * @returns the recipes and slot recipes.
+ */
+export function createRecipes(
+  t: TypeSystem,
+  names: ColorNames = { hues: [], tones: [] },
+  modules: readonly ModuleName[] = ALL_MODULES
+) {
+  return onlyModules(buildRecipes(t, names), modules);
+}
+
+export { ALL_MODULES, MODULES, type ModuleName } from './modules';

@@ -11,14 +11,10 @@ const THRESHOLD = 8;
  *
  * @param ref - the header element.
  * @param measure - reads the utility row's height in px from the header.
- * @param headroom - also hides the whole header on the way down, and shows it on the way up. Defaults to `false`.
- * @param utility - whether the header has a utility row to reveal (`data-utility`). A bar without one passes `false`. Defaults to `true`.
  */
 export function useHeaderReveal(
   ref: { current: HTMLElement | null },
-  measure: (element: HTMLElement) => number,
-  headroom = false,
-  utility = true
+  measure: (element: HTMLElement) => number
 ): void {
   useEffect(() => {
     const element = ref.current;
@@ -28,15 +24,8 @@ export function useHeaderReveal(
     let frame = 0;
 
     const show = (shown: boolean) => {
-      if (!utility) return;
       if (shown) root.setAttribute('data-utility', 'shown');
       else root.removeAttribute('data-utility');
-    };
-    // With `headroom` the whole header goes: `data-header="hidden"` is on `<html>` while the reader scrolls down past the header.
-    const hide = (hidden: boolean) => {
-      if (!headroom) return;
-      if (hidden) root.setAttribute('data-header', 'hidden');
-      else root.removeAttribute('data-header');
     };
     const update = () => {
       frame = 0;
@@ -45,12 +34,9 @@ export function useHeaderReveal(
       const delta = y - last;
       if (y <= height || element.contains(document.activeElement)) {
         show(false);
-        hide(false);
         last = y;
       } else if (Math.abs(delta) >= THRESHOLD) {
         show(delta < 0);
-        // The header stays until the reader is past all of it, not only its utility row.
-        hide(delta > 0 && y > element.offsetHeight);
         last = y;
       }
     };
@@ -63,7 +49,6 @@ export function useHeaderReveal(
       window.removeEventListener('scroll', onScroll);
       if (frame) cancelAnimationFrame(frame);
       show(false);
-      hide(false);
     };
-  }, [ref, measure, headroom, utility]);
+  }, [ref, measure]);
 }
