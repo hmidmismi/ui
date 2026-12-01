@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useId, useState } from 'react';
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { facetList } from '../../styled-system/recipes';
 import { ListFilter } from './search';
 import { fill, useUiText } from './ui-text';
@@ -82,8 +82,9 @@ export function FacetList({ label, options, selected, onToggle, findLabel, limit
   );
 }
 
-/** The screen width from which the facets sit beside the content: the `md` breakpoint of the design. */
-const BESIDE = '(min-width: 64rem)';
+/** Whether the facets sit beside the content now: the panel's recipe sets this from the `md` breakpoint. */
+const isBeside = (panel: HTMLElement | null): boolean =>
+  !!panel && getComputedStyle(panel).getPropertyValue('--facets-beside').trim() === '1';
 
 /** Props for {@link FilterPanel}. */
 type FilterPanelProps = {
@@ -109,6 +110,9 @@ type FilterPanelProps = {
 export function FilterPanel({ label, count = 0, side, defaultOpen, children }: FilterPanelProps) {
   const classes = facetList();
   const id = useId();
+  const panel = useRef<HTMLDivElement>(null);
+  /** The layout at the last resize, so only a change of layout opens or closes the panel. */
+  const wasBeside = useRef<boolean | null>(null);
   const [open, setOpen] = useState(defaultOpen ?? false);
   const [before, setBefore] = useState(count);
   // Whether the panel was open when the screen last went narrow, to open it again when the screen is wide again.
@@ -116,32 +120,35 @@ export function FilterPanel({ label, count = 0, side, defaultOpen, children }: F
   // The first choice opens the panel, whether it was made in the facets or in the search field, but only where the facets
   // sit beside the content: on a narrow screen they stack above it and would push the results out of view.
   useEffect(() => {
-    if (before === 0 && count > 0 && window.matchMedia(BESIDE).matches) setOpen(true);
+    if (before === 0 && count > 0 && isBeside(panel.current)) setOpen(true);
     setBefore(count);
   }, [count, before]);
   useEffect(() => {
-    if (defaultOpen === undefined && count > 0 && window.matchMedia(BESIDE).matches) setOpen(true);
+    if (defaultOpen === undefined && count > 0 && isBeside(panel.current)) setOpen(true);
     // Only on mount: a panel closed by hand stays closed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // The panel closes when the screen goes narrow and, if it was open, opens again when the screen is wide.
   useEffect(() => {
-    const media = window.matchMedia(BESIDE);
+    wasBeside.current ??= isBeside(panel.current);
     const follow = () => {
-      if (!media.matches && open) {
+      const beside = isBeside(panel.current);
+      if (beside === wasBeside.current) return;
+      wasBeside.current = beside;
+      if (!beside && open) {
         setParked(true);
         setOpen(false);
-      } else if (media.matches && parked) {
+      } else if (beside && parked) {
         setParked(false);
         setOpen(true);
       }
     };
-    media.addEventListener('change', follow);
-    return () => media.removeEventListener('change', follow);
+    window.addEventListener('resize', follow);
+    return () => window.removeEventListener('resize', follow);
   }, [open, parked]);
 
   return (
-    <div className={classes.panel}>
+    <div ref={panel} className={classes.panel}>
       <button
         type="button"
         className={classes.bar}

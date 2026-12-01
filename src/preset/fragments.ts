@@ -83,6 +83,18 @@ export const scrollRow: SystemStyleObject = {
 };
 
 /**
+ * The width of a list of data rows, in em, from which a column marked `from` shows. It is the list's own width, not the
+ * screen's, so a list beside a side panel drops its columns sooner. Each step is room for one more column of about nine
+ * em, with its gap, over the title, label and year that always show.
+ */
+export const columnFrom = { sm: '33em', md: '43em', lg: '53em', xl: '63em' } as const;
+
+/** Hides an element until the list of data rows it is in is `width` wide, then shows it as `display`. */
+export const shownFrom = (width: string, display: 'block' | 'flex'): SystemStyleObject =>
+  // Panda's types do not take a computed condition as a key.
+  ({ display: 'none', [`@container (min-width: ${width})`]: { display } }) as SystemStyleObject;
+
+/**
  * Where a sticky element under the header sticks: below the bar (`--bh`, measured at runtime) and below the utility row
  * while it is shown (`--ut`, set on `<html>` by the header when the reader scrolls up).
  */

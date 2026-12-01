@@ -64,6 +64,8 @@ export const siteMasthead = (t: TypeSystem) => {
         ...textSize('body', 'md'),
         ...responsive(centeredOn('2xl'), centeredOn('7xl'), '_mastLg'),
         '& button': { color: 'inherit' },
+        // With a control of its own for the narrow layout, these give way to it there instead of sharing its place.
+        '&[data-replaced="true"]': { display: { base: 'none', _mastLg: 'flex' } },
       },
       wordmark: {
         gridArea: 'wordmark',
@@ -73,7 +75,8 @@ export const siteMasthead = (t: TypeSystem) => {
         fontFamily: 'display',
         ...responsive(textSize('display', '2xl'), textSize('display', '7xl'), '_mastLg'),
       },
-      full: { display: { base: 'none', _mastXl: 'inline' } },
+      // Hidden from sight, not from the page, below `xl`: it is the home link's name while the short mark shows.
+      full: { srOnly: { base: true, _mastXl: false } },
       short: { display: { base: 'inline', _mastXl: 'none' } },
       nav: {
         gridArea: 'nav',

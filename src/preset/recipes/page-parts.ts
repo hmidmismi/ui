@@ -117,7 +117,7 @@ export const splitPage = defineSlotRecipe({
       display: 'grid',
       gap: '4',
       position: { lg: 'sticky' },
-      top: 'calc(token(sizes.adminTop) + token(spacing.4))',
+      top: 'calc(token(sizes.shellTop) + token(spacing.4))',
     },
   },
 });

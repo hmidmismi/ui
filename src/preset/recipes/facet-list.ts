@@ -44,7 +44,9 @@ export const facetList = (t: TypeSystem) => {
         focusVisibleRing: 'outside',
       },
       // The panel the facets sit in: a bar that opens and closes them, and under it the facets beside the content.
-      panel: { display: 'flex', flexDirection: 'column', gap: '4' },
+      // `--facets-beside` tells the component whether the facets fit beside the content, at this stylesheet's own
+      // breakpoint, which a project can change.
+      panel: { display: 'flex', flexDirection: 'column', gap: '4', '--facets-beside': { base: '0', md: '1' } },
       bar: {
         alignSelf: 'flex-start',
         display: 'inline-flex',

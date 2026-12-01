@@ -29,7 +29,7 @@ describe('the free mode', () => {
         expect(t.lineMargins(face, name), `${face} ${name} lineMargins`).toEqual({});
         expect(t.lineRelative(face, name), `${face} ${name} lineRelative`).toEqual({});
         expect(t.lineCentered(face, name, { height: 'token(sizes.5)', items: false })).toEqual({});
-        expect(t.linePadded(face, name, { block: 'token(spacing.2)' })).toEqual({});
+        expect(t.linePadded(face, name, { block: 'token(spacing.2)' })).toEqual({ paddingBlock: 'token(spacing.2)' });
         expect(t.textTrim(face, name), `${face} ${name} textTrim`).toEqual({});
       }
     }

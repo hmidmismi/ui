@@ -7617,16 +7617,22 @@
         "flex": "2 1 0",
         "minWidth": "0",
         "&[data-from=\"md\"]": {
-         "display": {
-          "base": "none",
-          "md": "block"
+         "display": "none",
+         "@container (min-width: 43em)": {
+          "display": "block"
          }
         },
         "&[data-from=\"lg\"]": {
-         "display": {
-          "base": "none",
-          "lg": "block"
+         "display": "none",
+         "@container (min-width: 53em)": {
+          "display": "block"
          }
+        }
+       },
+       "&[data-fit=\"rows\"] [data-part=\"detail\"]": {
+        "display": "none",
+        "@container (min-width: 43em)": {
+         "display": "block"
         }
        },
        "&[data-fit=\"rows\"] [data-part=\"end\"]": {
@@ -8154,6 +8160,12 @@
        },
        "& button": {
         "color": "inherit"
+       },
+       "&[data-replaced=\"true\"]": {
+        "display": {
+         "base": "none",
+         "_mastLg": "flex"
+        }
        }
       },
       "wordmark": {
@@ -8172,9 +8184,9 @@
        }
       },
       "full": {
-       "display": {
-        "base": "none",
-        "_mastXl": "inline"
+       "srOnly": {
+        "base": true,
+        "_mastXl": false
        }
       },
       "short": {
@@ -8733,7 +8745,7 @@
        "zIndex": "docked",
        "position": "sticky",
        "top": {
-        "base": "calc(var(--bh, token(sizes.bar)) + var(--ut, 0px))",
+        "base": "calc(calc(var(--bh, token(sizes.bar)) + var(--ut, 0px)) + var(--cb, 0px))",
         "sm": "calc(calc(var(--bh, token(sizes.bar)) + var(--ut, 0px)) + var(--lh, 0px))"
        },
        "transitionProperty": "top",
@@ -9070,7 +9082,11 @@
       "panel": {
        "display": "flex",
        "flexDirection": "column",
-       "gap": "4"
+       "gap": "4",
+       "--facets-beside": {
+        "base": "0",
+        "md": "1"
+       }
       },
       "bar": {
        "alignSelf": "flex-start",
@@ -10074,7 +10090,7 @@
        "position": {
         "lg": "sticky"
        },
-       "top": "calc(token(sizes.adminTop) + token(spacing.4))"
+       "top": "calc(token(sizes.shellTop) + token(spacing.4))"
       }
      }
     },

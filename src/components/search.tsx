@@ -1,7 +1,8 @@
 import { Search } from 'lucide-react';
-import { type ReactNode, type Ref, useId, useState } from 'react';
+import { type ReactNode, type Ref, useEffect, useId, useState } from 'react';
 import { visuallyHidden } from '../../styled-system/patterns';
 import { chip, filterRow, listFilter, searchField } from '../../styled-system/recipes';
+import { nextOption } from './next-option';
 import { fill, useUiText } from './ui-text';
 
 /** One chip in a {@link SearchField}: a word or a record the search is narrowed to. */
@@ -82,6 +83,10 @@ export function SearchField({
   const flat = suggestions.flatMap((group) => group.options.map((option) => ({ group: group.key, ...option })));
   const open = focused && flat.length > 0 && value.trim() !== '';
   const optionId = (index: number) => `${id}-option-${index}`;
+  // Focus stays in the input, so the list does not scroll to the highlighted option by itself.
+  useEffect(() => {
+    if (open && active >= 0) document.getElementById(`${id}-option-${active}`)?.scrollIntoView({ block: 'nearest' });
+  }, [open, active, id]);
   const clearAll = () => {
     onChange('');
     onClear?.();
@@ -127,16 +132,20 @@ export function SearchField({
           onBlur={() => setFocused(false)}
           onChange={(event) => {
             setActive(-1);
+            // Typing brings back a list that Escape closed.
+            setFocused(true);
             onChange(event.target.value);
           }}
           onKeyDown={(event) => {
+            // Keys that belong to an input method composing a character, such as Enter to confirm it.
+            if (event.nativeEvent.isComposing || event.keyCode === 229) return;
             const word = value.trim();
             if (event.key === 'ArrowDown' && open) {
               event.preventDefault();
-              setActive((active + 1) % flat.length);
+              setActive(nextOption(active, 1, flat.length));
             } else if (event.key === 'ArrowUp' && open) {
               event.preventDefault();
-              setActive((active - 1 + flat.length) % flat.length);
+              setActive(nextOption(active, -1, flat.length));
             } else if (event.key === 'Enter') {
               event.preventDefault();
               const chosen = open ? flat[active] : undefined;

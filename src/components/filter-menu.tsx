@@ -6,6 +6,7 @@ import { filterMenu } from '../../styled-system/recipes';
 import { Button } from './button';
 import * as Popover from './popover';
 import { ListFilter } from './search';
+import { fill, useUiText } from './ui-text';
 
 /** One choice of a {@link FilterMenu}. */
 export type FilterMenuOption = {
@@ -52,6 +53,7 @@ export function FilterMenu({
   formatCount,
   trigger = 'button',
 }: FilterMenuProps) {
+  const t = useUiText();
   const classes = filterMenu();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
@@ -73,7 +75,7 @@ export function FilterMenu({
           <Button
             variant="plain"
             size="xs"
-            aria-label={chosen ? `Filter by ${label}: ${chosen.name}` : `Filter by ${label}`}
+            aria-label={chosen ? `${fill(t.filterBy, { label })}: ${chosen.name}` : fill(t.filterBy, { label })}
           >
             <FilterIcon aria-hidden size="1em" strokeWidth={1.75} className={classes.mark} data-chosen={chosen ? '' : undefined} />
           </Button>

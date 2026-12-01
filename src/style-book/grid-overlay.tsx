@@ -61,7 +61,11 @@ export function GridOverlay() {
   useEffect(() => {
     if (!shown) return;
     const element = ref.current;
-    const size = () => element?.style.setProperty(HEIGHT, `${document.documentElement.scrollHeight}px`);
+    const size = () => {
+      // The overlay counts towards the page's height, so it is collapsed before measuring or the page could never shrink.
+      element?.style.setProperty(HEIGHT, '0px');
+      element?.style.setProperty(HEIGHT, `${document.documentElement.scrollHeight}px`);
+    };
     size();
     const observer = new ResizeObserver(size);
     observer.observe(document.body);

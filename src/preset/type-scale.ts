@@ -175,7 +175,9 @@ export function createTypeSystem(
     role: Role,
     step: StepName,
     padding: { block: string; border?: string }
-  ): Styles => (strict ? (baselinePaddedLine(lineAt(role, step), units, padding) as Styles) : {});
+  ): Styles =>
+    // Without the grid there is nothing to move, but the box keeps its padding: recipes get it from here alone.
+    strict ? (baselinePaddedLine(lineAt(role, step), units, padding) as Styles) : { paddingBlock: padding.block };
 
   /** The same shift by moving the element, for a block that can use neither pseudo-elements nor margins (a disclosure summary). */
   const lineRelative = (role: Role, step: StepName): Styles =>

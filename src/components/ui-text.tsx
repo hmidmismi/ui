@@ -23,6 +23,7 @@ export const defaultText = {
   addPlaceholder: 'Add…',
   nonePlaceholder: '— none —',
   remove: 'Remove {name}',
+  filterBy: 'Filter by {label}',
   facetShowAll: 'Show all {count}',
   facetShowFewer: 'Show fewer',
   checkmark: 'Checkmark',

@@ -379,7 +379,9 @@ export function SiteMasthead({ start, end, wordmark, tabs, menu, id }: SiteMasth
     <header id={id} className={classes.root} data-no-print>
       <div className={classes.bar}>
       <div className={classes.start}>{start}</div>
-      <div className={classes.end}>{end}</div>
+      <div className={classes.end} data-replaced={menu.control ? 'true' : undefined}>
+        {end}
+      </div>
       <details className={classes.menu}>
         <summary className={classes.summary}>{menu.label}</summary>
         <div className={classes.panel}>{menu.panel}</div>

@@ -11,6 +11,9 @@ export function guides(baseline, describeStep) {
   const draw = () => {
     const root = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
     const grid = (baseline * root) / 16;
+    // The last drawing counts towards the page's height, so it is cleared before measuring or the page could never shrink.
+    overlay.style.height = '0';
+    overlay.innerHTML = '';
     const height = document.documentElement.scrollHeight;
     const first = document.querySelector('.column-grid');
     // The static page has no React running, so the style book's readouts are filled in here with the same function.

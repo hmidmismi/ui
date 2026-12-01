@@ -1,5 +1,5 @@
 import { defineRecipe, defineSlotRecipe } from '@pandacss/dev';
-import { boxed, ruleAbove, ruleBelowOf, ruleBoth, ruleNone } from '../fragments';
+import { boxed, columnFrom, ruleAbove, ruleBelowOf, ruleBoth, ruleNone, shownFrom } from '../fragments';
 import type { TypeSystem } from '../type-scale';
 
 /** The text filter over a list: a boxed input, accent border on focus. */
@@ -69,9 +69,11 @@ export const rowDrawer = defineSlotRecipe({
         display: 'block',
         flex: '2 1 0',
         minWidth: '0',
-        '&[data-from="md"]': { display: { base: 'none', md: 'block' } },
-        '&[data-from="lg"]': { display: { base: 'none', lg: 'block' } },
+        '&[data-from="md"]': shownFrom(columnFrom.md, 'block'),
+        '&[data-from="lg"]': shownFrom(columnFrom.lg, 'block'),
       },
+      // The detail sits under the Composer column, so it follows that column's width and not the screen's.
+      '&[data-fit="rows"] [data-part="detail"]': shownFrom(columnFrom.md, 'block'),
       '&[data-fit="rows"] [data-part="end"]': { display: 'block', flex: '0 0 token(sizes.squareControl)' },
       // A drawer with no lengths drops the column, in the heading and in every row.
       '&[data-time="false"] [data-part="time"]': { display: 'none' },

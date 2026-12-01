@@ -1,5 +1,5 @@
 import { defineSlotRecipe } from '@pandacss/dev';
-import { belowHeader, bleedHeading, bleedRow, column, ruleBelowOf, squareToggle, stickBelowHeader } from '../fragments';
+import { belowHeader, bleedHeading, bleedRow, column, columnFrom, ruleBelowOf, shownFrom, squareToggle, stickBelowHeader } from '../fragments';
 import { currentFill } from '../interaction';
 import type { TypeSystem } from '../type-scale';
 
@@ -15,19 +15,10 @@ import type { TypeSystem } from '../type-scale';
 export const dataRows = (t: TypeSystem) => {
   const { textSize } = t;
 
-  /**
-   * The width of the list, in em, from which a column marked `from` shows. It is the list's own width, not the screen's, so
-   * a list beside a side panel drops its columns sooner. Each step is room for one more column of about nine em, with
-   * its gap, over the title, label and year that always show.
-   */
-  const FROM = { sm: '33em', md: '43em', lg: '53em', xl: '63em' } as const;
   /** Hides a column marked `from` until the list is wide enough, showing it as `display`. */
   const fromRules = (display: 'block' | 'flex') =>
     Object.fromEntries(
-      Object.entries(FROM).map(([name, width]) => [
-        `&[data-from="${name}"]`,
-        { display: 'none', [`@container (min-width: ${width})`]: { display } },
-      ])
+      Object.entries(columnFrom).map(([name, width]) => [`&[data-from="${name}"]`, shownFrom(width, display)])
     );
 
   /** What every cell shares: its share of the row, and the breakpoint below which it is hidden. */
@@ -48,8 +39,8 @@ export const dataRows = (t: TypeSystem) => {
     slots: ['root', 'head', 'headCell', 'sort', 'body', 'row', 'subrow', 'cell', 'toggle', 'drawer'],
     base: {
       root: { ...column, minWidth: '0', containerType: 'inline-size' },
-      // The heading stays in view under the site header and, from the small breakpoint, under the letter strip (`--lh`,
-      // published by the strip), so every column is named however far the list is scrolled.
+      // The heading stays in view under the site header, under a sticky controls bar (`--cb`) and, from the small
+      // breakpoint, under the letter strip (`--lh`), so every column is named however far the list is scrolled.
       head: {
         display: 'flex',
         alignItems: 'baseline',
@@ -61,7 +52,7 @@ export const dataRows = (t: TypeSystem) => {
         background: 'canvas',
         zIndex: 'docked',
         ...stickBelowHeader,
-        top: { base: belowHeader, sm: `calc(${belowHeader} + var(--lh, 0px))` },
+        top: { base: `calc(${belowHeader} + var(--cb, 0px))`, sm: `calc(${belowHeader} + var(--lh, 0px))` },
         ...bleedHeading,
         ...ruleBelowOf('fg.default'),
       },
