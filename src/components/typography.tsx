@@ -31,7 +31,7 @@ export type TextSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' 
 
 /** The colors of a {@link Text} or a {@link Label}. */
 /** `hue` is the color of the hue the text sits in (see `Card`); `inherit` takes the color of the block it is in (see `Surface`). */
-export type Tone = 'default' | 'muted' | 'accent' | 'hue' | 'inherit';
+export type Tone = 'default' | 'muted' | 'accent' | 'warm' | 'hue' | 'inherit';
 
 /** What `variant` sets when `size` is not given. */
 const VARIANT_SIZE: Record<NonNullable<TextProps['variant']>, TextSize> = { body: 'md', small: 'sm', caption: 'xs' };

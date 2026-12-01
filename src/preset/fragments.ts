@@ -83,6 +83,18 @@ export const scrollRow: SystemStyleObject = {
 };
 
 /**
+ * The width of a list of data rows, in em, from which a column marked `from` shows. It is the list's own width, not the
+ * screen's, so a list beside a side panel drops its columns sooner. Each step is room for one more column of about nine
+ * em, with its gap, over the title, label and year that always show.
+ */
+export const columnFrom = { sm: '33em', md: '43em', lg: '53em', xl: '63em' } as const;
+
+/** Hides an element until the list of data rows it is in is `width` wide, then shows it as `display`. */
+export const shownFrom = (width: string, display: 'block' | 'flex'): SystemStyleObject =>
+  // Panda's types do not take a computed condition as a key.
+  ({ display: 'none', [`@container (min-width: ${width})`]: { display } }) as SystemStyleObject;
+
+/**
  * Where a sticky element under the header sticks: below the bar (`--bh`, measured at runtime) and below the utility row
  * while it is shown (`--ut`, set on `<html>` by the header when the reader scrolls up).
  */
@@ -115,8 +127,8 @@ export const siteInset: SystemStyleObject = {
 
 /**
  * A link row whose hover fill reaches one inset past the column on each side, so the text still lines up with the
- * column's edge. The hairline under it is drawn at the column's own width, not the row's. Use with `hoverRow`; the row
- * must not set `ruleBelow`.
+ * column's edge. The hairline under it is as wide as the fill, so the highlight never runs past its line, and the column's
+ * heading (`bleedHeading`) is as wide too. Use with `hoverRow`; the row must not set `ruleBelow`.
  */
 export const bleedRow: SystemStyleObject = {
   position: 'relative',
@@ -125,9 +137,38 @@ export const bleedRow: SystemStyleObject = {
   '&::after': {
     content: '""',
     position: 'absolute',
-    insetInline: 'token(spacing.2)',
+    insetInline: '0',
     insetBlockEnd: '0',
     height: 'token(borderWidths.hairline)',
     background: 'border',
   },
+};
+
+/** A column heading as wide as its rows' fill (see `bleedRow`), so its rule and the rows' hairlines start and end together. */
+export const bleedHeading: SystemStyleObject = {
+  marginInline: 'calc(-1 * token(spacing.2))',
+  paddingInline: 'token(spacing.2)',
+};
+
+/** The ring of a square toggle in the accent color, drawn as a shadow so it adds nothing to the box. */
+export const accentRing = 'inset 0 0 0 token(borderWidths.hairline) token(colors.accent)';
+
+/**
+ * A bordered square button that shows `+` or `-` and says whether something is open: muted, accent on hover and while
+ * open (`aria-expanded`). A row's drawer button and a filter panel's toggle are this one.
+ */
+export const squareToggle: SystemStyleObject = {
+  display: 'grid',
+  placeItems: 'center',
+  width: 'squareControl',
+  height: 'squareControl',
+  color: 'fg.muted',
+  ...ringed,
+  borderRadius: 'sm',
+  cursor: 'pointer',
+  transitionProperty: 'color, box-shadow',
+  transitionDuration: 'fast',
+  _hover: { color: 'accent', boxShadow: accentRing },
+  '&[aria-expanded="true"], &[data-open]': { color: 'accent', boxShadow: accentRing },
+  focusVisibleRing: 'outside',
 };

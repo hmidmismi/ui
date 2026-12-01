@@ -86,6 +86,8 @@ export function createRoles({
         default: { color: 'fg.default' },
         muted: { color: 'fg.muted' },
         accent: { color: 'accent' },
+        // The warm color: gold on dark and a legible dark gold on light, for counts beside a name.
+        warm: { color: 'secondary' },
         hue: { color: 'var(--tone)' },
         inherit: { color: 'inherit' },
       },
@@ -110,6 +112,8 @@ export function createRoles({
         default: { color: 'fg.default' },
         muted: { color: 'fg.muted' },
         accent: { color: 'accent' },
+        // The warm color: gold on dark and a legible dark gold on light, for counts beside a name.
+        warm: { color: 'secondary' },
         hue: { color: 'var(--tone)' },
         inherit: { color: 'inherit' },
       },

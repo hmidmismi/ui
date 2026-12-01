@@ -5,7 +5,7 @@ import { useMeasuredHeight } from '../hooks/use-measured-height';
 import { useScrollEdges } from '../hooks/use-scroll-edges';
 import { useScrolledPast } from '../hooks/use-scrolled-past';
 import { IconButton } from './icon-button';
-import { breadcrumbSlots, footerSlots, mastheadSlots, navSlots } from './slots';
+import { barSlots, breadcrumbSlots, footerSlots, mastheadSlots, navSlots } from './slots';
 import { useUiText } from './ui-text';
 
 /**
@@ -121,8 +121,10 @@ type SiteHeaderProps = {
   account?: SiteHeaderAccount | null;
   /** Controls at the end of the bar, such as {@link ThemeToggle}. */
   actions?: ReactNode;
-  /** The id of the cover the page opens with. The header is then out of the page flow and appears once that cover has scrolled away. */
+  /** The id of the masthead the page opens with. The header is then out of the page flow and can show once that masthead has scrolled away. */
   after?: string;
+  /** Slides the whole header away as the reader scrolls down and back as they scroll up, not just the utility row. Defaults to `false`. */
+  headroom?: boolean;
 };
 
 /**
@@ -135,13 +137,18 @@ type SiteHeaderProps = {
  * @param props - the utility row, wordmark, tabs, account and controls.
  * @returns the header.
  */
-export function SiteHeader({ utility, wordmark, tabs, account, actions, after }: SiteHeaderProps) {
+export function SiteHeader({ utility, wordmark, tabs, account, actions, after, headroom = false }: SiteHeaderProps) {
   const t = useUiText();
   const past = useScrolledPast(after);
-  const classes = navSlots({ signedIn: Boolean(account), floating: Boolean(after), away: Boolean(after) && !past });
+  const classes = navSlots({
+    signedIn: Boolean(account),
+    floating: Boolean(after),
+    away: Boolean(after) && !past,
+    headroom,
+  });
   const root = useRef<HTMLElement>(null);
   useMeasuredHeight(root, '--bh', scrolledAway);
-  useHeaderReveal(root, utilityHeight);
+  useHeaderReveal(root, utilityHeight, headroom);
   const tabRow = useRef<HTMLElement>(null);
   useScrollEdges(tabRow);
 
@@ -171,6 +178,46 @@ export function SiteHeader({ utility, wordmark, tabs, account, actions, after }:
           </>
         )}
       {actions}
+    </header>
+  );
+}
+
+/** Props for {@link SiteBar}. */
+type SiteBarProps = {
+  /** The id of the masthead the page opens with. The bar is not drawn until that has scrolled away. */
+  after: string;
+  /** The wordmark's text and how it links home. */
+  wordmark: { text: ReactNode; link: LinkRender };
+  /** What sits at the start of the bar. */
+  start?: ReactNode;
+  /** What sits at the end of the bar. */
+  end?: ReactNode;
+};
+
+/** The height of a bar with no utility row: nothing of it scrolls away on its own. */
+const noUtility = () => 0;
+
+/**
+ * The compact bar of a page that opens with a masthead: the wordmark centered, `start` and `end` on either side, on the
+ * canvas with a drop shadow. It stays out of sight until the masthead has scrolled away, then slides in as the reader
+ * scrolls up and out as they scroll down; its height is published as `--bh` for the sticky bars under it. Slot recipe
+ * `siteBar`.
+ *
+ * @param props - the masthead's id, the wordmark and what goes at each end.
+ * @returns the bar.
+ */
+export function SiteBar({ after, wordmark, start, end }: SiteBarProps) {
+  const past = useScrolledPast(after);
+  const classes = barSlots({ away: !past });
+  const root = useRef<HTMLElement>(null);
+  useMeasuredHeight(root, '--bh');
+  useHeaderReveal(root, noUtility, true, false);
+
+  return (
+    <header ref={root} className={classes.root} data-no-print>
+      <div className={classes.start}>{start}</div>
+      {wordmark.link(classes.wordmark, wordmark.text)}
+      <div className={classes.end}>{end}</div>
     </header>
   );
 }
@@ -304,16 +351,18 @@ export function BreadcrumbTrail({ home, steps }: BreadcrumbTrailProps) {
 
 /** Props for {@link SiteMasthead}. */
 type SiteMastheadProps = {
-  /** The links at the start of the utility row, from `md`. */
+  /** The links at the start of the utility row, from `lg`. */
   start: ReactNode;
-  /** The controls at the end of the utility row, from `md`. */
+  /** The controls at the end of the masthead, at every width. */
   end: ReactNode;
-  /** The wordmark: the full name from `md`, the short one below, and how it links home. */
+  /** The wordmark: the full name from `xl`, the short one below, and how it links home. */
   wordmark: { text: ReactNode; short: ReactNode; link: LinkRender };
-  /** The primary tabs, centered under the wordmark from `md`. */
+  /** The primary tabs, centered under the wordmark from `lg`. */
   tabs: NavLink[];
-  /** Below `md`: the menu button's text, what the menu panel holds, and the one control at the end of the bar. */
-  menu: { label: string; panel: ReactNode; control: ReactNode };
+  /** Below `lg`: the menu button's text and what the menu panel holds. `control` is one control at the end below `lg`, in place of `end`'s; leave it out to keep `end` there. */
+  menu: { label: string; panel: ReactNode; control?: ReactNode };
+  /** The masthead's id, so a {@link SiteHeader} with `after` can wait for the masthead itself to scroll away. */
+  id?: string;
 };
 
 /**
@@ -323,13 +372,16 @@ type SiteMastheadProps = {
  * @param props - the utility row, wordmark, tabs and the phone menu.
  * @returns the masthead.
  */
-export function SiteMasthead({ start, end, wordmark, tabs, menu }: SiteMastheadProps) {
+export function SiteMasthead({ start, end, wordmark, tabs, menu, id }: SiteMastheadProps) {
   const t = useUiText();
   const classes = mastheadSlots();
   return (
-    <header className={classes.root} data-no-print>
+    <header id={id} className={classes.root} data-no-print>
+      <div className={classes.bar}>
       <div className={classes.start}>{start}</div>
-      <div className={classes.end}>{end}</div>
+      <div className={classes.end} data-replaced={menu.control ? 'true' : undefined}>
+        {end}
+      </div>
       <details className={classes.menu}>
         <summary className={classes.summary}>{menu.label}</summary>
         <div className={classes.panel}>{menu.panel}</div>
@@ -350,7 +402,8 @@ export function SiteMasthead({ start, end, wordmark, tabs, menu }: SiteMastheadP
           </ChromeLink>
         ))}
       </nav>
-      <div className={classes.language}>{menu.control}</div>
+      {menu.control && <div className={classes.language}>{menu.control}</div>}
+      </div>
     </header>
   );
 }

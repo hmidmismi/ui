@@ -1,4 +1,5 @@
 import { defineRecipe, defineSlotRecipe } from '@pandacss/dev';
+import { currentFill, hoverRow } from '../interaction';
 import { boxed, hideScrollbar } from '../fragments';
 import type { TypeSystem } from '../type-scale';
 import { responsive } from '../type-scale';
@@ -9,12 +10,26 @@ import { responsive } from '../type-scale';
  * in the display face at 35/40, and 24/32 on phones.
  */
 export const searchField = (t: TypeSystem) => {
-  const { textSize, lineCentered } = t;
+  const { textSize, lineCentered, viewportHeight } = t;
   return defineSlotRecipe({
     className: 'search-field',
-    slots: ['root', 'icon', 'input', 'clear', 'hint'],
+    slots: [
+      'root',
+      'icon',
+      'field',
+      'input',
+      'clear',
+      'hint',
+      'popup',
+      'group',
+      'groupLabel',
+      'option',
+      'optionName',
+      'optionCount',
+    ],
     base: {
       root: {
+        position: 'relative',
         display: 'flex',
         alignItems: 'center',
         gap: '4',
@@ -28,6 +43,9 @@ export const searchField = (t: TypeSystem) => {
           boxShadow: 'inset 0 calc(-1 * token(borderWidths.rail)) 0 0 token(colors.accent)',
         },
       },
+      // The chips and the input: in the large field they are the root's own children; in the compact one they share a
+      // wrapping line of their own, so the Clear button after it never wraps away from them.
+      field: { display: 'contents' },
       icon: {
         flexShrink: 0,
         color: 'fg.muted',
@@ -88,7 +106,62 @@ export const searchField = (t: TypeSystem) => {
         color: 'fg.muted',
         ...textSize('body', 'sm'),
       },
+      // The suggestions: a list under the field, a heading per kind of record and a row per record with its count.
+      popup: {
+        position: 'absolute',
+        insetInline: '0',
+        top: '100%',
+        zIndex: 'dropdown',
+        marginBlockStart: '1',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '2',
+        maxHeight: viewportHeight('60'),
+        overflowY: 'auto',
+        padding: '2',
+        background: 'gray.surface.bg',
+        borderRadius: 'l3',
+        boxShadow: 'lg',
+      },
+      group: { display: 'flex', flexDirection: 'column' },
+      groupLabel: { paddingInline: '2', paddingBlock: '1', color: 'fg.muted', ...textSize('body', 'sm') },
+      option: {
+        display: 'flex',
+        alignItems: 'baseline',
+        justifyContent: 'space-between',
+        gap: '4',
+        paddingBlock: '1',
+        paddingInline: '2',
+        borderRadius: 'sm',
+        cursor: 'pointer',
+        color: 'fg.default',
+        ...textSize('body', 'md'),
+        ...hoverRow,
+        '&[aria-selected="true"]': { ...currentFill },
+      },
+      optionName: { minWidth: '0', overflowWrap: 'anywhere' },
+      optionCount: { flexShrink: 0, color: 'fg.muted', fontVariantNumeric: 'tabular-nums' },
     },
+    variants: {
+      // `compact` is the field for a list's own header: body size, the width of its container, with no keycap.
+      size: {
+        large: {},
+        compact: {
+          root: { marginBlockStart: '0', paddingBlockEnd: '0', gap: '2', flexGrow: 1, flexBasis: 'combo', minWidth: '0' },
+          field: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: '2', rowGap: '1', flex: '1 1 0', minWidth: '0' },
+          icon: { width: 'glyph', height: 'glyph' },
+          input: {
+            flexGrow: 1,
+            flexBasis: 'combo',
+            fontFamily: 'body',
+            height: 'control.md',
+            ...textSize('body', 'md'),
+          },
+          hint: { display: 'none' },
+        },
+      },
+    },
+    defaultVariants: { size: 'large' },
   });
 };
 
@@ -141,6 +214,12 @@ export const chip = (t: TypeSystem) => {
       ...boxed,
       display: 'inline-flex',
       alignItems: 'center',
+      columnGap: '1',
+      minWidth: '0',
+      maxWidth: 'full',
+      whiteSpace: 'nowrap',
+      // The text gives way on a narrow screen (with an ellipsis); the × after it stays.
+      '& > span': { minWidth: '0', overflow: 'hidden', textOverflow: 'ellipsis' },
       height: 'control.2xs',
       borderRadius: 'full',
       paddingInline: '3',
@@ -156,12 +235,14 @@ export const chip = (t: TypeSystem) => {
       transitionProperty: 'background-color, border-color, color',
       transitionDuration: 'fast',
       _hover: { borderColor: 'fg.default', color: 'fg.default' },
+      // A chip that is on is inverted; on hover it turns accent, so its text never takes the color of its ground.
       '&[aria-pressed="true"], &[data-on]': {
         background: 'fg.default',
         borderColor: 'fg.default',
         color: 'canvas',
+        _hover: { background: 'accent', borderColor: 'accent', color: 'canvas' },
       },
-      '&[data-removable]::after': { content: '" ×"' },
+      '&[data-removable]::after': { content: '"×"' },
     },
   });
 };

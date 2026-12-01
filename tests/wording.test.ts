@@ -12,6 +12,7 @@ const LITERALS = [
   /\b(aria-label|placeholder|title)="[^"{}]+"/g,
   /\b(aria-label|placeholder|title)=\{'[^']+'\}/g,
   /\?\s*'[A-Z][^']*'\s*:\s*'[A-Z][^']*'/g,
+  /\b(aria-label|placeholder|title)=\{[^}]*`[A-Z][a-z]+ [^`]*`/g,
   /(?<![=-])>\s*[A-Z][a-z]+[^<>{}]*<\//g,
 ];
 

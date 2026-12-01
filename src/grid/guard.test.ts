@@ -22,7 +22,6 @@ const ALLOWED: Record<string, number> = {
   'chrome.ts': 2,
   'input.ts': 4,
   'lists.ts': 1,
-  'player.ts': 1,
   'popover.ts': 1,
   'row.ts': 1,
   'search.ts': 5,

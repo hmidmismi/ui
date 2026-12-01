@@ -14,6 +14,7 @@ export const input = {
     textAlign: 'start',
     transition: 'colors',
     width: '100%',
+    maxWidth: 'field',
     _disabled: {
       layerStyle: 'disabled',
     },
