@@ -43,7 +43,7 @@ export const dialog = defineSlotRecipe({
     },
     description: {
       color: 'fg.muted',
-      textStyle: 'md',
+      textStyle: 'sm',
     },
     closeTrigger: {
       pos: 'absolute',
@@ -60,7 +60,7 @@ export const dialog = defineSlotRecipe({
       my: 'var(--dialog-margin, var(--dialog-base-margin))',
       outline: 0,
       position: 'relative',
-      textStyle: 'md',
+      textStyle: 'sm',
       width: '100%',
       zIndex: 'calc(var(--dialog-z-index) + var(--layer-index, 0))',
       py: { base: '4', md: '6' },
@@ -83,7 +83,7 @@ export const dialog = defineSlotRecipe({
       display: 'flex',
       flex: '1',
       flexDirection: 'column',
-      alignItems: 'stretch',
+      alignItems: 'flex-start',
       px: { base: '4', md: '6' },
     },
     footer: {

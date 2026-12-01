@@ -87,7 +87,7 @@ export const layoutStack = defineRecipe({
     padInline: { '4': { paddingInline: '4' } },
     align: {
       start: { alignItems: 'flex-start' },
-      center: { alignItems: 'center', textAlign: 'center', width: '100%' },
+      center: { alignItems: 'center', textAlign: 'center' },
       end: { alignItems: 'flex-end' },
     },
     ruled: { true: { ...ruleBelow } },

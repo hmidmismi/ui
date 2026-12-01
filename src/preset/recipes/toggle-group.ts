@@ -14,7 +14,6 @@ export const toggleGroup = defineSlotRecipe({
       color: 'fg.muted',
       cursor: 'pointer',
       display: 'inline-flex',
-      gap: '2',
       textStyle: 'sm',
       minH: '7',
       px: '3',

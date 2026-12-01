@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useRef } from 'react';
 import {
-  indexBar,
+  letterBar,
   rangeColumns,
   rangeNav,
   rangeSections,
@@ -8,7 +8,15 @@ import {
 import { useActiveSection } from '../hooks/use-active-section';
 import { useMeasuredHeight } from '../hooks/use-measured-height';
 import { useScrollEdges } from '../hooks/use-scroll-edges';
+import { LinkNav, linkNavClass } from './link-nav';
 import { Text } from './typography';
+import { requireModule } from '../hooks/require-module';
+
+/** @deprecated Named for its first use; it is {@link LinkNav}. */
+export const BrowseNav = LinkNav;
+
+/** @deprecated Named for its first use; it is {@link linkNavClass}. */
+export const browseLinkClass = linkNavClass;
 
 /**
  * The grid that holds the columns of a browse list: one column on phones, two from 640px, three from 960px and five
@@ -18,6 +26,7 @@ import { Text } from './typography';
  * @returns the grid.
  */
 export function RangeColumns({ children }: { children: ReactNode }) {
+  requireModule('catalog');
   return <div className={rangeColumns().root}>{children}</div>;
 }
 
@@ -57,8 +66,6 @@ export function RangeColumn({ label, count, children }: RangeColumnProps) {
 type RangeItemProps = {
   /** The small muted note at the end, such as a lifespan. */
   note?: ReactNode;
-  /** One muted line under the name that says what it is: composer and label, roles, ensemble type. */
-  context?: ReactNode;
   /** Builds the row's link from the slot class and the row content. */
   link: (className: string, content: ReactNode) => ReactNode;
   /** The name. */
@@ -71,7 +78,7 @@ type RangeItemProps = {
  * @param props - the note, the link builder and the name.
  * @returns the row.
  */
-export function RangeItem({ note, context, link, children }: RangeItemProps) {
+export function RangeItem({ note, link, children }: RangeItemProps) {
   const classes = rangeColumns();
 
   return (
@@ -79,10 +86,7 @@ export function RangeItem({ note, context, link, children }: RangeItemProps) {
       {link(
         classes.link,
         <>
-          <span className={classes.text}>
-            <span className={classes.name}>{children}</span>
-            {context && <span className={classes.context}>{context}</span>}
-          </span>
+          <span className={classes.name}>{children}</span>
           {note && <small className={classes.note}>{note}</small>}
         </>
       )}
@@ -90,8 +94,8 @@ export function RangeItem({ note, context, link, children }: RangeItemProps) {
   );
 }
 
-/** Props for {@link IndexBar}. */
-type IndexBarProps = {
+/** Props for {@link LetterBar}. */
+type LetterBarProps = {
   /** The accessible name of the navigation. */
   label: string;
   /** The keys, from {@link LetterKey}. */
@@ -99,13 +103,14 @@ type IndexBarProps = {
 };
 
 /**
- * The sticky strip of letter keys above a letter list. Slot recipe `indexBar`.
+ * The sticky strip of letter keys above a letter list. Slot recipe `letterBar`.
  *
  * @param props - the name and the keys.
  * @returns the navigation.
  */
-export function IndexBar({ label, children }: IndexBarProps) {
-  const classes = indexBar();
+export function LetterBar({ label, children }: LetterBarProps) {
+  requireModule('catalog');
+  const classes = letterBar();
   const root = useRef<HTMLElement>(null);
   useMeasuredHeight(root, '--lh');
 
@@ -116,7 +121,7 @@ export function IndexBar({ label, children }: IndexBarProps) {
   );
 }
 
-/** Props for {@link IndexKeyLink}. */
+/** Props for {@link LetterKeyLink}. */
 type LetterKeyProps = {
   /** The letter shown. */
   letter: string;
@@ -138,13 +143,13 @@ export type LetterLinkProps = {
 };
 
 /**
- * One key of a {@link IndexBar}: a link, or a dimmed dashed block when the letter is empty.
+ * One key of a {@link LetterBar}: a link, or a dimmed dashed block when the letter is empty.
  *
  * @param props - the letter, its name, its state and the link builder.
  * @returns the key.
  */
-export function IndexKeyLink({ letter, label, current, disabled, link }: LetterKeyProps) {
-  const className = indexBar().key;
+export function LetterKeyLink({ letter, label, current, disabled, link }: LetterKeyProps) {
+  const className = letterBar().key;
 
   if (disabled) {
     return (
@@ -178,6 +183,7 @@ type RangeNavProps = {
  * @returns the navigation.
  */
 export function RangeNav({ label, children }: RangeNavProps) {
+  requireModule('catalog');
   const root = useRef<HTMLElement>(null);
   const row = useRef<HTMLDivElement>(null);
   useMeasuredHeight(root, '--rh');
@@ -246,6 +252,7 @@ type RangeSectionsProps = {
  * @returns the wrapper.
  */
 export function RangeSections({ ids, jump, children }: RangeSectionsProps) {
+  requireModule('catalog');
   const current = useActiveSection(ids, RANGE_OFFSETS);
   const key = ids.join('|');
   const last = useRef<string | undefined>(undefined);

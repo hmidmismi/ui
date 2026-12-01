@@ -8,18 +8,9 @@ import { linkNav } from '../../styled-system/recipes';
  * @param props - the navigation's accessible name and the links, whose class names come from {@link linkNavClass}.
  * @returns the navigation.
  */
-export function LinkNav({
-  label,
-  align,
-  children,
-}: {
-  label: string;
-  /** `end` puts the links at the end of the row. */
-  align?: 'start' | 'end';
-  children: ReactNode;
-}) {
+export function LinkNav({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <nav aria-label={label} className={linkNav({ align }).root}>
+    <nav aria-label={label} className={linkNav().root}>
       {children}
     </nav>
   );

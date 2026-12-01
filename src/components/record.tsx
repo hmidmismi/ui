@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react';
-import { pageHeader } from '../../styled-system/recipes';
+import { recordHeader } from '../../styled-system/recipes';
+import { requireModule } from '../hooks/require-module';
 
 /** One fact in the row under the title: a small label over its value. */
-export type PageFact = {
+export type RecordFact = {
   /** The label, such as `Label` or `Recorded`. */
   label: string;
   /** The value; names are links. */
   value: ReactNode;
 };
 
-/** Props for {@link PageHeader}. */
-type PageHeaderProps = {
+/** Props for {@link RecordHeader}. */
+type RecordHeaderProps = {
   /** The anchor the jump link to the top of the page targets. */
   id?: string;
   /** The small accent line above the title, such as `Release · NW 80638`. */
@@ -20,20 +21,21 @@ type PageHeaderProps = {
   /** The line under the title, usually the composer as a link. */
   byline?: ReactNode;
   /** The facts, in order; the row is four across on a wide screen. */
-  facts: PageFact[];
+  facts: RecordFact[];
   /** The tags and actions under the facts. */
   children?: ReactNode;
 };
 
 /**
- * The head of a page: the kicker, the title at the page-title size, the byline, a rule,
- * the facts and then the tags and actions. Slot recipe `pageHeader`.
+ * The head of a record page: the kicker, the title at the page-title size, the byline, a rule,
+ * the facts and then the tags and actions. Slot recipe `recordHeader`.
  *
  * @param props - the kicker, title, byline, facts and extras.
  * @returns the header.
  */
-export function PageHeader({ id, kicker, title, byline, facts, children }: PageHeaderProps) {
-  const classes = pageHeader();
+export function RecordHeader({ id, kicker, title, byline, facts, children }: RecordHeaderProps) {
+  requireModule('catalog');
+  const classes = recordHeader();
 
   return (
     <header id={id} className={classes.root}>

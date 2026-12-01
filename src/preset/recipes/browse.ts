@@ -1,7 +1,6 @@
 import { defineSlotRecipe } from '@pandacss/dev';
 import {
   belowHeader,
-  bleedHeading,
   bleedRow,
   column,
   ruleBelow,
@@ -23,7 +22,7 @@ export const rangeColumns = (t: TypeSystem) => {
   const { textSize, textLine } = t;
   return defineSlotRecipe({
     className: 'range-columns',
-    slots: ['root', 'column', 'heading', 'label', 'count', 'list', 'link', 'text', 'name', 'context', 'note'],
+    slots: ['root', 'column', 'heading', 'label', 'count', 'list', 'link', 'name', 'note'],
     base: {
       root: {
         display: 'grid',
@@ -44,7 +43,6 @@ export const rangeColumns = (t: TypeSystem) => {
         gap: '2',
         paddingBlockEnd: '2',
         marginBlockEnd: '1',
-        ...bleedHeading,
         ...ruleBelowOf('fg.default'),
       },
       label: { fontFamily: 'display', fontWeight: 'medium', ...textLine('display', '2xl') },
@@ -61,13 +59,7 @@ export const rangeColumns = (t: TypeSystem) => {
         ...bleedRow,
         ...hoverRow,
       },
-      text: { minWidth: '0', display: 'grid' },
       name: { minWidth: '0', overflowWrap: 'anywhere', ...textLine('body', 'md') },
-      context: {
-        color: 'fg.muted',
-        overflowWrap: 'anywhere',
-        ...textLine('body', 'md'),
-      },
       note: { flexShrink: 0, color: 'fg.muted', whiteSpace: 'nowrap', ...textLine('body', 'sm') },
     },
   });
@@ -77,7 +69,7 @@ export const rangeColumns = (t: TypeSystem) => {
  * The strip of letters above a letter list: 40px square keys (36px on phones) set in the display face, sticky under the
  * header bar. The current letter is inverted; a letter with no entries is dashed and dimmed and is not a link.
  */
-export const indexBar = (t: TypeSystem) => {
+export const letterBar = (t: TypeSystem) => {
   const { textSize, lineCentered } = t;
   return defineSlotRecipe({
     className: 'letter-bar',
@@ -93,15 +85,11 @@ export const indexBar = (t: TypeSystem) => {
         background: 'canvas',
         ...ruleBelow,
       },
-      // From the large breakpoint the keys share one line, so the sticky strip is one key high, not two or three.
-      list: { display: 'flex', flexWrap: { base: 'wrap', lg: 'nowrap' }, gap: '1' },
+      list: { display: 'flex', flexWrap: 'wrap', gap: '1' },
       key: {
         display: 'grid',
         placeItems: 'center',
-        width: { base: 'keyCompact', sm: 'squareControl', lg: 'auto' },
-        flex: { lg: '1 1 0' },
-        minWidth: { lg: '0' },
-        maxWidth: { lg: 'squareControl' },
+        width: { base: 'keyCompact', sm: 'squareControl' },
         height: { base: 'keyCompact', sm: 'squareControl' },
         color: 'fg.default',
         fontFamily: 'display',
@@ -190,7 +178,7 @@ export const rangeNav = (t: TypeSystem) => {
           position: 'absolute',
           insetInline: '0',
           insetBlockEnd: '0',
-          height: 'token(borderWidths.rail)',
+          height: 'rail',
           background: 'accent',
           transform: 'scaleX(0)',
           transformOrigin: 'center',
@@ -235,7 +223,6 @@ export const rangeSections = (t: TypeSystem) => {
         ...textLine('display', '2xl'),
         paddingBlockEnd: '2',
         '& > *': { marginInlineStart: '3' },
-        ...bleedHeading,
         ...ruleBelowOf('fg.default'),
       },
       list: {

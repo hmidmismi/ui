@@ -115,8 +115,8 @@ export const siteInset: SystemStyleObject = {
 
 /**
  * A link row whose hover fill reaches one inset past the column on each side, so the text still lines up with the
- * column's edge. The hairline under it is as wide as the fill, so the highlight never runs past its line, and the column's
- * heading (`bleedHeading`) is as wide too. Use with `hoverRow`; the row must not set `ruleBelow`.
+ * column's edge. The hairline under it is drawn at the column's own width, not the row's. Use with `hoverRow`; the row
+ * must not set `ruleBelow`.
  */
 export const bleedRow: SystemStyleObject = {
   position: 'relative',
@@ -125,38 +125,9 @@ export const bleedRow: SystemStyleObject = {
   '&::after': {
     content: '""',
     position: 'absolute',
-    insetInline: '0',
+    insetInline: 'token(spacing.2)',
     insetBlockEnd: '0',
     height: 'token(borderWidths.hairline)',
     background: 'border',
   },
-};
-
-/** A column heading as wide as its rows' fill (see `bleedRow`), so its rule and the rows' hairlines start and end together. */
-export const bleedHeading: SystemStyleObject = {
-  marginInline: 'calc(-1 * token(spacing.2))',
-  paddingInline: 'token(spacing.2)',
-};
-
-/** The ring of a square toggle in the accent color, drawn as a shadow so it adds nothing to the box. */
-export const accentRing = 'inset 0 0 0 token(borderWidths.hairline) token(colors.accent)';
-
-/**
- * A bordered square button that shows `+` or `-` and says whether something is open: muted, accent on hover and while
- * open (`aria-expanded`). A row's drawer button and a filter panel's toggle are this one.
- */
-export const squareToggle: SystemStyleObject = {
-  display: 'grid',
-  placeItems: 'center',
-  width: 'squareControl',
-  height: 'squareControl',
-  color: 'fg.muted',
-  ...ringed,
-  borderRadius: 'sm',
-  cursor: 'pointer',
-  transitionProperty: 'color, box-shadow',
-  transitionDuration: 'fast',
-  _hover: { color: 'accent', boxShadow: accentRing },
-  '&[aria-expanded="true"], &[data-open]': { color: 'accent', boxShadow: accentRing },
-  focusVisibleRing: 'outside',
 };

@@ -149,16 +149,6 @@ The variants today:
 | `Layers` | `place` (`center`), `blend` (`difference`); children over one another in one place |
 | `Pinned` | `length` (screens), `rise`, `short`, `label`, `ref`; a scroll track with a pinned stage |
 | `Pair` | `label`; one label and value inside an `ItemList` with `as="dl"` |
-| `AppShell` | `brand`, `groups` of links, `foot`, `top`; a sidebar of grouped navigation beside a top bar and the page |
-| `DataRows` | `columns` (`width`: `lead`, `text`, `short`, `action`, `actions`; `from`; `end`), `rows` (`cells`, a `drawer` with `open` and `onToggle`, `current`, `rowProps`), `still`; records as rows under one sticky heading |
-| `Dock` | `label`, `panel`; a bar fixed to the bottom of the screen with a panel that opens above it |
-| `Slider` | `label`, `min`, `max`, `value`, `onChange`, `size` (`fill`, `short`); a range input |
-| `StatusChip`, `StatusBanner`, `Figures` | a tone-colored chip, a banner and a row of labelled numbers |
-| `Modal` | a `Dialog` with a title, a body and a footer |
-| `InlineEdit`, `RichEditor`, `PickList`, `ChoiceList`, `FormSection`, `FormGroup` | editing in place and form layout |
-| `Toolbar`, `FilterBar`, `PageTabs`, `Pager`, `ListSection`, `SplitPage`, `SidePanel`, `CheckList`, `CountChip` | the parts of a record or list page |
-
-Headless hooks, which draw nothing: `useReorderList` (drag order of a list) and `usePermalink` (make and copy a link).
 
 An eyebrow is `<Label tone="accent">`, a count is `<Text as="span" size="sm" tone="muted" figures>`, a tagline is `<Text face="display" size="2xl" weight="medium">`. Keep such names in the call-site mapping below.
 
@@ -285,10 +275,22 @@ The audit so far, in the order to fold them (the text roles are done: `Eyebrow`,
 1. **Lists and rows:** done except `CardItem`, which goes with the blocks. `TermList`, `TermRow`, `ColumnList`, `ColumnRow` and `NameList` are `ItemList` (`layout`, `size`) and `Pair`. `CountedList`, `CountedItem`, `DatedList`, `DatedRow`, `ExpandableRow` and `LinkRow` are one `Row` (`layout`: `plain`, `plated`, `numbered`, `dated`; a link, a button, or neither) in an `ItemList` with `gap="0"` and `closed`. `RowDrawer`, `RowPanel` and `DrawerItem` stay: they are named for what they do, and `DrawerItem` should become a `Row` when the catalog pieces are decided.
 2. **Blocks:** `Tile`, `Plate`, `FeatureCard`, `TileGrid` and `CardItem` are done: a `Card` (`layout`, `hue`, `tint`, `interactive`, `end`), `Layout kind="cards"` and a `Stack`. `Hero` is left: it should become a `Card` or a `Split` of an art block and a stack of primitives. `CountTile` and `CountTileGrid` (in `page-text`) go with the page pieces. The `hue` and `scrollList` recipes still live in `recipes/tile.ts`; rename the file when it is next touched.
 3. **Page and filter pieces:** `PageHeader`, `CenteredLines`, `ListHeader`, `CountTile` and `CountTileGrid` are done: a `Stack` (`align`, `ruled`, `after`), a `Wrap` (`justify`, `align`, `after`) and a `Card` that takes a `link`. The filter controls (`FilterRow`, `FilterSet`, `ListFilter`, `SearchField`, `Chip`) are named for what they do, like `Select`, so they stay; `Chip` should become a `Button` variant if it is used with a second look. `PageColumn` is the page's container and stays. The `Page*` text family is done: `PageArticle` is `Measure`, `PageTitle`/`PageH2`/`PageH3` are `Title`, `PageLede`/`PageP` are `Text`, `PageList`/`PageKv` are `ItemList` and `Pair`, `PageTable` is `Table`, `PageCode` is `CodeBlock`, and `PageLayout`, `PageSideGroup` and `pageSideLinkClass` are `Sidebar`, `SidebarGroup` and `sidebarLinkClass`. The two-column `board` list look was dropped (no consumer).
-4. **Catalog pieces:** `Browse` (`browseNav`, `letterBar`, `rangeColumns`, `rangeNav`, `rangeSections`), `Record` and `playableRow` are still named for a music catalog. They are generic (an alphabet index, range filters, a page header, a playable row): rename them by function. The player is gone: its queue, drag order and permalink are the headless `useReorderList` and `usePermalink`, and the bar is a `Dock` with a `Slider` that the app composes from primitives.
+4. **Catalog pieces:** `Player`, `Browse` (`browseNav`, `letterBar`, `rangeColumns`, `rangeNav`, `rangeSections`), `Record` and `playableRow` serve one project's music catalog. They do not belong in the shared library: move them to that project's app when it adopts this version. They are not folded.
 5. **Font sets:** the guide describes shipped, pluggable sets (`d`, `e`, `f`) selected when Panda runs. Here faces are project data in `theme.faces`; decide whether to ship the sets as themes.
 
 Each fold is one change: add the variant, move the consumers, delete the old name. New work must not add to this list.
+
+## Modules
+
+The core is always in: text, layout, surfaces, cards, rows, buttons, fields, chrome. Three kinds of component are opt-in, so a project that never uses one carries none of its code or CSS:
+
+| Module | Subpath | Holds | Needs |
+|---|---|---|---|
+| `forms` | `@hmidmismi/ui/forms` | `Select`, `Combobox`, `ComboboxSelect`, `Typeahead` | none |
+| `admin` | `@hmidmismi/ui/admin` | the editing bar, field status, sign-in form, the editable fields | `forms` |
+| `catalog` | `@hmidmismi/ui/catalog` | `Player`, the record header, browsing by letter and range, `PlayableRow` | `forms` |
+
+A project chooses them in the preset: `createPreset(design, theme, { modules: ['forms'] })`. A module it leaves out adds no recipes; the ones a module needs come with it. When `modules` is left out, every module is included. The root `@hmidmismi/ui` still exports everything, so existing imports work; a component imported from the root whose module the preset left out has no CSS, and in development it logs one console error naming the module (the preset writes the included modules to `--ui-modules` on `:root`; `requireModule` reads it). The module lists live in `src/preset/recipes/modules.ts`, and a test checks that every name in them is a recipe of the system. A new specialised component goes in a module, not in the core.
 
 ## Extraction
 
