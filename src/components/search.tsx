@@ -40,6 +40,8 @@ type SearchFieldProps = {
   onRemoveTerm?: (key: string) => void;
   /** Called with the text when Enter is pressed and no suggestion is highlighted, to make a word chip of it. */
   onAddWord?: (text: string) => void;
+  /** Called with the text when Enter is pressed and the field makes no chip of it: the search was submitted. */
+  onSearch?: (text: string) => void;
   /** Called by Clear and by Escape in an empty field, to take every chip off. */
   onClear?: () => void;
   /** Records the text matches, grouped by kind, in a list under the field. Needs `onPick`. */
@@ -67,6 +69,7 @@ export function SearchField({
   terms = [],
   onRemoveTerm,
   onAddWord,
+  onSearch,
   onClear,
   suggestions = [],
   onPick,
@@ -144,6 +147,8 @@ export function SearchField({
               } else if (word && onAddWord) {
                 onAddWord(word);
                 onChange('');
+              } else if (word) {
+                onSearch?.(word);
               }
             } else if (event.key === 'Escape') {
               if (open) setFocused(false);
