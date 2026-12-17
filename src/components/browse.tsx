@@ -222,7 +222,7 @@ export function RangeTab({ label, count, current, link }: RangeTabProps) {
     { className: rangeNav().tab, 'data-current': current ? 'true' : undefined },
     <>
       {label}
-      <Text as="span" size="sm" tone="muted" figures>{count.toLocaleString('en-US')}</Text>
+      <Text as="span" size="sm" tone="warm" figures>{count.toLocaleString('en-US')}</Text>
     </>
   );
 }
@@ -291,7 +291,7 @@ export function RangeSection({ id, label, count, active, children }: RangeSectio
       {label && (
         <h2 className={classes.heading}>
           {label}
-          <Text as="span" size="sm" tone="muted" figures>{count.toLocaleString('en-US')}</Text>
+          <Text as="span" size="sm" tone="warm" figures>{count.toLocaleString('en-US')}</Text>
         </h2>
       )}
       <ul className={classes.list}>{children}</ul>

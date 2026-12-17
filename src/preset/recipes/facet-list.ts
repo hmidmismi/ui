@@ -1,5 +1,5 @@
 import { defineSlotRecipe } from '@pandacss/dev';
-import { accentRing, squareToggle } from '../fragments';
+import { accentRing, ruleBelow, squareToggle } from '../fragments';
 import { hoverRow } from '../interaction';
 import type { TypeSystem } from '../type-scale';
 
@@ -13,7 +13,7 @@ export const facetList = (t: TypeSystem) => {
   const stuckAt = 'var(--bh, token(sizes.bar)) + var(--ut, 0px) + var(--lh, 0px) + token(spacing.6)';
   return defineSlotRecipe({
     className: 'facet-list',
-    slots: ['root', 'list', 'option', 'box', 'name', 'count', 'more', 'panel', 'bar', 'mark', 'barLabel', 'barCount', 'body', 'side', 'main'],
+    slots: ['root', 'list', 'option', 'box', 'name', 'count', 'more', 'panel', 'head', 'bar', 'mark', 'barLabel', 'barCount', 'body', 'side', 'main'],
     base: {
       root: { display: 'flex', flexDirection: 'column', gap: '2', alignItems: 'stretch' },
       list: { display: 'flex', flexDirection: 'column', listStyle: 'none', margin: '0', padding: '0' },
@@ -47,6 +47,17 @@ export const facetList = (t: TypeSystem) => {
       // `--facets-beside` tells the component whether the facets fit beside the content, at this stylesheet's own
       // breakpoint, which a project can change.
       panel: { display: 'flex', flexDirection: 'column', gap: '4', '--facets-beside': { base: '0', md: '1' } },
+      // The bar and whatever trails it on one row, such as the pages of the list, over one rule.
+      head: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        columnGap: '4',
+        paddingBlock: '2',
+        ...ruleBelow,
+        '& > button': { alignSelf: 'center' },
+      },
       bar: {
         alignSelf: 'flex-start',
         display: 'inline-flex',

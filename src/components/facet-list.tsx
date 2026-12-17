@@ -94,6 +94,8 @@ type FilterPanelProps = {
   count?: number;
   /** The facets, shown beside the content while the panel is open. */
   side: ReactNode;
+  /** Shown at the end of the bar's row, over one rule with it: the pages of the list. Left out, the bar has no rule. */
+  trailing?: ReactNode;
   /** Whether the panel starts open. Left out, it starts open when choices are in use and the facets fit beside the content. */
   defaultOpen?: boolean;
   /** The content the facets filter. It has the whole width while the panel is closed. */
@@ -107,7 +109,7 @@ type FilterPanelProps = {
  * @param props - the bar's text, the number of choices in use, the facets and the content.
  * @returns the panel.
  */
-export function FilterPanel({ label, count = 0, side, defaultOpen, children }: FilterPanelProps) {
+export function FilterPanel({ label, count = 0, side, trailing, defaultOpen, children }: FilterPanelProps) {
   const classes = facetList();
   const id = useId();
   const panel = useRef<HTMLDivElement>(null);
@@ -147,21 +149,32 @@ export function FilterPanel({ label, count = 0, side, defaultOpen, children }: F
     return () => window.removeEventListener('resize', follow);
   }, [open, parked]);
 
+  const bar = (
+    <button
+      type="button"
+      className={classes.bar}
+      aria-expanded={open}
+      aria-controls={id}
+      onClick={() => setOpen(!open)}
+    >
+      <span className={classes.mark} data-open={open ? '' : undefined} aria-hidden>
+        {open ? '−' : '+'}
+      </span>
+      <span>{label}</span>
+      {count > 0 && <span className={classes.barCount}>{count}</span>}
+    </button>
+  );
+
   return (
     <div ref={panel} className={classes.panel}>
-      <button
-        type="button"
-        className={classes.bar}
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen(!open)}
-      >
-        <span className={classes.mark} data-open={open ? '' : undefined} aria-hidden>
-          {open ? '−' : '+'}
-        </span>
-        <span>{label}</span>
-        {count > 0 && <span className={classes.barCount}>{count}</span>}
-      </button>
+      {trailing ? (
+        <div className={classes.head}>
+          {bar}
+          {trailing}
+        </div>
+      ) : (
+        bar
+      )}
       <div className={classes.body} data-open={open}>
         {open && (
           <div id={id} className={classes.side}>

@@ -11,15 +11,18 @@ import { linkNav } from '../../styled-system/recipes';
 export function LinkNav({
   label,
   align,
+  ruled = true,
   children,
 }: {
   label: string;
   /** `end` puts the links at the end of the row. */
   align?: 'start' | 'end';
+  /** Draws a rule under the row. Turn it off when the row sits inside one that has the rule. */
+  ruled?: boolean;
   children: ReactNode;
 }) {
   return (
-    <nav aria-label={label} className={linkNav({ align }).root}>
+    <nav aria-label={label} className={linkNav({ align, ruled }).root}>
       {children}
     </nav>
   );

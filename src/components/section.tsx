@@ -94,7 +94,7 @@ export function Section({
           <h2 className={classes.label}>
             <span>{label}</span>
             {count !== undefined && (
-              <Text as="span" size="sm" tone="muted" figures>
+              <Text as="span" size="sm" tone="warm" figures>
                 {count}
               </Text>
             )}

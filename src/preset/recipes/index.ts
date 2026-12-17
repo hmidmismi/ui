@@ -48,7 +48,7 @@ import { listFilter, rowDrawer } from './lists';
 import { row } from './row';
 import { embedFrame, figure, picture, videoFrame } from './media';
 import { sidebar } from './sidebar';
-import { pageColumn, skipLink } from './pages';
+import { lead, pageColumn, skipLink } from './pages';
 import { pagination } from './pagination';
 import { dock } from './dock';
 import { slider } from './slider';
@@ -115,6 +115,7 @@ export function createRecipes(t: TypeSystem, names: ColorNames = { hues: [], ton
       stickyBar,
       pageColumn,
       skipLink: skipLink(t),
+    lead: lead(t),
       pageBar,
       statusChip: statusChip(t),
       slider,

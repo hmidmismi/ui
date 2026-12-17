@@ -23,7 +23,7 @@ export const card = (t: TypeSystem) => {
     variants: {
       layout: {
         stack: {
-          root: { gap: '2', minHeight: 'card', padding: { base: '4', sm: '6' } },
+          root: { gap: '2', justifyContent: 'space-between', minHeight: 'card', padding: { base: '4', sm: '6' } },
         },
         corners: {
           root: {
@@ -71,6 +71,8 @@ export const card = (t: TypeSystem) => {
       tint: {
         soft: { root: { ...toneRing(40), toneFill: '10' } },
         full: { root: { ...toneRing(100), toneFill: '10' } },
+        // A catalog tile: a heavy edge on top in the hue, the hue's ground, a stronger one under the pointer.
+        tile: { root: { ...toneRing(40, 'top'), toneFill: '10', _hover: { toneFill: '20' } } },
       },
       interactive: {
         true: {

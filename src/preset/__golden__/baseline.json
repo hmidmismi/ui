@@ -4655,7 +4655,7 @@
       "--inset": {
        "base": "token(spacing.4)",
        "sm": "token(spacing.6)",
-       "md": "token(spacing.8)"
+       "md": "token(spacing.16)"
       },
       "paddingInline": "max(var(--inset), calc((100% - token(sizes.site)) / 2 + var(--inset)))"
      },
@@ -4844,7 +4844,7 @@
       "--inset": {
        "base": "token(spacing.4)",
        "sm": "token(spacing.6)",
-       "md": "token(spacing.8)"
+       "md": "token(spacing.16)"
       },
       "paddingInline": "max(var(--inset), calc((100% - token(sizes.site)) / 2 + var(--inset)))",
       "& :where(a:not(.button, [class]))": {
@@ -4884,6 +4884,32 @@
       "color": "canvas",
       "_focus": {
        "insetBlockStart": "2"
+      }
+     }
+    },
+    "lead": {
+     "className": "lead",
+     "base": {
+      "fontFamily": "display",
+      "fontWeight": "medium",
+      "letterSpacing": "tagline",
+      "color": "fg.default",
+      "maxWidth": "52ch",
+      "paddingBlockStart": {
+       "base": "8",
+       "sm": "16"
+      },
+      "fontSize": "1.728rem",
+      "lineHeight": "2.5rem",
+      "&::before": {
+       "content": "\"\"",
+       "display": "table",
+       "marginBottom": "-0.3161rem"
+      },
+      "&::after": {
+       "content": "\"\"",
+       "display": "table",
+       "marginTop": "-0.6214rem"
       }
      }
     },
@@ -5584,8 +5610,8 @@
       "fontWeight": "medium",
       "letterSpacing": "caps",
       "textTransform": "uppercase",
-      "fontSize": "0.6944rem",
-      "lineHeight": "0.9375rem"
+      "fontSize": "0.8333rem",
+      "lineHeight": "1.25rem"
      },
      "defaultVariants": {
       "trim": true
@@ -5596,17 +5622,17 @@
         "&::before": {
          "content": "\"\"",
          "display": "table",
-         "marginBottom": "-0.0964rem"
+         "marginBottom": "-0.3031rem"
         },
         "&::after": {
          "content": "\"\"",
          "display": "table",
-         "marginTop": "-0.2161rem"
+         "marginTop": "-0.3219rem"
         }
        },
        "false": {
-        "marginBlockStart": "-0.0964rem",
-        "marginBlockEnd": "0.0964rem"
+        "marginBlockStart": "0.0094rem",
+        "marginBlockEnd": "-0.0094rem"
        }
       },
       "tone": {
@@ -7058,17 +7084,17 @@
        "fontWeight": "medium",
        "letterSpacing": "caps",
        "textTransform": "uppercase",
-       "fontSize": "0.6944rem",
-       "lineHeight": "0.9375rem",
+       "fontSize": "0.8333rem",
+       "lineHeight": "1.25rem",
        "&::before": {
         "content": "\"\"",
         "display": "table",
-        "marginBottom": "-0.0964rem"
+        "marginBottom": "0.0094rem"
        },
        "&::after": {
         "content": "\"\"",
         "display": "table",
-        "marginTop": "0.0964rem"
+        "marginTop": "-0.0094rem"
        },
        "color": "accent"
       },
@@ -7164,18 +7190,18 @@
        "fontWeight": "medium",
        "letterSpacing": "caps",
        "textTransform": "uppercase",
-       "fontSize": "0.6944rem",
-       "lineHeight": "0.9375rem",
+       "fontSize": "0.8333rem",
+       "lineHeight": "1.25rem",
        "color": "fg.muted",
        "&::before": {
         "content": "\"\"",
         "display": "table",
-        "marginBottom": "-0.0964rem"
+        "marginBottom": "0.0094rem"
        },
        "&::after": {
         "content": "\"\"",
         "display": "table",
-        "marginTop": "0.0964rem"
+        "marginTop": "-0.0094rem"
        }
       },
       "factValue": {
@@ -7761,18 +7787,18 @@
        "fontWeight": "semibold",
        "letterSpacing": "caps",
        "textTransform": "uppercase",
-       "fontSize": "0.6944rem",
-       "lineHeight": "0.9375rem",
+       "fontSize": "0.8333rem",
+       "lineHeight": "1.25rem",
        "color": "fg.muted",
        "&::before": {
         "content": "\"\"",
         "display": "table",
-        "marginBottom": "-0.0964rem"
+        "marginBottom": "0.0094rem"
        },
        "&::after": {
         "content": "\"\"",
         "display": "table",
-        "marginTop": "0.0964rem"
+        "marginTop": "-0.0094rem"
        },
        "& > * + *": {
         "marginInlineStart": "2"
@@ -7970,6 +7996,7 @@
        "stack": {
         "root": {
          "gap": "2",
+         "justifyContent": "space-between",
          "minHeight": "card",
          "padding": {
           "base": "4",
@@ -8047,6 +8074,15 @@
          "boxShadow": "inset 0 0 0 token(borderWidths.hairline) color-mix(in srgb, var(--tone) 100%, token(colors.border))",
          "toneFill": "10"
         }
+       },
+       "tile": {
+        "root": {
+         "boxShadow": "inset 0 0 0 token(borderWidths.hairline) color-mix(in srgb, var(--tone) 40%, token(colors.border)), inset 0 token(borderWidths.edge) 0 0 var(--tone)",
+         "toneFill": "10",
+         "_hover": {
+          "toneFill": "20"
+         }
+        }
        }
       },
       "interactive": {
@@ -8120,7 +8156,7 @@
        "--inset": {
         "base": "token(spacing.4)",
         "sm": "token(spacing.6)",
-        "md": "token(spacing.8)"
+        "md": "token(spacing.16)"
        },
        "paddingInline": "max(var(--inset), calc((100% - token(sizes.site)) / 2 + var(--inset)))"
       },
@@ -8250,7 +8286,7 @@
        "--inset": {
         "base": "token(spacing.4)",
         "sm": "token(spacing.6)",
-        "md": "token(spacing.8)"
+        "md": "token(spacing.16)"
        },
        "paddingInline": "max(var(--inset), calc((100% - token(sizes.site)) / 2 + var(--inset)))"
       },
@@ -8299,7 +8335,7 @@
        "--inset": {
         "base": "token(spacing.4)",
         "sm": "token(spacing.6)",
-        "md": "token(spacing.8)"
+        "md": "token(spacing.16)"
        },
        "paddingInline": "max(var(--inset), calc((100% - token(sizes.site)) / 2 + var(--inset)))"
       }
@@ -8460,18 +8496,18 @@
        "fontWeight": "semibold",
        "letterSpacing": "caps",
        "textTransform": "uppercase",
-       "fontSize": "0.6944rem",
-       "lineHeight": "0.9375rem",
+       "fontSize": "0.8333rem",
+       "lineHeight": "1.25rem",
        "color": "fg.muted",
        "&::before": {
         "content": "\"\"",
         "display": "table",
-        "marginBottom": "-0.0964rem"
+        "marginBottom": "0.0094rem"
        },
        "&::after": {
         "content": "\"\"",
         "display": "table",
-        "marginTop": "0.0964rem"
+        "marginTop": "-0.0094rem"
        }
       },
       "sideLink": {
@@ -8776,6 +8812,10 @@
         "textAlign": "end",
         "justifyContent": "flex-end"
        },
+       "&[data-center=\"true\"]": {
+        "textAlign": "center",
+        "justifyContent": "center"
+       },
        "&[data-from=\"sm\"]": {
         "display": "none",
         "@container (min-width: 33em)": {
@@ -8843,7 +8883,7 @@
        "display": "flex",
        "alignItems": "center",
        "columnGap": "4",
-       "paddingBlock": "1",
+       "paddingBlock": "1.5",
        "position": "relative",
        "marginInline": "calc(-1 * token(spacing.2))",
        "paddingInline": "token(spacing.2)",
@@ -8874,6 +8914,7 @@
        "minWidth": "min-content",
        "&[data-width=\"lead\"]": {
         "flex": "4 1 0",
+        "minWidth": "0",
         "color": "fg.default",
         "fontWeight": "medium"
        },
@@ -8891,6 +8932,9 @@
        },
        "&[data-end=\"true\"]": {
         "textAlign": "end"
+       },
+       "&[data-center=\"true\"]": {
+        "textAlign": "center"
        },
        "&[data-from=\"sm\"]": {
         "display": "none",
@@ -8932,12 +8976,16 @@
         "textAlign": "start",
         "whiteSpace": "normal"
        },
-       "& a": {
+       "& a:not(.button)": {
         "color": "inherit",
-        "transitionProperty": "color",
-        "transitionDuration": "fast",
+        "textDecorationLine": "underline",
+        "textDecorationColor": "transparent",
+        "transitionProperty": "color, text-decoration-color",
+        "transitionDuration": "normal",
+        "transitionTimingFunction": "in-out",
         "_hover": {
-         "color": "secondary"
+         "color": "secondary",
+         "textDecorationColor": "currentColor"
         }
        }
       },
@@ -8966,12 +9014,25 @@
        "display": "flex",
        "alignItems": "center",
        "columnGap": "4",
-       "paddingBlock": "1",
+       "paddingBlock": "0.5",
        "position": "relative",
        "marginInline": "calc(-1 * token(spacing.2))",
        "paddingInline": "token(spacing.2)",
        "&::after": {
         "display": "none"
+       },
+       "background": "canvas",
+       "&[data-zebra=\"true\"]": {
+        "background": "gray.surface.bg.hover"
+       },
+       "transitionProperty": "background-color",
+       "transitionDuration": "normal",
+       "transitionTimingFunction": "in-out",
+       "_hover": {
+        "background": "accent.3"
+       },
+       "&[data-lead=\"true\"]": {
+        "paddingBlock": "3"
        },
        "& [data-width=\"lead\"]": {
         "fontWeight": "normal"
@@ -9006,6 +9067,7 @@
       "count",
       "more",
       "panel",
+      "head",
       "bar",
       "mark",
       "barLabel",
@@ -9086,6 +9148,18 @@
        "--facets-beside": {
         "base": "0",
         "md": "1"
+       }
+      },
+      "head": {
+       "display": "flex",
+       "flexWrap": "wrap",
+       "alignItems": "center",
+       "justifyContent": "space-between",
+       "columnGap": "4",
+       "paddingBlock": "2",
+       "boxShadow": "inset 0 calc(-1 * token(borderWidths.hairline)) 0 0 token(colors.border)",
+       "& > button": {
+        "alignSelf": "center"
        }
       },
       "bar": {
@@ -10449,7 +10523,7 @@
        "--inset": {
         "base": "token(spacing.4)",
         "sm": "token(spacing.6)",
-        "md": "token(spacing.8)"
+        "md": "token(spacing.16)"
        },
        "paddingInline": "max(var(--inset), calc((100% - token(sizes.site)) / 2 + var(--inset)))",
        "[data-header=\"hidden\"] &": {
@@ -10552,7 +10626,7 @@
        "--inset": {
         "base": "token(spacing.4)",
         "sm": "token(spacing.6)",
-        "md": "token(spacing.8)"
+        "md": "token(spacing.16)"
        },
        "paddingInline": "max(var(--inset), calc((100% - token(sizes.site)) / 2 + var(--inset)))",
        "boxShadow": "inset 0 calc(-1 * token(borderWidths.hairline)) 0 0 token(colors.border)"
@@ -10576,6 +10650,17 @@
        "scrollbarWidth": "none",
        "&::-webkit-scrollbar": {
         "display": "none"
+       },
+       "& a:not(.button)": {
+        "paddingBlock": "1",
+        "color": "fg.muted",
+        "_hover": {
+         "color": "accent"
+        },
+        "&[aria-current=page]": {
+         "color": "accent",
+         "boxShadow": "inset 0 calc(-1 * token(borderWidths.rail)) 0 currentColor"
+        }
        }
       },
       "wordmark": {
@@ -10937,7 +11022,7 @@
        "--inset": {
         "base": "token(spacing.4)",
         "sm": "token(spacing.6)",
-        "md": "token(spacing.8)"
+        "md": "token(spacing.16)"
        },
        "paddingInline": "max(var(--inset), calc((100% - token(sizes.site)) / 2 + var(--inset)))",
        "boxShadow": "inset 0 token(borderWidths.hairline) 0 0 token(colors.border)"
@@ -11274,10 +11359,10 @@
        "borderStyle": "solid",
        "borderColor": "border",
        "display": "inline-flex",
+       "alignItems": "flex-start",
        "flexShrink": 0,
        "height": "control.2xs",
        "paddingInline": "3",
-       "alignItems": "flex-start",
        "paddingBlockStart": "max(0px, calc(round(nearest, calc(token(borderWidths.hairline) + (token(sizes.control.2xs) - token(borderWidths.hairline) - token(borderWidths.hairline) - 1.25rem) / 2 + 0.9281rem), 0.3125rem) - token(borderWidths.hairline) - 0.9281rem))",
        "paddingBlockEnd": "0px",
        "background": "transparent",
@@ -11446,18 +11531,18 @@
        "fontWeight": "medium",
        "letterSpacing": "caps",
        "textTransform": "uppercase",
-       "fontSize": "0.6944rem",
-       "lineHeight": "0.9375rem",
+       "fontSize": "0.8333rem",
+       "lineHeight": "1.25rem",
        "color": "fg.muted",
        "&::before": {
         "content": "\"\"",
         "display": "table",
-        "marginBottom": "-0.0964rem"
+        "marginBottom": "0.0094rem"
        },
        "&::after": {
         "content": "\"\"",
         "display": "table",
-        "marginTop": "0.0964rem"
+        "marginTop": "-0.0094rem"
        }
       }
      },
@@ -11630,17 +11715,17 @@
        "fontWeight": "medium",
        "letterSpacing": "caps",
        "textTransform": "uppercase",
-       "fontSize": "0.6944rem",
-       "lineHeight": "0.9375rem",
+       "fontSize": "0.8333rem",
+       "lineHeight": "1.25rem",
        "&::before": {
         "content": "\"\"",
         "display": "table",
-        "marginBottom": "-0.0964rem"
+        "marginBottom": "0.0094rem"
        },
        "&::after": {
         "content": "\"\"",
         "display": "table",
-        "marginTop": "0.0964rem"
+        "marginTop": "-0.0094rem"
        },
        "color": "accent"
       },
@@ -11819,8 +11904,7 @@
        "display": "flex",
        "flexWrap": "wrap",
        "gap": "1",
-       "paddingBlock": "2",
-       "boxShadow": "inset 0 calc(-1 * token(borderWidths.hairline)) 0 0 token(colors.border)"
+       "paddingBlock": "2"
       },
       "link": {
        "paddingBlock": "1",
@@ -11830,24 +11914,35 @@
        "fontWeight": "medium",
        "letterSpacing": "caps",
        "textTransform": "uppercase",
-       "fontSize": "0.6944rem",
-       "lineHeight": "0.9375rem",
+       "fontSize": "0.8333rem",
+       "lineHeight": "1.25rem",
        "&::before": {
         "content": "\"\"",
         "display": "table",
-        "marginBottom": "-0.0964rem"
+        "marginBottom": "0.0094rem"
        },
        "&::after": {
         "content": "\"\"",
         "display": "table",
-        "marginTop": "0.0964rem"
+        "marginTop": "-0.0094rem"
        },
        "_hover": {
         "color": "accent"
        }
       }
      },
+     "defaultVariants": {
+      "ruled": true
+     },
      "variants": {
+      "ruled": {
+       "true": {
+        "root": {
+         "boxShadow": "inset 0 calc(-1 * token(borderWidths.hairline)) 0 0 token(colors.border)"
+        }
+       },
+       "false": {}
+      },
       "align": {
        "start": {},
        "end": {
@@ -13958,9 +14053,10 @@
      ],
      "base": {
       "content": {
-       "--tooltip-bg": "colors.gray.12",
+       "--tooltip-bg": "colors.gray.3",
        "background": "var(--tooltip-bg)",
-       "color": "gray.1",
+       "color": "fg.default",
+       "boxShadow": "inset 0 0 0 token(borderWidths.hairline) token(colors.border)",
        "borderRadius": "l2",
        "px": "3",
        "py": "1",

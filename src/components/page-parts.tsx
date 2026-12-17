@@ -188,7 +188,7 @@ export function ListSection({
   return (
     <section className={c.root} aria-label={title}>
       <div className={c.head}>
-        <Title level="h2">{title}</Title>
+        <Title level="h3" as="h2">{title}</Title>
         {pager}
       </div>
       {filters}

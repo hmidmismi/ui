@@ -38,3 +38,19 @@ export const skipLink = (t: TypeSystem) =>
       _focus: { insetBlockStart: '2' },
     },
   });
+
+/** A lead sentence: the display face at the readable measure with space above it, such as a page's opening line (Rev 19 §5.1). */
+export const lead = (t: TypeSystem) =>
+  defineRecipe({
+    className: 'lead',
+    base: {
+      fontFamily: 'display',
+      fontWeight: 'medium',
+      letterSpacing: 'tagline',
+      color: 'fg.default',
+      maxWidth: '52ch',
+      paddingBlockStart: { base: '8', sm: '16' },
+      ...t.textSize('display', '2xl'),
+      ...t.textTrim('display', '2xl'),
+    },
+  });

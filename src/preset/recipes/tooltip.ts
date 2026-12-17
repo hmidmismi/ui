@@ -1,14 +1,17 @@
 import { tooltipAnatomy } from '@ark-ui/react/anatomy';
 import { defineSlotRecipe } from '@pandacss/dev';
+import { ringed } from '../fragments';
 
 export const tooltip = defineSlotRecipe({
   className: 'tooltip',
   slots: tooltipAnatomy.keys(),
   base: {
     content: {
-      '--tooltip-bg': 'colors.gray.12',
+      // A raised surface in both modes: a light note on the paper, a dark one on the dark page.
+      '--tooltip-bg': 'colors.gray.3',
       background: 'var(--tooltip-bg)',
-      color: 'gray.1',
+      color: 'fg.default',
+      ...ringed,
       borderRadius: 'l2',
       px: '3',
       py: '1',

@@ -107,7 +107,7 @@ export function createRoles({
     base: { color: 'fg.muted', ...labelCaps },
     defaultVariants: { trim: true },
     variants: {
-      trim: { true: textTrim('body', 'xs'), false: lineMargins('body', 'xs') },
+      trim: { true: textTrim('body', 'sm'), false: lineMargins('body', 'sm') },
       tone: {
         default: { color: 'fg.default' },
         muted: { color: 'fg.muted' },

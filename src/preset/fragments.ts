@@ -116,12 +116,12 @@ export const anchorOffset: SystemStyleObject = {
 };
 
 /**
- * The side inset of the content column: one gutter on phones, a wider one from 600px and from 1024px, and on wide
+ * The side inset of the content column: 16px on phones, 24px from `sm` and 64px from `md` (Rev 19 §3.1), and on wide
  * screens the extra space that centers a column as wide as `sizes.site`. Full-width bars (the utility row, the header)
  * use it so their content lines up with the page. It sets `--inset` for children that need the same measure.
  */
 export const siteInset: SystemStyleObject = {
-  '--inset': { base: 'token(spacing.4)', sm: 'token(spacing.6)', md: 'token(spacing.8)' },
+  '--inset': { base: 'token(spacing.4)', sm: 'token(spacing.6)', md: 'token(spacing.16)' },
   paddingInline: 'max(var(--inset), calc((100% - token(sizes.site)) / 2 + var(--inset)))',
 };
 
