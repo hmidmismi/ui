@@ -13,6 +13,7 @@ export const defaultText = {
   save: 'Save',
   pagePrevious: 'Previous',
   pageNext: 'Next',
+  pageNav: 'Pages',
   rangeOf: '{first}-{last} of {total}',
   pageOf: 'Page {page} of {pages}',
   pageNumber: 'Page {page}',

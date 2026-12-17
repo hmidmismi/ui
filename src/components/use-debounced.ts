@@ -8,9 +8,9 @@ import { useEffect, useState } from 'react';
  * @returns the settled value.
  */
 export function useDebounced<T>(value: T, delayMs: number): T {
-  const [settled, setSettled] = useState(value);
+  const [settled, setSettled] = useState(() => value);
   useEffect(() => {
-    const timer = setTimeout(() => setSettled(value), delayMs);
+    const timer = setTimeout(() => setSettled(() => value), delayMs);
     return () => clearTimeout(timer);
   }, [value, delayMs]);
   return settled;

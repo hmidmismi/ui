@@ -184,7 +184,7 @@ export const siteNav = (t: TypeSystem) => {
         scrollbarWidth: 'none',
         '&::-webkit-scrollbar': { display: 'none' },
         // Plain links in sentence case (Rev 19 §4.1); the current page is marked.
-        '& a': { paddingBlock: '1', color: 'fg.muted', ...hoverAccent, '&[aria-current=page]': currentMark },
+        '& a:not(.button)': { paddingBlock: '1', color: 'fg.muted', ...hoverAccent, '&[aria-current=page]': currentMark },
       },
       wordmark: {
         gridArea: 'mark',

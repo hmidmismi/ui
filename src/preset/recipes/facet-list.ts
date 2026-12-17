@@ -56,9 +56,10 @@ export const facetList = (t: TypeSystem) => {
         columnGap: '4',
         paddingBlock: '2',
         ...ruleBelow,
+        '& > button': { alignSelf: 'center' },
       },
       bar: {
-        alignSelf: 'center',
+        alignSelf: 'flex-start',
         display: 'inline-flex',
         alignItems: 'center',
         columnGap: '3',

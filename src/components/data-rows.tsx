@@ -156,13 +156,13 @@ export function DataRows({ label, columns, rows, still }: DataRowsProps) {
               </div>
               {row.open && (row.drawer !== undefined || row.subrows !== undefined) && (
                 <div id={drawerId} role="presentation" className={classes.drawer}>
-                  {row.subrows?.map((subrow, index) => (
+                  {row.subrows?.map((subrow, index, all) => (
                     <div
                       key={subrow.key}
                       role="row"
                       className={classes.subrow}
                       data-lead={subrow.lead ? 'true' : undefined}
-                      data-zebra={!subrow.lead && (index - (row.subrows?.[0]?.lead ? 1 : 0)) % 2 === 1 ? 'true' : undefined}
+                      data-zebra={!subrow.lead && all.slice(0, index).filter((earlier) => !earlier.lead).length % 2 === 1 ? 'true' : undefined}
                     >
                       {columns.map((column) => (
                         <div key={column.key} role="cell" className={classes.cell} {...attributes(column)}>

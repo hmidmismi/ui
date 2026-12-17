@@ -9157,10 +9157,13 @@
        "justifyContent": "space-between",
        "columnGap": "4",
        "paddingBlock": "2",
-       "boxShadow": "inset 0 calc(-1 * token(borderWidths.hairline)) 0 0 token(colors.border)"
+       "boxShadow": "inset 0 calc(-1 * token(borderWidths.hairline)) 0 0 token(colors.border)",
+       "& > button": {
+        "alignSelf": "center"
+       }
       },
       "bar": {
-       "alignSelf": "center",
+       "alignSelf": "flex-start",
        "display": "inline-flex",
        "alignItems": "center",
        "columnGap": "3",
@@ -10648,7 +10651,7 @@
        "&::-webkit-scrollbar": {
         "display": "none"
        },
-       "& a": {
+       "& a:not(.button)": {
         "paddingBlock": "1",
         "color": "fg.muted",
         "_hover": {
