@@ -76,6 +76,16 @@ type DataRowsProps = {
   still?: boolean;
 };
 
+/** Pairs each subrow with whether it is a tinted one: the rows that are not `lead` alternate, counted in one pass. */
+function stripes<T extends { lead?: boolean }>(subrows: T[]): { subrow: T; zebra: boolean }[] {
+  let plain = 0;
+  return subrows.map((subrow) => {
+    if (subrow.lead) return { subrow, zebra: false };
+    plain += 1;
+    return { subrow, zebra: plain % 2 === 0 };
+  });
+}
+
 /**
  * Records as rows with the same columns across under one heading row. Narrow screens drop the columns marked `from`. A
  * row may have a drawer under it, opened by a button in the `action` column. It is a table to assistive technology
@@ -156,13 +166,13 @@ export function DataRows({ label, columns, rows, still }: DataRowsProps) {
               </div>
               {row.open && (row.drawer !== undefined || row.subrows !== undefined) && (
                 <div id={drawerId} role="presentation" className={classes.drawer}>
-                  {row.subrows?.map((subrow, index, all) => (
+                  {stripes(row.subrows ?? []).map(({ subrow, zebra }) => (
                     <div
                       key={subrow.key}
                       role="row"
                       className={classes.subrow}
                       data-lead={subrow.lead ? 'true' : undefined}
-                      data-zebra={!subrow.lead && all.slice(0, index).filter((earlier) => !earlier.lead).length % 2 === 1 ? 'true' : undefined}
+                      data-zebra={zebra ? 'true' : undefined}
                     >
                       {columns.map((column) => (
                         <div key={column.key} role="cell" className={classes.cell} {...attributes(column)}>
