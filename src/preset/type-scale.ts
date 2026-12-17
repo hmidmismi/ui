@@ -210,15 +210,15 @@ export function createTypeSystem(
     fontWeight: 'medium',
     letterSpacing: 'caps',
     textTransform: 'uppercase',
-    ...textSize('body', 'xs'),
+    ...textSize('body', 'sm'),
   };
 
   /** The same label in the muted color, for a field, a filter group or a section. */
   const microLabel: Styles = { ...(labelCaps as Loose), color: 'fg.muted' } as Styles;
 
   /** Both labels with their first baseline on the grid, for blocks whose text is their own. */
-  const labelCapsLine: Styles = { ...(labelCaps as Loose), ...(lineShift('body', 'xs') as Loose) } as Styles;
-  const microLabelLine: Styles = { ...(microLabel as Loose), ...(lineShift('body', 'xs') as Loose) } as Styles;
+  const labelCapsLine: Styles = { ...(labelCaps as Loose), ...(lineShift('body', 'sm') as Loose) } as Styles;
+  const microLabelLine: Styles = { ...(microLabel as Loose), ...(lineShift('body', 'sm') as Loose) } as Styles;
 
   /**
    * Long-form body text: the body face at the `lg` step with a roomier line than the step has elsewhere. Phones set it

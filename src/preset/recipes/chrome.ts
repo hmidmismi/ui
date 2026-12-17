@@ -8,6 +8,7 @@ import {
   siteInset,
   stickBelowHeader,
 } from '../fragments';
+import { currentMark, hoverAccent } from '../interaction';
 import type { TypeSystem } from '../type-scale';
 import { responsive } from '../type-scale';
 
@@ -182,6 +183,8 @@ export const siteNav = (t: TypeSystem) => {
         overflowX: 'auto',
         scrollbarWidth: 'none',
         '&::-webkit-scrollbar': { display: 'none' },
+        // Plain links in sentence case (Rev 19 §4.1); the current page is marked.
+        '& a': { paddingBlock: '1', color: 'fg.muted', ...hoverAccent, '&[aria-current=page]': currentMark },
       },
       wordmark: {
         gridArea: 'mark',

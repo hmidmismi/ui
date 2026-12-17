@@ -27,6 +27,8 @@ export type DataRowsColumn = {
   from?: 'sm' | 'md' | 'lg' | 'xl';
   /** Aligns the column's text to the end, for numbers. */
   end?: boolean;
+  /** Centers the column's text, in the heading and in every row; for a short value such as a year. */
+  center?: boolean;
   /** Shows the heading to screen readers only, for a column with no visible heading. */
   hiddenLabel?: boolean;
   /** Makes the heading a button that sorts by the column: which way the list is sorted by it now, or `none`. Needs `onSort`. */
@@ -46,7 +48,12 @@ export type DataRowsRow = {
   /** What opens under the row. A row with neither this nor `subrows` has no drawer button. */
   drawer?: ReactNode;
   /** Rows that open under the row in the same columns, such as a release's tracks, with their cells by column key. Shown above the `drawer`, when there is one; a row with `subrows` has the drawer button too. */
-  subrows?: { key: string | number; cells: Record<string, ReactNode> }[];
+  subrows?: {
+    key: string | number;
+    cells: Record<string, ReactNode>;
+    /** Marks the row that heads the others, such as a summary with a link; it has more room and does not count in the striping. */
+    lead?: boolean;
+  }[];
   /** Whether the drawer is open. */
   open?: boolean;
   /** Called when the drawer button is pressed. */
@@ -84,6 +91,7 @@ export function DataRows({ label, columns, rows, still }: DataRowsProps) {
     'data-width': column.width ?? 'text',
     'data-from': column.from,
     'data-end': column.end ? 'true' : undefined,
+    'data-center': column.center ? 'true' : undefined,
   });
 
   return (
@@ -148,8 +156,14 @@ export function DataRows({ label, columns, rows, still }: DataRowsProps) {
               </div>
               {row.open && (row.drawer !== undefined || row.subrows !== undefined) && (
                 <div id={drawerId} role="presentation" className={classes.drawer}>
-                  {row.subrows?.map((subrow) => (
-                    <div key={subrow.key} role="row" className={classes.subrow}>
+                  {row.subrows?.map((subrow, index) => (
+                    <div
+                      key={subrow.key}
+                      role="row"
+                      className={classes.subrow}
+                      data-lead={subrow.lead ? 'true' : undefined}
+                      data-zebra={!subrow.lead && (index - (row.subrows?.[0]?.lead ? 1 : 0)) % 2 === 1 ? 'true' : undefined}
+                    >
                       {columns.map((column) => (
                         <div key={column.key} role="cell" className={classes.cell} {...attributes(column)}>
                           {subrow.cells[column.key]}

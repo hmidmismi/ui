@@ -170,7 +170,7 @@ type BoxProps = Omit<ComponentProps<'div'>, 'className' | 'style' | 'children'>;
 /** Props for {@link Stack}. */
 export type StackProps = BoxProps & {
   /** The element. */
-  as?: 'div' | 'header' | 'article' | 'section';
+  as?: 'div' | 'header' | 'article' | 'section' | 'span';
   /** The gap between the children. */
   gap?: StackGap;
   /** The padding above and below. */

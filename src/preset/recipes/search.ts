@@ -74,6 +74,7 @@ export const searchField = (t: TypeSystem) => {
       clear: {
         ...boxed,
         display: 'inline-flex',
+        alignItems: 'center',
         flexShrink: 0,
         height: 'control.2xs',
         paddingInline: '3',

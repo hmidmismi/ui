@@ -22,7 +22,7 @@ const cases: Case[] = [
   { name: 'text small', cls: text({ scale: 'body-sm' }), role: 'body', step: 'sm' },
   { name: 'text display lg', cls: text({ scale: 'display-lg' }), role: 'display', step: 'lg' },
   { name: 'text caption', cls: text({ scale: 'body-xs' }), role: 'body', step: 'xs' },
-  { name: 'label', cls: label(), role: 'body', step: 'xs' },
+  { name: 'label', cls: label(), role: 'body', step: 'sm' },
   { name: 'numeral', cls: numeral(), role: 'display', step: 'sm' },
 ];
 

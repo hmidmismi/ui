@@ -31,6 +31,7 @@ export const dataRows = (t: TypeSystem) => {
     '&[data-width="action"]': { flex: '0 0 token(sizes.squareControl)' },
     '&[data-width="actions"]': { flex: '0 0 token(sizes.actionsColumn)' },
     '&[data-end="true"]': { textAlign: 'end' },
+    '&[data-center="true"]': { textAlign: 'center' },
     ...fromRules('block'),
   } as const;
 
@@ -65,6 +66,7 @@ export const dataRows = (t: TypeSystem) => {
         alignItems: 'center',
         columnGap: '1',
         '&[data-end="true"]': { textAlign: 'end', justifyContent: 'flex-end' },
+        '&[data-center="true"]': { textAlign: 'center', justifyContent: 'center' },
         ...fromRules('flex'),
         '&[aria-sort]': { color: 'fg.default' },
       },
@@ -90,7 +92,8 @@ export const dataRows = (t: TypeSystem) => {
         display: 'flex',
         alignItems: 'center',
         columnGap: '4',
-        paddingBlock: '1',
+        // Room above and below the text, on the 4px ladder: a one-line row is 32px, a two-line row 52px.
+        paddingBlock: '1.5',
         ...bleedRow,
         // Alternate rows are tinted so the eye keeps its row across the page, which takes the place of a rule under each
         // row; hover and open then override the tint, so they come after it.
@@ -100,6 +103,7 @@ export const dataRows = (t: TypeSystem) => {
         transitionDuration: 'normal',
         transitionTimingFunction: 'in-out',
         _hover: { background: 'accent.3' },
+        // The open row is the deepest tint of the accent; its drawer (below) is lighter, so they read as one block.
         '&[data-open="true"]': { background: 'accent.3' },
         '&[aria-current="true"]': currentFill,
         '&[data-over="true"]': { background: 'accent.3' },
@@ -112,7 +116,9 @@ export const dataRows = (t: TypeSystem) => {
         // column, which the columns that drop out (`from`) keep rare.
         overflowWrap: 'break-word',
         hyphens: 'none',
-        '&[data-width="lead"]': { flex: '4 1 0', color: 'fg.default', fontWeight: 'medium' },
+        // The name column may shrink below its longest word, so a long unbroken title (`A/B/C`) wraps in it instead of
+        // pushing the page wider than the screen.
+        '&[data-width="lead"]': { flex: '4 1 0', minWidth: '0', color: 'fg.default', fontWeight: 'medium' },
         '&[data-width="short"], &[data-width="action"]': { fontVariantNumeric: 'tabular-nums' },
         // A button that is the cell's content (not the drawer's toggle) reads as the cell's text and wraps like it.
         '& > button:not([aria-controls])': {
@@ -124,7 +130,16 @@ export const dataRows = (t: TypeSystem) => {
           whiteSpace: 'normal',
         },
         // A link in a cell reads as the cell's text and turns gold on hover, like the rows of the other lists.
-        '& a': { color: 'inherit', transitionProperty: 'color', transitionDuration: 'fast', _hover: { color: 'secondary' } },
+        '& a:not(.button)': {
+          color: 'inherit',
+          // The underline is always there but clear, and fades in with the color, so the hover eases in and out as one.
+          textDecorationLine: 'underline',
+          textDecorationColor: 'transparent',
+          transitionProperty: 'color, text-decoration-color',
+          transitionDuration: 'normal',
+          transitionTimingFunction: 'in-out',
+          _hover: { color: 'secondary', textDecorationColor: 'currentColor' },
+        },
       },
       toggle: squareToggle,
       // A row under an open row that has the same cells in the same columns, such as a release's tracks: no tint of its own,
@@ -133,9 +148,19 @@ export const dataRows = (t: TypeSystem) => {
         display: 'flex',
         alignItems: 'center',
         columnGap: '4',
-        paddingBlock: '1',
+        // A track is tighter than the release it is on (a one-line track is 24px, a release 32px); the text stays at body size.
+        paddingBlock: '0.5',
         ...bleedRow,
         '&::after': { display: 'none' },
+        // The drawer is on the page with its rows alternating like the list's own. The row that
+        // heads them (`lead`) has more room around it.
+        background: 'canvas',
+        '&[data-zebra="true"]': { background: 'gray.surface.bg.hover' },
+        transitionProperty: 'background-color',
+        transitionDuration: 'normal',
+        transitionTimingFunction: 'in-out',
+        _hover: { background: 'accent.3' },
+        '&[data-lead="true"]': { paddingBlock: '3' },
         '& [data-width="lead"]': { fontWeight: 'normal' },
         // The track number sits under the open row's button, centered on it.
         '& [data-width="action"]': { display: 'grid', placeItems: 'center' },

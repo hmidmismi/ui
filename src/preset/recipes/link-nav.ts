@@ -11,7 +11,7 @@ export const linkNav = (t: TypeSystem) => {
     staticCss: ['*'],
     slots: ['root', 'link'],
     base: {
-      root: { display: 'flex', flexWrap: 'wrap', gap: '1', paddingBlock: '2', ...ruleBelow },
+      root: { display: 'flex', flexWrap: 'wrap', gap: '1', paddingBlock: '2' },
       link: {
         paddingBlock: '1',
         paddingInline: '2',
@@ -20,7 +20,10 @@ export const linkNav = (t: TypeSystem) => {
         ...hoverAccent,
       },
     },
+    defaultVariants: { ruled: true },
     variants: {
+      // A rule under the row; off when the row sits inside another that has the rule.
+      ruled: { true: { root: { ...ruleBelow } }, false: {} },
       // `end` puts the links at the end of the row, such as the pages of a list.
       align: { start: {}, end: { root: { justifyContent: 'flex-end' } } },
       current: {

@@ -13,8 +13,8 @@ type CardProps = {
   layout?: 'stack' | 'corners' | 'plate';
   /** The hue of the card, from the theme's `categorical` colors. Text in `tone="hue"` takes its color. */
   hue?: Hue;
-  /** Fills the card with the hue and rings it in it: `soft` or `full`. Needs a hue. */
-  tint?: 'soft' | 'full';
+  /** Fills the card with the hue and rings it in it: `soft` or `full`, or `tile` for a heavy top edge. Needs a hue. */
+  tint?: 'soft' | 'full' | 'tile';
   /** Makes the whole card a control that takes the hover ground. Use with `as="button"`. */
   interactive?: boolean;
   /** What sits at the bottom corner in the `corners` and `plate` layouts. */
